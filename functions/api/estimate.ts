@@ -317,8 +317,8 @@ async function sendSms(env: Env, lead: Record<string, string>): Promise<string> 
 
 function prospectSmsBody(lead: Record<string, string>): string {
   const displayPhone = (lead.callback_phone || brand.phone || brand.phoneRaw || "").trim();
-  return `${brand.shortName || brand.displayName}: got your request — ` +
-    `we're on it and will call you shortly.` +
+  return `${brand.shortName || brand.displayName}: got your request. ` +
+    `We're on it and will call you shortly.` +
     (displayPhone ? ` For emergencies call us now: ${displayPhone}.` : "") +
     ` Reply STOP to opt out.`;
 }
