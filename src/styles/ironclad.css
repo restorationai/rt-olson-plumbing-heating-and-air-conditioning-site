@@ -8,27 +8,32 @@
 .icx a { color: inherit; text-decoration: none; }
 .ic .site-head a, .ic .site-head a:hover { color: inherit; text-decoration: none; }
 .ic {
-  --bg: #F3F6FA;
+  /* RT Olson's brand (tailwind.config.mjs + logo): black, white and red. Round 5,
+     Santino 11-29: no Ironclad navy, yellow or cream. Token names kept from the
+     reference so its rules port 1:1 ("navy" = the dark surface). */
+  --bg: #F9FAFB;
   --surface: #FFFFFF;
-  --ink: #0D1B2C;
-  --muted: #56677C;
-  --line: #D6DFE9;
-  --navy: #0B2A4A;
-  --navy-2: #133B66;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #E5E7EB;
+  --navy: #111827;
+  --navy-2: #1F2937;
   --on-navy: #FFFFFF;
-  --on-navy-muted: #B7C8DC;
-  --bar: #D7263D;
-  --digit-card: #0B2A4A;
-  --cta: #FFC233;
-  --cta-hover: #FFD25E;
-  --cta-ink: #1B1400;
-  --alert: #D7263D;
-  --alert-soft: #FDE8EA;
-  --ok: #1E8E4F;
-  --ticket: #FFFDF5;
-  --promo-bg: #FFF1C9;
-  --promo-ink: #1B1400;
-  --shadow: 0 18px 40px -18px rgba(11, 42, 74, .45);
+  --on-navy-muted: #D1D5DB;
+  --bar: #DC2626;
+  --digit-card: #111827;
+  --cta: #DC2626;
+  --cta-hover: #B91C1C;
+  --cta-ink: #FFFFFF;
+  --cta-edge: #951818;
+  --accent-dark: #F87171;   /* red that reads on the dark surface (AA) */
+  --alert: #DC2626;
+  --alert-soft: #FDF2F2;
+  --ok: #15803D;
+  --ticket: #FFFFFF;
+  --promo-bg: #FDF2F2;
+  --promo-ink: #111827;
+  --shadow: 0 18px 40px -18px rgba(3, 7, 18, .35);
   --f-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --f-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
@@ -75,10 +80,10 @@
 .ic .hero { background: radial-gradient(1200px 500px at 85% 0%, var(--navy-2), transparent 60%), var(--navy); color: var(--on-navy); }
 .ic .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; padding-block: 44px 60px; align-items: center; }
 .ic .hero-copy { display: grid; gap: 18px; justify-items: start; }
-.ic .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--cta); }
-.ic .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--cta); }
+.ic .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-dark); }
+.ic .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--accent-dark); }
 .ic .hero h1 { font-weight: 900; font-stretch: 78%; font-size: clamp(38px, 6.4vw, 76px); text-transform: uppercase; letter-spacing: -.005em; }
-.ic .hero h1 .price { color: var(--cta); }
+.ic .hero h1 .price { color: var(--accent-dark); }
 .ic .hero h1 .not { position: relative; color: var(--on-navy-muted); white-space: nowrap; }
 .ic .hero h1 .not::after { content: ""; position: absolute; left: -4%; right: -4%; top: 52%; height: .09em; background: var(--alert); transform: rotate(-6deg); }
 .ic .lede { font-size: 19px; color: var(--on-navy-muted); max-width: 46ch; }
@@ -113,12 +118,12 @@
   font-family: var(--f-display); font-weight: 900; font-stretch: 90%; text-transform: uppercase; letter-spacing: .02em;
   background: var(--cta); color: var(--cta-ink); border-radius: 10px;
   padding: 16px 20px; font-size: 20px; line-height: 1.1;
-  box-shadow: 0 4px 0 #C98F00; transition: transform .08s, background .15s, box-shadow .08s;
+  box-shadow: 0 4px 0 var(--cta-edge); transition: transform .08s, background .15s, box-shadow .08s;
   display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
 }
 .ic .icbtn small { font-family: var(--f-body); font-weight: 600; font-size: 12.5px; text-transform: none; letter-spacing: 0; opacity: .85; }
 .ic .icbtn:hover { background: var(--cta-hover); }
-.ic .icbtn:active { transform: translateY(3px); box-shadow: 0 1px 0 #C98F00; }
+.ic .icbtn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--cta-edge); }
 .ic .icbtn-wide { width: 100%; }
 .ic .left-num { display: inline-block; }
 .ic .bump { animation: bump .6s ease; }
@@ -145,7 +150,7 @@
 .ic .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .icx label { display: grid; gap: 5px; font-size: 13px; font-weight: 600; }
 .icx input, .icx select { font: inherit; font-size: 16px; padding: 12px 13px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; min-width: 0; }
-.icx input:focus, .icx select:focus { outline: none; border-color: var(--navy-2); box-shadow: 0 0 0 3px rgba(255,194,51,.45); }
+.icx input:focus, .icx select:focus { outline: none; border-color: var(--navy-2); box-shadow: 0 0 0 3px rgba(220,38,38,.3); }
 .icx input[aria-invalid="true"] { border-color: var(--alert); }
 .ic .err { color: var(--alert); font-size: 12.5px; font-weight: 600; }
 .ic .success { display: grid; gap: 10px; padding-top: 6px; }
@@ -178,7 +183,7 @@
 .ic .inv-total { background: var(--navy); color: var(--on-navy); display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 20px; flex-wrap: wrap; }
 .ic .inv-total .t1 { font-size: 15px; color: var(--on-navy-muted); }
 .ic .inv-total .t1 s { text-decoration-color: var(--alert); text-decoration-thickness: 2px; }
-.ic .inv-total .t2 { font-family: var(--f-display); font-weight: 900; font-size: 30px; color: var(--cta); }
+.ic .inv-total .t2 { font-family: var(--f-display); font-weight: 900; font-size: 30px; color: var(--accent-dark); }
 .ic .why { max-width: 560px; margin: 28px auto 0; text-align: center; display: grid; gap: 8px; }
 .ic .why h3 { font-size: 24px; font-stretch: 85%; text-transform: uppercase; }
 .ic .why p { color: var(--muted); }
@@ -186,7 +191,7 @@
 .ic .guarantee .wrap { display: grid; justify-items: center; text-align: center; gap: 18px; padding-block: 60px; }
 .ic .seal { width: 140px; height: 140px; }
 .ic .guarantee h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 900; font-stretch: 80%; text-transform: uppercase; }
-.ic .guarantee h2 em { font-style: normal; color: var(--cta); }
+.ic .guarantee h2 em { font-style: normal; color: var(--accent-dark); }
 .ic .guarantee p { color: var(--on-navy-muted); font-size: 18px; max-width: 52ch; }
 .ic .guarantee p strong { color: var(--on-navy); }
 .ic .signs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
@@ -199,7 +204,7 @@
 .ic .cost.good { background: var(--navy); color: var(--on-navy); }
 .ic .cost .amt { font-family: var(--f-display); font-weight: 900; font-size: 44px; font-stretch: 80%; line-height: 1; }
 .ic .cost.bad .amt { color: var(--alert); }
-.ic .cost.good .amt { color: var(--cta); }
+.ic .cost.good .amt { color: var(--accent-dark); }
 .ic .cost span { font-size: 14px; }
 .ic .cost.good span { color: var(--on-navy-muted); }
 .ic .vs { font-family: var(--f-display); font-weight: 900; font-size: 22px; color: var(--muted); }
@@ -221,7 +226,7 @@
 .ic .timer { display: flex; gap: 10px; justify-content: center; width: 100%; }
 .ic .t-unit { background: var(--digit-card); color: #fff; border-radius: 10px; min-width: 84px; padding: 12px 8px 8px; display: grid; gap: 2px; }
 .ic .t-unit b { font-family: var(--f-display); font-weight: 900; font-size: 40px; line-height: 1; color: #fff; }
-.ic .t-unit span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #B7C8DC; }
+.ic .t-unit span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #D1D5DB; }
 .ic .final .icbtn { width: min(100%, 460px); }
 .ic .final .or { color: var(--muted); font-size: 15px; }
 .ic .final .or b { color: var(--ink); font-family: var(--f-display); font-size: 20px; }

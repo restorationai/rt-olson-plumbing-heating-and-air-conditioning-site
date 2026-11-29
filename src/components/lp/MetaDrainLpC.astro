@@ -44,7 +44,7 @@ const covers = [
   "Got a second slow drain? Your tech can clear it for $29 on the same visit",
 ];
 const areaNames = ["Corona", "Norco", "Eastvale", "Riverside", "Temescal Valley", "Chino Hills", "Ontario", "Lake Elsinore", "Temecula", "Murrieta"];
-const yellowCheck = `<svg class="check" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FFC233"/><path d="m6 10.3 2.6 2.6L14.2 7" stroke="#0B2A4A" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const yellowCheck = `<svg class="check" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#DC2626"/><path d="m6 10.3 2.6 2.6L14.2 7" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const greenCheck = (size: number) => `<svg class="check" width="${size}" height="${size}" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="var(--ok)"/><path d="m6 10.3 2.6 2.6L14.2 7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 ---
 
@@ -58,7 +58,12 @@ const greenCheck = (size: number) => `<svg class="check" width="${size}" height=
     <div class="wrap">
       <div class="hero-copy">
         <span class="eyebrow"><span>Serving <span data-city>Corona</span> and neighboring areas since {SINCE}</span></span>
-        <h1>Your clogged drain cleared for <span class="price">${PRICE}</span>.{regular > 0 && <Fragment> <span class="not">Not ${regular}.</span></Fragment>}</h1>
+        <h1 class="h1-a">Get Your Drain Cleaned for Just ${PRICE}</h1>
+        <div class="anchor-a">
+          {regular > 0 && <span class="was-a" aria-label={`Regular price $${regular}`}>${regular}</span>}
+          <span class="now-a">${PRICE}</span>
+          {save > 0 && <span class="save-a">Save ${save}</span>}
+        </div>
         <p class="lede">A licensed local RT Olson plumber clears your drain at one flat price and shows you what caused it.<span {...gAttrs}> If your drain isn't flowing when we're done, <strong>we leave and you pay nothing</strong>.</span></p>
         <div class="hero-mobile">
           <a class="icbtn btn-wide" href="#claim" data-open-quiz>{CTA}<small><span data-spots style="display:none">Only <span class="left-num num" data-spots-left></span> spots left · </span><span data-spots-alt>Takes 30 seconds · </span>No payment now</small></a>
@@ -176,11 +181,11 @@ const greenCheck = (size: number) => `<svg class="check" width="${size}" height=
     <div class="wrap">
       <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
         <defs><path id="ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
-        <circle cx="100" cy="100" r="96" fill="#FFC233"/>
-        <circle cx="100" cy="100" r="86" fill="none" stroke="#0B2A4A" stroke-width="2" stroke-dasharray="4 5"/>
-        <text font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="15" letter-spacing="3" fill="#0B2A4A"><textPath href="#ring">FLOW OR FREE · 100% GUARANTEED ·</textPath></text>
-        <text x="100" y="98" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="44" fill="#0B2A4A">$0</text>
-        <text x="100" y="124" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="13" letter-spacing="2" fill="#0B2A4A">IF NOT FLOWING</text>
+        <circle cx="100" cy="100" r="96" fill="#DC2626"/>
+        <circle cx="100" cy="100" r="86" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="4 5"/>
+        <text font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="15" letter-spacing="3" fill="#FFFFFF"><textPath href="#ring">FLOW OR FREE · 100% GUARANTEED ·</textPath></text>
+        <text x="100" y="98" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="44" fill="#FFFFFF">$0</text>
+        <text x="100" y="124" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="13" letter-spacing="2" fill="#FFFFFF">IF NOT FLOWING</text>
       </svg>
       <h2>The <em>Flow-or-Free</em> guarantee</h2>
       <p><strong>{G.line}</strong></p>
@@ -278,6 +283,13 @@ const greenCheck = (size: number) => `<svg class="check" width="${size}" height=
 
 <style is:global>
   /* version C additions in the Ironclad language */
+  /* A's exact headline + price anchor (Santino 11-29 round 5) */
+  .ic .hero h1.h1-a { text-transform: none; font-stretch: 90%; font-size: clamp(36px, 5.2vw, 64px); letter-spacing: -.01em; }
+  .ic .anchor-a { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-family: var(--f-display); }
+  .ic .anchor-a .was-a { font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; color: rgba(255,255,255,.6); text-decoration: line-through; text-decoration-color: #EF4444; text-decoration-thickness: 4px; }
+  .ic .anchor-a .now-a { font-size: clamp(64px, 8vw, 96px); font-weight: 900; line-height: 1; color: #fff; }
+  .ic .anchor-a .save-a { background: #FACC15; color: #111827; font-weight: 900; font-size: clamp(18px, 2vw, 24px); padding: 6px 12px; border-radius: 8px; transform: rotate(-4deg); }
+  @media (max-width: 960px) { .ic .anchor-a { justify-content: center; } }
   .ic .inv-row-2 { grid-template-columns: 24px minmax(0,1fr); }
   .ic .tech-cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; max-width: 980px; margin: 0 auto; }
   .ic .tech-card { margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; }

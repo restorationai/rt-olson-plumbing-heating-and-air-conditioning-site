@@ -1,68 +1,45 @@
 ---
 /*
- * MetaTopBar: the Ironclad top of the Meta $49 drain pages (Santino 11-29), all
- * versions: (1) the red countdown bar, sticky, DAYS : HOURS : MINUTES : SECONDS to
- * this week's close (Sunday 11:59pm PT, resets Monday; the Days group shows while
- * more than 0 days are left; MetaLpRuntime ticks it); (2) the cream promo strip
- * (META_LP.promoLabel, Bob's real $129); (3) the navy header row: logo left,
- * "Call or text us now" + the Meta number + "Available 24/7" right. Not sticky.
+ * MetaTopBar: the top of every version of the Meta $49 drain page, in RT Olson's
+ * black, white and red (Santino 11-29, round 5):
+ *  (1) a thin sticky black bar (round-3 height): "{promoLabel} · $49 deal ends in"
+ *      + small boxed DAYS : HOURS : MINUTES : SECONDS to this week's close (Sunday
+ *      11:59pm PT, resets Monday; the days box shows while more than 0 days are
+ *      left; MetaLpRuntime ticks it). The promo label rides in the bar itself (no
+ *      separate strip); an empty META_LP.promoLabel shows just the countdown.
+ *  (2) the header row Santino liked: logo left; "Call or text us now", the Meta
+ *      number and the green-dot "Available 24/7" right. White, not sticky.
  * Rendered by MetaLpShell straight inside <body>, so the bar can stick.
  */
 import { brand } from "~/lib/brand";
-import { META_LP, OFFER_FLAGS } from "~/data/meta-lp";
+import { META_LP } from "~/data/meta-lp";
 const { phone, phoneRaw, price, promoLabel, headerCallLabel } = META_LP;
-const regular = OFFER_FLAGS.regularPrice.on ? OFFER_FLAGS.regularPrice.amount : 0;
+const box = "inline-flex items-baseline justify-center rounded bg-white text-gray-950 font-black tabular-nums px-1 py-0.5 text-[13px] md:text-sm leading-none";
+const unit = "text-[9px] md:text-[10px] font-bold text-gray-500 ml-px";
 ---
-<div class="urgency" role="timer" aria-label="Time left on this week's $49 drain cleaning deal" data-wk-bar>
-  <div class="wrap">
-    <span class="u-text"><span class="long">This week's ${price} drain cleaning deal ends in:</span><span class="short">${price} deal ends in:</span></span>
-    <div class="cd num" aria-hidden="true">
-      <div class="cd-group" data-wk-days><small>Days</small><div class="cd-digits"><b data-wk="d">0</b></div></div>
-      <span class="cd-sep" data-wk-days>:</span>
-      <div class="cd-group"><small>Hours</small><div class="cd-digits"><b data-wk="h0">0</b><b data-wk="h1">0</b></div></div>
-      <span class="cd-sep">:</span>
-      <div class="cd-group"><small>Minutes</small><div class="cd-digits"><b data-wk="m0">0</b><b data-wk="m1">0</b></div></div>
-      <span class="cd-sep">:</span>
-      <div class="cd-group"><small>Seconds</small><div class="cd-digits"><b data-wk="s0">0</b><b data-wk="s1">0</b></div></div>
-    </div>
+<div class="sticky top-0 z-50 bg-gray-950 text-white px-2 py-1.5" role="timer" aria-label={`Time left on this week's $${price} drain cleaning deal`} data-wk-bar>
+  <div class="mx-auto max-w-6xl flex items-center justify-center gap-1.5 md:gap-2 text-[11px] md:text-sm font-bold whitespace-nowrap">
+    {promoLabel && <span class="uppercase tracking-wide text-red-400">{promoLabel}</span>}
+    {promoLabel && <span class="text-white/50" aria-hidden="true">·</span>}
+    <span><span class="hidden sm:inline">This week's ${price} deal ends in</span><span class="sm:hidden">{promoLabel ? "Ends in" : `$${price} deal ends in`}</span></span>
+    <span class="flex items-center gap-0.5 md:gap-1" aria-hidden="true">
+      <span class={box} data-wk-days><span data-wkt="d">0</span><span class={unit}>d</span></span>
+      <span class={box}><span data-wkt="h">00</span><span class={unit}>h</span></span>
+      <span class={box}><span data-wkt="m">00</span><span class={unit}>m</span></span>
+      <span class={box}><span data-wkt="s">00</span><span class={unit}>s</span></span>
+    </span>
   </div>
 </div>
 
-{promoLabel && (
-  <div class="promo">
-    <div class="wrap">
-      <b>{promoLabel}:</b> Get A Full Drain Cleaning For Just <strong>${price}</strong>{regular > 0 && <Fragment> <s>${regular}</s></Fragment>}
-    </div>
-  </div>
-)}
-
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label={`${brand.displayName} home`}>
-      <span class="logo-tile"><img src={brand.logoUrl} alt="" width="44" height="44" loading="eager" /></span>
-      <span class="brand-name">RT Olson<small>Plumbing, Heating &amp; Air</small></span>
+<header class="bg-white border-b border-gray-200">
+  <div class="mx-auto max-w-6xl px-4 py-2 flex items-center justify-between gap-3">
+    <a href="/" aria-label={`${brand.displayName} home`} class="no-underline flex items-center min-w-0">
+      <img src={brand.logoUrl} alt={brand.displayName} class="h-11 md:h-14 w-auto" loading="eager" />
     </a>
-    <div class="head-call">
-      <span class="lbl">{headerCallLabel}</span>
-      <a class="phone num" href={`tel:${phoneRaw}`}>{phone}</a>
-      <span class="avail">Available 24/7</span>
+    <div class="grid justify-items-end text-right leading-tight">
+      <span class="text-[11px] md:text-xs font-semibold text-gray-500">{headerCallLabel}</span>
+      <a href={`tel:${phoneRaw}`} class="no-underline font-black text-lg md:text-2xl whitespace-nowrap tabular-nums text-red-600 hover:text-red-700">{phone}</a>
+      <span class="inline-flex items-center gap-1.5 text-[11px] md:text-xs font-bold text-green-700"><span class="w-1.5 h-1.5 rounded-full bg-green-500 ring-[3px] ring-green-500/25"></span>Available 24/7</span>
     </div>
   </div>
 </header>
-
-<style is:global>
-  /* RT Olson's logo is a square image with a white ground: a white tile in the
-     spot where Ironclad's yellow icon tile sits */
-  .ic .logo-tile { width: 44px; height: 44px; border-radius: 9px; background: #fff; display: grid; place-items: center; overflow: hidden; flex: none; }
-  .ic .logo-tile img { width: 40px; height: 40px; object-fit: contain; }
-  @media (max-width: 720px) { .ic .logo-tile { width: 36px; height: 36px; } .ic .logo-tile img { width: 33px; height: 33px; } }
-  .ic .site-head .brand { color: var(--on-navy); }
-  .ic .site-head .phone { color: var(--on-navy); }
-  .ic .site-head .brand-name small { color: var(--on-navy-muted); }
-  .ic .site-head .phone { white-space: nowrap; }
-  .ic .site-head .brand { min-width: 0; }
-  @media (max-width: 420px) {
-    .ic .site-head .brand-name small { letter-spacing: .08em; font-size: 9.5px; }
-    .ic .site-head .head-call .phone { font-size: 18px; }
-  }
-</style>

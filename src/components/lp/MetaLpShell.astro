@@ -47,9 +47,14 @@ const license = (brand.licenseNumbers || [])[0] || "";
     <meta name="description" content={description} />
     <link rel="canonical" href={`${brand.canonicalUrl}${path}`} />
     <link rel="icon" type="image/png" href="/favicon-32x32.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Public+Sans:wght@400;500;600;700&family=Montserrat:wght@500;700&display=swap" />
+    {mbar === false && (
+      <Fragment>
+        {/* version C's type (the Ironclad reference fonts) */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Public+Sans:wght@400;500;600;700&display=swap" />
+      </Fragment>
+    )}
     {preloadImage && <link rel="preload" as="image" href={preloadImage.src} imagesrcset={preloadImage.srcset} imagesizes="100vw" />}
 
     <script is:inline define:vars={{ pixelId }}>
