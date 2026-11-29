@@ -50,6 +50,12 @@ const LEAD_WEBHOOKS = [
   "https://services.leadconnectorhq.com/hooks/PpMavzbSje8KveUcTI97/webhook-trigger/4a0ca9ca-0499-4784-a4c6-ba0503d9b801",
 ];
 const MIN_RENDER_MS = 3000;
+// Pages with their own tracking line (Meta Ads lane 11-29): the confirmation
+// text and auto-reply email point a lead from these pages at that number,
+// never the main NAP number, so the callback call stays attributed.
+const PAGE_PHONES: Record<string, string> = {
+  "/lp/49-drain-cleaning/": "(951) 261-8890",
+};
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -174,7 +180,7 @@ async function sendLeadAutoReply(env: Env, lead: Record<string, string>): Promis
   if (!env.SENDGRID_API_KEY) return "skipped:no-key";
   const to = (lead.email || "").trim();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return "skipped:no-email";
-  const phone = (brand.phone || "").trim();
+  const phone = (lead.callback_phone || brand.phone || "").trim();
   const lines = [
     `Hi ${(lead.name || "").split(" ")[0] || "there"},`,
     "",
@@ -309,6 +315,14 @@ async function sendSms(env: Env, lead: Record<string, string>): Promise<string> 
   return `error:${lastErr || "unknown"}`;
 }
 
+function prospectSmsBody(lead: Record<string, string>): string {
+  const displayPhone = (lead.callback_phone || brand.phone || brand.phoneRaw || "").trim();
+  return `${brand.shortName || brand.displayName}: got your request — ` +
+    `we're on it and will call you shortly.` +
+    (displayPhone ? ` For emergencies call us now: ${displayPhone}.` : "") +
+    ` Reply STOP to opt out.`;
+}
+
 async function sendProspectSms(env: Env, lead: Record<string, string>): Promise<string> {
   // C9 (Bob/RT Olson): one transactional confirmation to the LEAD, only
   // when they checked the consent box on the form. Points them at the
@@ -319,13 +333,7 @@ async function sendProspectSms(env: Env, lead: Record<string, string>): Promise<
   if (!lead.phone) return "skipped:no-phone";
   const sender = await resolveSmsSender(env);
   if ("skip" in sender) return sender.skip;
-  const displayPhone = (brand.phone || brand.phoneRaw || "").trim();
-  const body =
-    `${brand.shortName || brand.displayName}: got your request — ` +
-    `we're on it and will call you shortly.` +
-    (displayPhone ? ` For emergencies call us now: ${displayPhone}.` : "") +
-    ` Reply STOP to opt out.`;
-  const r = await twilioSend(sender, lead.phone, body);
+  const r = await twilioSend(sender, lead.phone, prospectSmsBody(lead));
   return r.ok ? "sent" : `error:${r.err}`;
 }
 
@@ -425,6 +433,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     // classification the DNI number swap uses, so leads attribute like calls.
     lead_source: clean(data.lead_source, 40) || "default",
     sms_consent: data.sms_consent === "yes" ? "yes" : "",
+    callback_phone: PAGE_PHONES[clean(data.landing_page, 200)] || "",
     attribution: [
       data.utm_source && `utm_source=${clean(data.utm_source, 80)}`,
       data.utm_medium && `utm_medium=${clean(data.utm_medium, 80)}`,
@@ -480,7 +489,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       }).catch(() => null);
       row = r && r.ok ? ((await r.json()) as unknown[])[0] : `error:${r ? r.status : "fetch"}`;
     }
-    return json({ ok: true, test: true, lead, row });
+    return json({ ok: true, test: true, lead, row,
+                  prospect_sms_preview: lead.sms_consent === "yes" ? prospectSmsBody(lead) : null });
   }
 
   const alertOn = await websiteLeadAlertOn(env);
