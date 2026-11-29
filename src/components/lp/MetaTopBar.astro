@@ -50,7 +50,7 @@ const hbox = "hk-box";
       </span>
     </div>
     <div class="hk-sale">
-      {promoLabel && <Fragment><strong>{promoLabel}</strong> | </Fragment>}Get your drain cleaned for just ${price}{regular > 0 && ` (reg. $${regular})`}<span {...gAttrs}> + Flow-or-Free guarantee</span>
+      <span>{promoLabel && <Fragment><strong>{promoLabel}</strong> | </Fragment>}Get your drain cleaned for just ${price}{regular > 0 && ` (reg. $${regular})`}<span {...gAttrs}> + Flow-or-Free guarantee</span></span>
     </div>
   </Fragment>
 ) : (
