@@ -30,7 +30,7 @@ When you submit a contact form, request an estimate, or call our office, we coll
 
 ### How We Use Your Information
 
-We use the information you share to respond to your inquiry, schedule estimates or service appointments, and, where you have authorized us to work with your insurance carrier, to document and coordinate your claim. We do not use your contact information for marketing campaigns, and we do not sell, rent, or trade your personal information to third parties.
+We use the information you share to respond to your inquiry, schedule estimates or service appointments, and, where you have authorized us to work with your insurance carrier, to document and coordinate your claim. We only contact you about your request or services you asked about, and we do not sell, rent, or trade your personal information to third parties.
 
 ### Insurance Coordination
 
@@ -75,3 +75,16 @@ If you encounter a barrier, a page that is difficult to read, a form that does n
 ---
 
 *Last updated: 2025. For questions about any of the above, reach us at office@rtoplumbing.com or (951) 344-5596. Our mailing address is 9064 Pulsar Ct. Suite J, Corona, CA 92883.*
+
+## SMS / Text Messaging Terms
+
+RT Olson Plumbing, Heating and Air Conditioning runs a customer care text program for customers and people who ask us to contact them about our services. By providing your mobile number and opting in (for example, by checking the text consent box on our contact or estimate form, or by asking us on a call to text you), you agree to these terms.
+
+- **Program:** RT Olson Plumbing, Heating and Air Conditioning customer care texts about your request: confirmations, scheduling, appointment reminders, technician arrival times, job updates, and follow-up after the job. We do not send marketing texts to anyone who has not separately opted in to them.
+- **Message frequency:** Message frequency varies.
+- **Cost:** Msg and data rates may apply.
+- **Opting out and help:** Reply STOP to opt out, HELP for help. After STOP you will receive one final message confirming you have been unsubscribed, and no further texts will be sent unless you opt in again.
+- **Support:** call us at (951) 344-5596 or email office@rtoplumbing.com.
+- **Not a condition of purchase:** consent to receive text messages is not a condition of purchasing any goods or services from us.
+- **Carriers:** Carriers are not liable for delayed or undelivered messages.
+- **Privacy:** we never share or sell your mobile number or your text messaging opt-in data and consent with third parties or affiliates for marketing purposes. See our [Privacy Policy](/privacy/).
