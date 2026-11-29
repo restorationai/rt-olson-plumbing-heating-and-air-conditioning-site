@@ -2,13 +2,13 @@
 // Order: ?city= from the ad URL, else Cloudflare's visitor city, else "Corona".
 // Only a town from his 45-town service area (plan-input) is ever shown, so a
 // ?city= value can never inject text and a visitor outside the area sees Corona.
-import areas from "../data/meta-lp-areas.json" with { type: "json" };
+import { TOWNS } from "../data/meta-lp-towns.ts";
 
 export const DEFAULT_CITY = "Corona";
 const norm = (s: unknown) =>
   String(s ?? "").toLowerCase().replace(/-ca$/, "").replace(/[^a-z]/g, "");
 const BY_KEY: Record<string, string> = Object.fromEntries(
-  (areas.towns as string[]).map((t) => [norm(t), t]),
+  TOWNS.map((t) => [norm(t), t]),
 );
 
 /** The canonical service-area town for a raw value, or "" when it is not one. */

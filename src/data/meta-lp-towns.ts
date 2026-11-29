@@ -1,0 +1,4 @@
+// His 45 service-area towns, in plan-input order (clients/rt-olson.../plan-input.json
+// service_areas). The {City} on the Meta $49 drain page is only ever one of these.
+// A .ts list (not JSON) so Pages Functions' bundler and plain node both import it.
+export const TOWNS: string[] = ["Corona", "Riverside", "Anaheim", "Santa Ana", "Fullerton", "Ontario", "Chino", "Norco", "Yorba Linda", "Eastvale", "Lake Elsinore", "Jurupa Valley", "Mira Loma", "Wildomar", "Temecula", "Murrieta", "Menifee", "Canyon Lake", "Sun City", "French Valley", "Winchester", "Ontario Ranch", "Chino Hills", "Fontana", "Upland", "Claremont", "Pomona", "Montclair", "Bloomington", "Rialto", "Diamond Bar", "San Bernardino", "Hemet", "San Jacinto", "Silverado", "Temescal Valley", "Lake Mathews", "Woodcrest", "Trabuco Canyon", "North Tustin", "Villa Park", "Home Gardens", "Coronita", "Williams Canyon", "Modjeska"];
