@@ -24,13 +24,21 @@ The site also collects basic, anonymized analytics data (pages visited, general 
 
 ## How We Use Your Information
 
-The information you share with us is used for one purpose: helping you. That means responding to your inquiry, scheduling an estimate or service appointment, and, where applicable, coordinating with your insurance carrier on your behalf and with your explicit authorization. We do not use your contact details for marketing campaigns, and we do not sell, rent, or trade your personal information to any third party.
+The information you share with us is used for one purpose: helping you. That means responding to your inquiry, scheduling an estimate or service appointment, and, where applicable, coordinating with your insurance carrier on your behalf and with your explicit authorization. We only contact you about your request or services you asked about, and we do not sell, rent, or trade your personal information to any third party.
 
 If your service involves an insurance claim, we may share job documentation (photos, scope notes, billing records) with your carrier or their adjuster. We do this only after you have authorized us to do so, either verbally or through a signed work-authorization form.
 
 ## How Long We Keep Your Information
 
 We retain service records, communications, and related documentation for as long as reasonably necessary to fulfill the service, comply with California contractor recordkeeping requirements, and resolve any billing or warranty questions that may arise after the job is complete. When records are no longer needed for those purposes, we dispose of them securely.
+
+## Text Messaging and Mobile Information
+
+RT Olson Plumbing, Heating and Air Conditioning sends text messages to people who give us their mobile number on our website forms or who ask us to contact them. We text you about your request: appointment scheduling and reminders, technician arrival times, job updates, and service follow-up after the job, such as a request to review our work.
+
+By providing your mobile number and opting in (for example, by checking the text consent box on our contact or estimate form, or by asking us on a call to text you), you agree to receive text messages from RT Olson Plumbing, Heating and Air Conditioning. Consent to receive texts is not a condition of any purchase. Message frequency varies. Msg and data rates may apply. Reply STOP to opt out, HELP for help, or call us at (951) 344-5596.
+
+Mobile phone numbers and text message opt-in data are never shared with or sold to third parties or affiliates for marketing purposes. Text messaging originator opt-in data and consent will not be shared with any third parties. RT Olson Plumbing, Heating and Air Conditioning collects your mobile number and your text opt-in consent (including when and how you gave it) only to send the messages you agreed to receive and to honor opt-out requests.
 
 ## Your Rights as a California Resident
 
