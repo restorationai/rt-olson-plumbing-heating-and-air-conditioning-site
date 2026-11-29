@@ -75,6 +75,19 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
   description={`Get your drain cleaned for just $49. Local RT Olson plumbers serving the Corona area since ${SINCE}, ${rating} stars from ${reviewCount} customers. Call ${META_PHONE}.`}
   path={path} variant={variant} ctaHref="#claim" preloadImage={hero}>
 
+  {/* the weekly schedule countdown: a thin bar pinned to the top while scrolling (Santino 11-29) */}
+  <div slot="topbar" data-countdown-box class="hidden sticky top-0 z-50 bg-gray-950 text-white px-3 py-1.5">
+    <div class="mx-auto max-w-6xl flex items-center justify-center gap-2 text-xs md:text-sm font-bold">
+      <span class="whitespace-nowrap"><span class="hidden sm:inline">This week's </span>$49 schedule closes in</span>
+      <span class="flex items-center gap-1" aria-live="off">
+        <span data-cd-days-wrap class="hidden items-center gap-1"><span class="inline-flex items-center justify-center min-w-[1.9rem] md:min-w-[2.2rem] rounded bg-white text-gray-950 font-black tabular-nums px-1 py-0.5 text-sm md:text-base leading-none" data-cd-d>0</span><span class="text-[10px] text-white/70">d</span></span>
+        <span class="inline-flex items-center justify-center min-w-[1.9rem] md:min-w-[2.2rem] rounded bg-white text-gray-950 font-black tabular-nums px-1 py-0.5 text-sm md:text-base leading-none" data-cd-h>00</span><span class="text-white/70">:</span>
+        <span class="inline-flex items-center justify-center min-w-[1.9rem] md:min-w-[2.2rem] rounded bg-white text-gray-950 font-black tabular-nums px-1 py-0.5 text-sm md:text-base leading-none" data-cd-m>00</span><span class="text-white/70">:</span>
+        <span class="inline-flex items-center justify-center min-w-[1.9rem] md:min-w-[2.2rem] rounded bg-white text-gray-950 font-black tabular-nums px-1 py-0.5 text-sm md:text-base leading-none" data-cd-s>00</span>
+      </span>
+    </div>
+  </div>
+
   <div class="text-white text-center text-sm md:text-base font-bold px-4 py-2.5" style={`background:${RED}`}>
     <MapPin size={15} class="inline -mt-0.5 mr-1" />Serving <span data-city>Corona</span> and neighboring areas since {SINCE}
   </div>
@@ -105,9 +118,6 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
       </div>
 
       <div class="mx-auto max-w-md grid gap-2 text-left [text-shadow:none]">
-        <div data-countdown-box class="hidden rounded-lg bg-white/10 border border-white/20 px-4 py-2.5 text-center">
-          <span class="text-white/90">This week's schedule closes in </span><strong class="text-yellow-300 tabular-nums" data-countdown></strong>
-        </div>
         <div data-spots-box class="hidden rounded-lg bg-white/10 border border-white/20 px-4 py-3">
           <p class="m-0 mb-2 font-bold text-white">Only <span data-spots-left></span> of {spots.capacity} $49 spots left this month</p>
           <div class="h-2.5 rounded-full bg-white/20 overflow-hidden"><div data-spots-bar class="h-full rounded-full bg-yellow-400" style="width:100%"></div></div>
@@ -305,25 +315,31 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
       var STAGING = /\.pages\.dev$/.test(location.hostname) || location.hostname === "localhost";
 
       // ---- urgency: this week's schedule closes Sunday 11:59pm Pacific, resets Monday
-      var cdBox = document.querySelector("[data-countdown-box]"), cd = document.querySelector("[data-countdown]");
+      var cdBox = document.querySelector("[data-countdown-box]");
       function pt(d) {
         var o = {};
         new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" })
           .formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
         return o;
       }
+      function two(n) { return (n < 10 ? "0" : "") + n; }
       function tick() {
         try {
           var p = pt(new Date());
           var dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday);
           var sod = (+p.hour) * 3600 + (+p.minute) * 60 + (+p.second);
           var left = (dow === 0 ? 0 : (7 - dow) * 86400) + (86399 - sod);
-          var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60);
-          cd.textContent = (d ? d + "d " : "") + h + "h " + (m < 10 ? "0" : "") + m + "m";
+          var d = Math.floor(left / 86400);
+          cdBox.querySelector("[data-cd-d]").textContent = String(d);
+          var dw = cdBox.querySelector("[data-cd-days-wrap]");
+          dw.classList.toggle("hidden", d === 0); dw.classList.toggle("inline-flex", d > 0);
+          cdBox.querySelector("[data-cd-h]").textContent = two(Math.floor(left % 86400 / 3600));
+          cdBox.querySelector("[data-cd-m]").textContent = two(Math.floor(left % 3600 / 60));
+          cdBox.querySelector("[data-cd-s]").textContent = two(left % 60);
           cdBox.classList.remove("hidden");
         } catch (e) { cdBox.classList.add("hidden"); }
       }
-      if (cd && cdBox) { tick(); setInterval(tick, 20000); }
+      if (cdBox) { tick(); setInterval(tick, 1000); }
 
       // ---- real claims this month (count only); counters hide when it can't be read
       function showClaims(n) {

@@ -85,7 +85,9 @@ const license = (brand.licenseNumbers || [])[0] || "";
   </head>
   <body class="min-h-screen flex flex-col bg-white font-sans antialiased text-gray-900" data-lp-path={path} data-lp-variant={variant}>
 
-    <header class="bg-white border-b border-gray-200 sticky top-0 z-40">
+    {/* thin sticky bar above the logo row (Santino 11-29: the countdown); the header itself scrolls away */}
+    <slot name="topbar" />
+    <header class="bg-white border-b border-gray-200">
       <div class="mx-auto max-w-6xl px-4 py-2.5 flex items-center justify-between gap-3">
         <a href="/" aria-label={brand.displayName} class="no-underline flex items-center min-w-0">
           <img src={brand.logoUrl} alt={brand.displayName} class="h-9 md:h-11 w-auto max-w-[150px] md:max-w-none" loading="eager" />
