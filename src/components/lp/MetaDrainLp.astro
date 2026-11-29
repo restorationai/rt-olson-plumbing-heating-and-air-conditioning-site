@@ -221,7 +221,7 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
   </section>
 
   {/* THE QUIZ: opens in place from every CTA */}
-  <div id="claim" data-quiz-overlay class="hidden fixed inset-0 z-[60] bg-gray-950/70 md:p-6 md:flex md:items-center md:justify-center" role="dialog" aria-modal="true" aria-label={CTA}>
+  <div id="claim" data-quiz-overlay class="hidden fixed inset-0 z-[60] bg-gray-950/70 md:p-6 items-center justify-center" role="dialog" aria-modal="true" aria-label={CTA}>
     <div class="relative bg-white w-full h-full md:h-auto md:max-h-[92vh] md:max-w-lg md:rounded-2xl overflow-y-auto p-5 pt-4 md:p-7" data-quiz>
       <div class="flex items-center justify-between mb-2">
         <button type="button" data-back class="invisible inline-flex items-center gap-0.5 text-gray-500 bg-transparent border-0 p-1 font-bold uppercase tracking-wide text-xs cursor-pointer"><ChevronLeft size={14} /> Back</button>
@@ -319,7 +319,7 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
           var sod = (+p.hour) * 3600 + (+p.minute) * 60 + (+p.second);
           var left = (dow === 0 ? 0 : (7 - dow) * 86400) + (86399 - sod);
           var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60);
-          cd.textContent = d + "d " + h + "h " + (m < 10 ? "0" : "") + m + "m";
+          cd.textContent = (d ? d + "d " : "") + h + "h " + (m < 10 ? "0" : "") + m + "m";
           cdBox.classList.remove("hidden");
         } catch (e) { cdBox.classList.add("hidden"); }
       }
@@ -362,11 +362,11 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
       }
       function open(e) {
         if (e) e.preventDefault();
-        overlay.classList.remove("hidden");
+        overlay.classList.remove("hidden"); overlay.classList.add("flex");
         document.documentElement.style.overflow = "hidden";
         if (!done && step > TOTAL) go(1);
       }
-      function close() { overlay.classList.add("hidden"); document.documentElement.style.overflow = ""; }
+      function close() { overlay.classList.remove("flex"); overlay.classList.add("hidden"); document.documentElement.style.overflow = ""; }
       document.querySelectorAll("[data-open-quiz]").forEach(function (a) { a.addEventListener("click", open); });
       quiz.querySelector("[data-close]").addEventListener("click", close);
       overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });

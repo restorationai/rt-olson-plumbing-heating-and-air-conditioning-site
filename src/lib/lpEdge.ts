@@ -5,7 +5,7 @@
 //  2. Unconfirmed promises ([data-unconfirmed], e.g. the guarantee until Bob
 //     OKs its wording): revealed on *.pages.dev previews, REMOVED from the HTML
 //     on his real domain. They ship hidden, so without this step they never show.
-import { pickCity } from "./lpCity";
+import { pickCity } from "./lpCity.ts";
 
 export const isPreviewHost = (host: string) => /\.pages\.dev$/.test(host) || host === "localhost";
 
