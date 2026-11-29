@@ -429,18 +429,58 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       data.utm_source && `utm_source=${clean(data.utm_source, 80)}`,
       data.utm_medium && `utm_medium=${clean(data.utm_medium, 80)}`,
       data.utm_campaign && `utm_campaign=${clean(data.utm_campaign, 120)}`,
+      // Meta ads LP (11-29, /lp/49-drain-cleaning/): the ad id rides utm_content;
+      // _fbp/_fbc cookies + the pixel's Lead event_id are kept for the later
+      // Conversions API match and dedupe.
+      data.utm_content && `utm_content=${clean(data.utm_content, 120)}`,
       // D17 (2026-09-16): real click-id values, not just "present" — the
       // id is what ties a lead (and any later offline conversion upload)
       // back to the exact ad click.
       data.gclid && `gclid=${clean(data.gclid, 120)}`,
       data.msclkid && `msclkid=${clean(data.msclkid, 120)}`,
       data.fbclid && `fbclid=${clean(data.fbclid, 120)}`,
+      data.fbp && `fbp=${clean(data.fbp, 80)}`,
+      data.fbc && `fbc=${clean(data.fbc, 200)}`,
+      data.meta_event_id && `meta_event_id=${clean(data.meta_event_id, 60)}`,
+      data.offer && `offer=${clean(data.offer, 60)}`,
       data.referrer && `ref=${clean(data.referrer, 200)}`,
       data.landing_page && `landing=${clean(data.landing_page, 200)}`,
     ].filter(Boolean).join(" | "),
   };
   if (!lead.name || !lead.phone || !lead.city) {
     return json({ ok: false, error: "missing-required-fields" }, 400);
+  }
+
+  // TEST MODE (11-29, Meta LP end-to-end check): a request carrying the
+  // header x-rankai-test: 1 is parsed and stored like a real lead, but emails,
+  // texts, the Nonstop webhook and the CRM contact are all skipped, and the
+  // stored row is returned so the tester can delete it. Browsers never send
+  // this header from the form, so a real lead can never land here.
+  if (request.headers.get("x-rankai-test") === "1") {
+    let row: unknown = null;
+    if (env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) {
+      const r = await fetch(`${env.SUPABASE_URL}/rest/v1/marketing_form_submissions`, {
+        method: "POST",
+        headers: {
+          apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+          Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+          "Content-Type": "application/json", Prefer: "return=representation",
+        },
+        body: JSON.stringify({
+          company_id: env.COMPANY_ID || null,
+          name: lead.name, phone: lead.phone, city: lead.city,
+          email: lead.email || null, description: lead.description || null,
+          lead_source: lead.lead_source, attribution: lead.attribution || null,
+          notify_status: { test: true, email: { status: "skipped:test" },
+                           sms: { status: "skipped:test" },
+                           prospect_sms: { status: "skipped:test", consent: lead.sms_consent === "yes" },
+                           auto_reply: { status: "skipped:test" },
+                           webhook: { status: "skipped:test" } },
+        }),
+      }).catch(() => null);
+      row = r && r.ok ? ((await r.json()) as unknown[])[0] : `error:${r ? r.status : "fetch"}`;
+    }
+    return json({ ok: true, test: true, lead, row });
   }
 
   const alertOn = await websiteLeadAlertOn(env);
