@@ -1,0 +1,68 @@
+---
+/*
+ * MetaTopBar: the Ironclad top of the Meta $49 drain pages (Santino 11-29), all
+ * versions: (1) the red countdown bar, sticky, DAYS : HOURS : MINUTES : SECONDS to
+ * this week's close (Sunday 11:59pm PT, resets Monday; the Days group shows while
+ * more than 0 days are left; MetaLpRuntime ticks it); (2) the cream promo strip
+ * (META_LP.promoLabel, Bob's real $129); (3) the navy header row: logo left,
+ * "Call or text us now" + the Meta number + "Available 24/7" right. Not sticky.
+ * Rendered by MetaLpShell straight inside <body>, so the bar can stick.
+ */
+import { brand } from "~/lib/brand";
+import { META_LP, OFFER_FLAGS } from "~/data/meta-lp";
+const { phone, phoneRaw, price, promoLabel, headerCallLabel } = META_LP;
+const regular = OFFER_FLAGS.regularPrice.on ? OFFER_FLAGS.regularPrice.amount : 0;
+---
+<div class="urgency" role="timer" aria-label="Time left on this week's $49 drain cleaning deal" data-wk-bar>
+  <div class="wrap">
+    <span class="u-text"><span class="long">This week's ${price} drain cleaning deal ends in:</span><span class="short">${price} deal ends in:</span></span>
+    <div class="cd num" aria-hidden="true">
+      <div class="cd-group" data-wk-days><small>Days</small><div class="cd-digits"><b data-wk="d">0</b></div></div>
+      <span class="cd-sep" data-wk-days>:</span>
+      <div class="cd-group"><small>Hours</small><div class="cd-digits"><b data-wk="h0">0</b><b data-wk="h1">0</b></div></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-group"><small>Minutes</small><div class="cd-digits"><b data-wk="m0">0</b><b data-wk="m1">0</b></div></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-group"><small>Seconds</small><div class="cd-digits"><b data-wk="s0">0</b><b data-wk="s1">0</b></div></div>
+    </div>
+  </div>
+</div>
+
+{promoLabel && (
+  <div class="promo">
+    <div class="wrap">
+      <b>{promoLabel}:</b> Get A Full Drain Cleaning For Just <strong>${price}</strong>{regular > 0 && <Fragment> <s>${regular}</s></Fragment>}
+    </div>
+  </div>
+)}
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label={`${brand.displayName} home`}>
+      <span class="logo-tile"><img src={brand.logoUrl} alt="" width="44" height="44" loading="eager" /></span>
+      <span class="brand-name">RT Olson<small>Plumbing, Heating &amp; Air</small></span>
+    </a>
+    <div class="head-call">
+      <span class="lbl">{headerCallLabel}</span>
+      <a class="phone num" href={`tel:${phoneRaw}`}>{phone}</a>
+      <span class="avail">Available 24/7</span>
+    </div>
+  </div>
+</header>
+
+<style is:global>
+  /* RT Olson's logo is a square image with a white ground: a white tile in the
+     spot where Ironclad's yellow icon tile sits */
+  .ic .logo-tile { width: 44px; height: 44px; border-radius: 9px; background: #fff; display: grid; place-items: center; overflow: hidden; flex: none; }
+  .ic .logo-tile img { width: 40px; height: 40px; object-fit: contain; }
+  @media (max-width: 720px) { .ic .logo-tile { width: 36px; height: 36px; } .ic .logo-tile img { width: 33px; height: 33px; } }
+  .ic .site-head .brand { color: var(--on-navy); }
+  .ic .site-head .phone { color: var(--on-navy); }
+  .ic .site-head .brand-name small { color: var(--on-navy-muted); }
+  .ic .site-head .phone { white-space: nowrap; }
+  .ic .site-head .brand { min-width: 0; }
+  @media (max-width: 420px) {
+    .ic .site-head .brand-name small { letter-spacing: .08em; font-size: 9.5px; }
+    .ic .site-head .head-call .phone { font-size: 18px; }
+  }
+</style>

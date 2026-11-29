@@ -11,6 +11,8 @@
  *   - window.metaLead (bundled script, src/lib/metaLpParams): attribution + submit
  */
 import "~/styles/global.css";
+import "~/styles/ironclad.css";
+import MetaTopBar from "~/components/lp/MetaTopBar.astro";
 import { brand } from "~/lib/brand";
 import { META_LP } from "~/data/meta-lp";
 import { Phone } from "@lucide/astro";
@@ -19,11 +21,13 @@ interface Props {
   title: string;
   description: string;
   path: string;
-  variant: "A" | "B";
+  variant: "A" | "B" | "C";
   ctaHref: string;
+  /** false = the page draws its own sticky mobile bar (version C, Ironclad style) */
+  mbar?: boolean;
   preloadImage?: { src: string; srcset: string };
 }
-const { title, description, path, variant, ctaHref, preloadImage } = Astro.props;
+const { title, description, path, variant, ctaHref, preloadImage, mbar = true } = Astro.props;
 const { phone, phoneRaw, pixelId, cta } = META_LP;
 const RED = "#dc2626";
 const ga4 = (brand as any).ga4MeasurementId || "";
@@ -43,6 +47,9 @@ const license = (brand.licenseNumbers || [])[0] || "";
     <meta name="description" content={description} />
     <link rel="canonical" href={`${brand.canonicalUrl}${path}`} />
     <link rel="icon" type="image/png" href="/favicon-32x32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Public+Sans:wght@400;500;600;700&family=Montserrat:wght@500;700&display=swap" />
     {preloadImage && <link rel="preload" as="image" href={preloadImage.src} imagesrcset={preloadImage.srcset} imagesizes="100vw" />}
 
     <script is:inline define:vars={{ pixelId }}>
@@ -83,20 +90,10 @@ const license = (brand.licenseNumbers || [])[0] || "";
     )}
 
   </head>
-  <body class="min-h-screen flex flex-col bg-white font-sans antialiased text-gray-900" data-lp-path={path} data-lp-variant={variant}>
+  <body class="ic min-h-screen flex flex-col bg-white font-sans antialiased text-gray-900" data-lp-path={path} data-lp-variant={variant}>
 
-    {/* thin sticky bar above the logo row (Santino 11-29: the countdown); the header itself scrolls away */}
-    <slot name="topbar" />
-    <header class="bg-white border-b border-gray-200">
-      <div class="mx-auto max-w-6xl px-4 py-2.5 flex items-center justify-between gap-3">
-        <a href="/" aria-label={brand.displayName} class="no-underline flex items-center min-w-0">
-          <img src={brand.logoUrl} alt={brand.displayName} class="h-9 md:h-11 w-auto max-w-[150px] md:max-w-none" loading="eager" />
-        </a>
-        <a href={`tel:${phoneRaw}`} class="inline-flex items-center gap-2 rounded-md px-3 py-2 md:px-4 font-bold no-underline text-white text-sm md:text-base whitespace-nowrap" style={`background:${RED}`}>
-          <Phone size={16} stroke-width={2.5} /> {phone}
-        </a>
-      </div>
-    </header>
+    {/* Ironclad top (Santino 11-29): sticky countdown bar, promo strip, header row (not sticky) */}
+    <MetaTopBar />
 
     <main class="flex-1">
       <slot />
@@ -119,10 +116,10 @@ const license = (brand.licenseNumbers || [])[0] || "";
       </div>
     </footer>
 
-    <div id="lp-call-bar" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-gray-200 shadow-[0_-4px_24px_rgba(0,0,0,0.12)] p-2 grid grid-cols-[auto_1fr] gap-2">
+    {mbar && <div id="lp-call-bar" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-gray-200 shadow-[0_-4px_24px_rgba(0,0,0,0.12)] p-2 grid grid-cols-[auto_1fr] gap-2">
       <a href={`tel:${phoneRaw}`} class="inline-flex items-center justify-center gap-1 text-white font-bold px-2.5 py-3 rounded-md no-underline text-[13px] whitespace-nowrap" style={`background:${RED}`}><Phone size={14} stroke-width={2.5} /> {phone}</a>
       <a href={ctaHref} data-cta data-open-quiz class="inline-flex items-center justify-center font-bold px-2 py-3 rounded-md no-underline text-[13px] whitespace-nowrap bg-gray-900 text-white">{cta}</a>
-    </div>
+    </div>}
 
     <script>
       // window.metaLead: the one attribution + submit helper of these pages.
@@ -130,7 +127,8 @@ const license = (brand.licenseNumbers || [])[0] || "";
       import { pickVariant, adParams, isMetaVisit, fbcValue } from "~/lib/metaLpParams";
       const body = document.body;
       const path = body.dataset.lpPath || location.pathname;
-      const pageVariant = body.dataset.lpVariant === "B" ? "B" : "A";
+      const pv = body.dataset.lpVariant;
+      const pageVariant = pv === "B" || pv === "C" ? pv : "A";
       const q = new URLSearchParams(location.search);
       const renderedAt = Date.now();
       // click ids at landing, saved in the same store the site uses

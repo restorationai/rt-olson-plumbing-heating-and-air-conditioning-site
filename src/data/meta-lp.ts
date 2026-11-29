@@ -14,6 +14,14 @@ export const META_LP = {
   price: 49,
   // founded_year 2014 (plan-input intake, brand.ts foundedYear)
   since: "2014",
+  // Ironclad header label (Santino 11-29). NOTE: whether (951) 261-8890 takes
+  // TEXTS is unconfirmed (it rings his ServiceTitan line); if it does not,
+  // change this to "Call us now".
+  headerCallLabel: "Call or text us now",
+  // the cream promo strip under the countdown (Ironclad, Santino 11-29). Empty
+  // = no strip. Black Friday has passed (11-29); Santino may switch it to
+  // "CYBER WEEK DEAL".
+  promoLabel: "BLACK FRIDAY DEAL",
 };
 
 export const OFFER_FLAGS = {
@@ -34,6 +42,10 @@ export const OFFER_FLAGS = {
     on: true,
     amount: 129,
   },
+  // Ironclad claims NOT confirmed for Bob (Santino 11-29): off until Bob says
+  // yes on Monday's call. On = the line shows on version C's offer card/ticks.
+  sameDay: { on: false, copy: "Same-day service, 7 days a week" },
+  noTripFee: { on: false, copy: "No trip fee, no after-hours fee" },
   // Monthly $49 spots counter. capacity = Bob's monthly capacity. 40 is a
   // PLACEHOLDER: until capacityConfirmed is true the counter never shows on
   // his real domain (staging previews show it with a "placeholder" label).

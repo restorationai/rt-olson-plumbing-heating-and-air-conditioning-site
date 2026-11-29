@@ -26,8 +26,8 @@ export function buildAttribution(data: Record<string, unknown>): string {
     data.fbc && `fbc=${clean(data.fbc, 200)}`,
     data.meta_event_id && `meta_event_id=${clean(data.meta_event_id, 60)}`,
     data.offer && `offer=${clean(data.offer, 60)}`,
-    // A/B (Santino 11-29): only A or B is ever recorded
-    (variant === "A" || variant === "B") && `variant=${variant}`,
+    // split test (Santino 11-29): only A, B or C is ever recorded
+    (variant === "A" || variant === "B" || variant === "C") && `variant=${variant}`,
     data.quiz && `quiz=${clean(data.quiz, 250)}`,
     data.referrer && `ref=${clean(data.referrer, 200)}`,
     data.landing_page && `landing=${clean(data.landing_page, 200)}`,

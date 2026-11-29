@@ -58,6 +58,7 @@ const MIN_RENDER_MS = 3000;
 const PAGE_PHONES: Record<string, string> = {
   "/lp/49-drain-cleaning/": META_LP.phone,        // Meta LP A
   "/lp/49-drain-cleaning-quiz/": META_LP.phone,   // Meta LP B (quiz)
+  "/lp/49-drain-cleaning-v2/": META_LP.phone,     // Meta LP C (Ironclad port)
 };
 
 const json = (body: unknown, status = 200) =>

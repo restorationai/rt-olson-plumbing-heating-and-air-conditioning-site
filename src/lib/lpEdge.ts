@@ -24,6 +24,7 @@ export const lpEdge: PagesFunction = async ({ request, next }) => {
       element(e) {
         if (!preview) { e.remove(); return; }
         e.setAttribute("class", (e.getAttribute("class") || "").replace(/(^|\s)hidden(\s|$)/, " ").trim());
+        if (/display:\s*none/.test(e.getAttribute("style") || "")) e.removeAttribute("style");
       },
     })
     .transform(res);
