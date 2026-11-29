@@ -1,6 +1,7 @@
 ---
 /*
- * META ADS $49 DRAIN PAGE, VERSION C (/lp/49-drain-cleaning-v2/, Santino 11-29): a
+ * META ADS $49 DRAIN PAGE, VERSIONS C AND A. C = /lp/49-drain-cleaning-v2/; A =
+ * /lp/49-drain-cleaning/, the same page under the HokaLash top stack (round 6). C is a
  * faithful port of the Ironclad reference page's layout, sections and styling
  * (src/styles/ironclad.css), filled with RT OLSON'S REAL facts only.
  *
@@ -16,8 +17,13 @@ import { META_LP, OFFER_FLAGS } from "~/data/meta-lp";
 import MetaLpShell from "~/components/lp/MetaLpShell.astro";
 import MetaLpRuntime from "~/components/lp/MetaLpRuntime.astro";
 
-interface Props { path: string }
-const { path } = Astro.props;
+interface Props {
+  path: string;
+  /** "C" = the Ironclad port; "A" = the same page under the HokaLash top stack (round 6) */
+  variant?: "A" | "C";
+}
+const { path, variant = "C" } = Astro.props;
+const stack = variant === "A" ? "hoka" : "default";
 const { phone, phoneRaw, cta: CTA, price: PRICE, since: SINCE, headerCallLabel } = META_LP;
 const callVerb = /text/i.test(headerCallLabel) ? "call or text" : "call";
 const regular = OFFER_FLAGS.regularPrice.on ? OFFER_FLAGS.regularPrice.amount : 0;
@@ -51,13 +57,13 @@ const greenCheck = (size: number) => `<svg class="check" width="${size}" height=
 <MetaLpShell
   title="Your Clogged Drain Cleared for $49 | RT Olson Plumbing"
   description={`Your clogged drain cleared for $49, not $${regular}. Local RT Olson plumbers serving the Corona area since ${SINCE}, ${rating} stars from ${reviewCount} Google reviews. Call ${phone}.`}
-  path={path} variant="C" ctaHref="#claim" mbar={false}>
+  path={path} variant={variant} ctaHref="#claim" mbar={false} stack={stack}>
 
 <div class="icx" id="top">
   <section class="hero" data-hero>
     <div class="wrap">
       <div class="hero-copy">
-        <span class="eyebrow"><span>Serving <span data-city>Corona</span> and neighboring areas since {SINCE}</span></span>
+        {stack === "default" && <span class="eyebrow"><span>Serving <span data-city>Corona</span> and neighboring areas since {SINCE}</span></span>}
         <h1 class="h1-a">Get Your Drain Cleaned for Just ${PRICE}</h1>
         <div class="anchor-a">
           {regular > 0 && <span class="was-a" aria-label={`Regular price $${regular}`}>${regular}</span>}

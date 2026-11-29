@@ -7,11 +7,11 @@
 /** URL params copied onto every lead, as sent (clipped). */
 export const ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"] as const;
 
-export type Variant = "A" | "B" | "C";
-/** ?v= only when it is A, B or C (any case); otherwise the page's own variant. */
+export type Variant = "A" | "B" | "C" | "D";
+/** ?v= only when it is A, B, C or D (any case); otherwise the page's own variant. */
 export function pickVariant(v: string | null | undefined, pageVariant: Variant): Variant {
   const x = String(v ?? "").trim().toUpperCase();
-  return x === "A" || x === "B" || x === "C" ? x : pageVariant;
+  return x === "A" || x === "B" || x === "C" || x === "D" ? x : pageVariant;
 }
 
 /** The ad-URL params a lead keeps. */

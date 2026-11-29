@@ -22,6 +22,12 @@ export const META_LP = {
   // = no strip. Black Friday has passed (11-29); Santino may switch it to
   // "CYBER WEEK DEAL".
   promoLabel: "BLACK FRIDAY DEAL",
+  // the name beside the logo in the nav (Santino 11-29 round 6)
+  navName: "RT Olson Plumbing, Heating and Air",
+  // Bob's REAL number of customers served, e.g. "20,000" (Santino suggested
+  // 20,000; Bob confirms on Monday's call). EMPTY = never shown: version A's
+  // desktop trust bar shows the Google rating instead. Never invent it.
+  customersServed: "",
 };
 
 export const OFFER_FLAGS = {

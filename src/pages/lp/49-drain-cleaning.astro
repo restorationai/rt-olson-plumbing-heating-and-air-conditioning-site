@@ -1,7 +1,8 @@
 ---
-// Meta ads $49 drain cleaning page, variant A (Santino 11-29 rebuild). The same
-// page also lives at /lp/49-drain-cleaning-quiz/ (variant B) for a later split
-// test; ?v=A|B from the ad overrides. Page: src/components/lp/MetaDrainLp.astro.
-import MetaDrainLp from "~/components/lp/MetaDrainLp.astro";
+// Meta ads $49 drain cleaning page, VERSION A (Santino 11-29 round 6): version C's
+// page (MetaDrainLpC) under the HokaLash top stack (countdown, sale strip, nav,
+// trust bar). That top stack is the ONE difference from C (/lp/49-drain-cleaning-v2/):
+// the split test. ?v=A|B|C from the ad overrides the recorded variant.
+import MetaDrainLpC from "~/components/lp/MetaDrainLpC.astro";
 ---
-<MetaDrainLp variant="A" path="/lp/49-drain-cleaning/" />
+<MetaDrainLpC variant="A" path="/lp/49-drain-cleaning/" />
