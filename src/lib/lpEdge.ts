@@ -1,0 +1,33 @@
+// lpEdge: the edge step of the Meta $49 drain page (functions/lp/<path>/_middleware.ts).
+//  1. {City}: every [data-city] element + <meta name="lp-city"> get pickCity()
+//     (?city= first, then Cloudflare's city, only his 45 service-area towns,
+//     else Corona), set as text, never HTML.
+//  2. Unconfirmed promises ([data-unconfirmed], e.g. the guarantee until Bob
+//     OKs its wording): revealed on *.pages.dev previews, REMOVED from the HTML
+//     on his real domain. They ship hidden, so without this step they never show.
+import { pickCity } from "./lpCity";
+
+export const isPreviewHost = (host: string) => /\.pages\.dev$/.test(host) || host === "localhost";
+
+export const lpEdge: PagesFunction = async ({ request, next }) => {
+  const res = await next();
+  if (request.method !== "GET") return res;
+  if (!(res.headers.get("content-type") || "").includes("text/html")) return res;
+  const url = new URL(request.url);
+  let city = "Corona";
+  try { city = pickCity(url.searchParams.get("city"), (request as any).cf); } catch { /* keep Corona */ }
+  const preview = isPreviewHost(url.hostname);
+  const out = new HTMLRewriter()
+    .on("[data-city]", { element(e) { e.setInnerContent(city); } })
+    .on('meta[name="lp-city"]', { element(e) { e.setAttribute("content", city); } })
+    .on("[data-unconfirmed]", {
+      element(e) {
+        if (!preview) { e.remove(); return; }
+        e.setAttribute("class", (e.getAttribute("class") || "").replace(/(^|\s)hidden(\s|$)/, " ").trim());
+      },
+    })
+    .transform(res);
+  const h = new Headers(out.headers);
+  h.set("Cache-Control", "private, no-store");
+  return new Response(out.body, { status: out.status, headers: h });
+};

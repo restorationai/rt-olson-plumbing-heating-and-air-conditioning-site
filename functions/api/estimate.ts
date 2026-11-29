@@ -29,6 +29,7 @@
 // brand.ts so this file is identical across client sites.
 import { brand } from "../../src/lib/brand";
 import { META_LP } from "../../src/data/meta-lp";
+import { buildAttribution, clean } from "../../src/lib/leadAttribution";
 
 type Env = {
   SENDGRID_API_KEY?: string;
@@ -65,8 +66,6 @@ const json = (body: unknown, status = 200) =>
     headers: { "Content-Type": "application/json" },
   });
 
-const clean = (v: unknown, max: number) =>
-  String(v ?? "").replace(/\s+/g, " ").trim().slice(0, max);
 
 // The client's own switch for this alert (Santino 12-02, the app's Alerts and
 // notifications section): integration_settings.call_alerts.website_lead. Only
@@ -483,31 +482,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     lead_source: clean(data.lead_source, 40) || "default",
     sms_consent: data.sms_consent === "yes" ? "yes" : "",
     callback_phone: PAGE_PHONES[clean(data.landing_page, 200)] || "",
-    attribution: [
-      data.utm_source && `utm_source=${clean(data.utm_source, 80)}`,
-      data.utm_medium && `utm_medium=${clean(data.utm_medium, 80)}`,
-      data.utm_campaign && `utm_campaign=${clean(data.utm_campaign, 120)}`,
-      // Meta ads LP (11-29, /lp/49-drain-cleaning/): the ad id rides utm_content;
-      // _fbp/_fbc cookies + the pixel's Lead event_id are kept for the later
-      // Conversions API match and dedupe.
-      data.utm_content && `utm_content=${clean(data.utm_content, 120)}`,
-      // D17 (2026-09-16): real click-id values, not just "present" — the
-      // id is what ties a lead (and any later offline conversion upload)
-      // back to the exact ad click.
-      data.gclid && `gclid=${clean(data.gclid, 120)}`,
-      data.msclkid && `msclkid=${clean(data.msclkid, 120)}`,
-      data.fbclid && `fbclid=${clean(data.fbclid, 120)}`,
-      data.fbp && `fbp=${clean(data.fbp, 80)}`,
-      data.fbc && `fbc=${clean(data.fbc, 200)}`,
-      data.meta_event_id && `meta_event_id=${clean(data.meta_event_id, 60)}`,
-      data.offer && `offer=${clean(data.offer, 60)}`,
-      // A/B (Santino 11-29): A = /lp/49-drain-cleaning/, B = the quiz funnel;
-      // quiz = B's answers, also written out in the description.
-      data.variant && `variant=${clean(data.variant, 8)}`,
-      data.quiz && `quiz=${clean(data.quiz, 200)}`,
-      data.referrer && `ref=${clean(data.referrer, 200)}`,
-      data.landing_page && `landing=${clean(data.landing_page, 200)}`,
-    ].filter(Boolean).join(" | "),
+    attribution: buildAttribution(data),
   };
   if (!lead.name || !lead.phone || !lead.city) {
     return json({ ok: false, error: "missing-required-fields" }, 400);
