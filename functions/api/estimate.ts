@@ -28,6 +28,7 @@
 // Brand identity (client email, phone, domain) is imported from the site's own
 // brand.ts so this file is identical across client sites.
 import { brand } from "../../src/lib/brand";
+import { META_LP } from "../../src/data/meta-lp";
 
 type Env = {
   SENDGRID_API_KEY?: string;
@@ -54,7 +55,8 @@ const MIN_RENDER_MS = 3000;
 // text and auto-reply email point a lead from these pages at that number,
 // never the main NAP number, so the callback call stays attributed.
 const PAGE_PHONES: Record<string, string> = {
-  "/lp/49-drain-cleaning/": "(951) 261-8890",
+  "/lp/49-drain-cleaning/": META_LP.phone,        // Meta LP A
+  "/lp/49-drain-cleaning-quiz/": META_LP.phone,   // Meta LP B (quiz)
 };
 
 const json = (body: unknown, status = 200) =>
