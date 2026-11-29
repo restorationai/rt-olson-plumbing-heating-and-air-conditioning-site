@@ -1,0 +1,178 @@
+---
+/*
+ * MetaLpShell: the frame shared by the Meta ads landing pages (A: /lp/49-drain-cleaning/,
+ * B: /lp/49-drain-cleaning-quiz/). Meta Ads lane, Santino 11-28/11-29.
+ *   - noindex,nofollow (the sitemap filter and llms.txt already leave /lp/ out)
+ *   - Meta pixel base code (PageView) on these pages only; window.metaLead.lead()
+ *     fires the Lead event after a successful submit
+ *   - the Meta number in the header, footer and sticky bar; DniSwap is deliberately
+ *     NOT included, so the sitewide swap can never rewrite it
+ *   - BDA's GTM container is left off so no second tag double-counts
+ *   - window.metaLead: the one attribution + submit helper both pages use
+ */
+import "~/styles/global.css";
+import { brand } from "~/lib/brand";
+import { META_LP } from "~/data/meta-lp";
+import { Phone } from "@lucide/astro";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  variant: "A" | "B";
+  ctaHref: string;
+  preloadImage?: { src: string; srcset: string };
+}
+const { title, description, path, variant, ctaHref, preloadImage } = Astro.props;
+const { phone, phoneRaw, pixelId, cta } = META_LP;
+const RED = "#dc2626";
+const ga4 = (brand as any).ga4MeasurementId || "";
+const clarity = (brand as any).clarityProjectId || "";
+const license = (brand.licenseNumbers || [])[0] || "";
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="color-scheme" content="light" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={`${brand.canonicalUrl}${path}`} />
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" />
+    {preloadImage && <link rel="preload" as="image" href={preloadImage.src} imagesrcset={preloadImage.srcset} imagesizes="100vw" />}
+
+    <script is:inline define:vars={{ pixelId }}>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', pixelId);
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`} /></noscript>
+
+    {ga4 && (
+      <Fragment>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>
+        <script is:inline define:vars={{ ga4 }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){ dataLayer.push(arguments); }
+          window.gtag = gtag;
+          gtag('js', new Date());
+          gtag('config', ga4);
+          document.addEventListener('click', function (e) {
+            var a = e.target && e.target.closest && e.target.closest('a[href^="tel:"]');
+            if (a) gtag('event', 'click_to_call', { transport_type: 'beacon', phone_number: (a.getAttribute('href') || '').replace('tel:', '') });
+          }, true);
+        </script>
+      </Fragment>
+    )}
+    {clarity && (
+      <script is:inline define:vars={{ clarity }}>
+        (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", clarity);
+      </script>
+    )}
+
+    <script is:inline define:vars={{ path, variant }}>
+      (function () {
+        var q = new URLSearchParams(location.search);
+        // click ids at landing, saved in the same store the site uses
+        try {
+          var saved = JSON.parse(localStorage.getItem("rankai_src") || "null") || {};
+          if (q.get("fbclid")) { saved.ids = saved.ids || {}; saved.ids.fbclid = q.get("fbclid").slice(0, 120); saved.t = Date.now(); }
+          var us = (q.get("utm_source") || "").toLowerCase();
+          if (q.get("fbclid") || /facebook|^fb$|meta|instagram|^ig$/.test(us)) { saved.s = "meta_ads"; saved.t = Date.now(); }
+          localStorage.setItem("rankai_src", JSON.stringify(saved));
+        } catch (e) {}
+        var renderedAt = Date.now();
+        function cookie(n) {
+          var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)"));
+          return m ? decodeURIComponent(m[1]) : "";
+        }
+        window.metaLead = {
+          // the attribution every lead from these pages carries
+          base: function () {
+            var d = {
+              landing_page: path, variant: variant, lead_source: "meta_ads",
+              // the consent line under the form covers calls and texts about the request
+              sms_consent: "yes", company_website: "", fets: String(renderedAt),
+              meta_event_id: "lead-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+            };
+            try {
+              var s = JSON.parse(localStorage.getItem("rankai_src") || "null");
+              if (!(s && s.s === "meta_ads") && !q.get("fbclid")) d.lead_source = (s && s.s) || "default";
+              if (s && s.ids && s.ids.fbclid) d.fbclid = s.ids.fbclid;
+            } catch (e) {}
+            ["utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid"].forEach(function (k) {
+              if (q.get(k)) d[k] = q.get(k);
+            });
+            var fbp = cookie("_fbp"), fbc = cookie("_fbc");
+            if (!fbc && d.fbclid) fbc = "fb.1." + Date.now() + "." + d.fbclid;
+            if (fbp) d.fbp = fbp;
+            if (fbc) d.fbc = fbc;
+            if (document.referrer) d.referrer = document.referrer;
+            return d;
+          },
+          // POST to the site's lead ingest; resolves the JSON body, or null on failure
+          send: function (data) {
+            return fetch("/api/estimate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+              .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.ok !== false ? j : null; }); })
+              .catch(function () { return null; });
+          },
+          // Lead event, deduped later against Conversions API by the event id
+          lead: function (eventId, value) {
+            try { if (window.fbq) fbq("track", "Lead", { content_name: "49 Drain Cleaning", value: value, currency: "USD" }, { eventID: eventId }); } catch (e) {}
+            try { if (window.gtag) gtag("event", "generate_lead", { transport_type: "beacon" }); } catch (e) {}
+          },
+        };
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col bg-white font-sans antialiased text-gray-900">
+
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40">
+      <div class="mx-auto max-w-6xl px-4 py-2.5 flex items-center justify-between gap-3">
+        <a href="/" aria-label={brand.displayName} class="no-underline flex items-center min-w-0">
+          <img src={brand.logoUrl} alt={brand.displayName} class="h-9 md:h-11 w-auto max-w-[150px] md:max-w-none" loading="eager" />
+        </a>
+        <a href={`tel:${phoneRaw}`} class="inline-flex items-center gap-2 rounded-md px-3 py-2 md:px-4 font-bold no-underline text-white text-sm md:text-base whitespace-nowrap" style={`background:${RED}`}>
+          <Phone size={16} stroke-width={2.5} /> {phone}
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="bg-gray-950 text-white/60 text-xs pt-8 pb-24 md:pb-8 px-4">
+      <div class="mx-auto max-w-6xl flex flex-col md:flex-row md:justify-between gap-3 text-center md:text-left">
+        <div>
+          <p class="m-0 font-bold text-white/80">{brand.legalName}</p>
+          <p class="m-0 text-white/60">{brand.streetAddress}, {brand.addressCity}, {brand.addressState} {brand.postalCode}</p>
+          <p class="m-0 text-white/60"><a href={`tel:${phoneRaw}`} class="text-white/80 no-underline font-bold">{phone}</a>{license && <span> · CA Lic. #{license}</span>}</p>
+        </div>
+        <div class="flex flex-col gap-1 md:items-end">
+          <div class="flex gap-4 justify-center">
+            <a href="/privacy/" class="text-white/60 no-underline">Privacy Policy</a>
+            <a href="/terms/" class="text-white/60 no-underline">Terms of Service</a>
+          </div>
+          <span>© {new Date().getFullYear()} {brand.legalName}</span>
+        </div>
+      </div>
+    </footer>
+
+    <div id="lp-call-bar" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-gray-200 shadow-[0_-4px_24px_rgba(0,0,0,0.12)] p-2 grid grid-cols-[auto_1fr] gap-2">
+      <a href={`tel:${phoneRaw}`} class="inline-flex items-center justify-center gap-1 text-white font-bold px-2.5 py-3 rounded-md no-underline text-[13px] whitespace-nowrap" style={`background:${RED}`}><Phone size={14} stroke-width={2.5} /> {phone}</a>
+      <a href={ctaHref} data-cta class="inline-flex items-center justify-center font-bold px-2 py-3 rounded-md no-underline text-[13px] whitespace-nowrap bg-gray-900 text-white">{cta}</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,337 @@
+---
+/*
+ * META ADS LANDING PAGE B: $49 drain cleaning QUIZ FUNNEL (Santino 11-29).
+ * A (control) is /lp/49-drain-cleaning/. Same frame (MetaLpShell: noindex,
+ * pixel PageView + Lead, Meta number everywhere, no DniSwap), same ingest
+ * (/api/estimate) and attribution, plus variant=B and the quiz answers.
+ *
+ * One question per screen, big tap answers, a progress bar:
+ *   1 what's going on  2 where  3 how soon  4 ZIP (checked against his real
+ *   service area, src/data/service-zips.json from plan-input service_areas +
+ *   the Census ZIP/town file)  5 name + phone + consent, then submit.
+ * Thank-you screen: what happens next, the water heater add-on question
+ * (saved on the lead via addon_for), the call button.
+ * Outside the service area: a polite no plus the MAIN number (Santino's spec;
+ * the only place the main number is used on these pages, rendered by script).
+ * Guarantee + regular-price anchor wait behind OFFER_FLAGS (default off) for
+ * Bob's OK. No end dates, no scarcity, no countdowns, no em dashes.
+ */
+import { brand } from "~/lib/brand";
+import { META_LP, OFFER_FLAGS } from "~/data/meta-lp";
+import serviceZips from "~/data/service-zips.json";
+import MetaLpShell from "~/components/lp/MetaLpShell.astro";
+import { Phone, Star, Check, ShieldCheck, MapPin, Clock, ChevronLeft } from "@lucide/astro";
+
+const PAGE = "/lp/49-drain-cleaning-quiz/";
+const { phone: META_PHONE, phoneRaw: META_PHONE_RAW, cta: CTA } = META_LP;
+const RED = "#dc2626";
+const license = (brand.licenseNumbers || [])[0] || "";
+const rating = brand.gbpRatingValue;
+const reviewCount = brand.gbpReviewCount;
+const reviews = brand.gbpReviews
+  .filter((r) => r.rating === 5 && !/…$/.test(r.text))
+  .slice(0, 3);
+const img = (name: string) => ({
+  src: `/images/lp/${name}.webp`,
+  srcset: `/images/lp/${name}-768w.webp 768w, /images/lp/${name}.webp 1200w`,
+});
+const hero = img("drain-crew-van");
+const photos = [
+  { ...img("drain-kitchen-sink"), alt: "RT Olson plumber clearing a kitchen sink drain", cap: "Clearing a kitchen sink" },
+  { ...img("drain-camera-inspection"), alt: "RT Olson tech running a camera down a drain line", cap: "Camera inspection" },
+  { ...img("drain-hydro-jetter"), alt: "RT Olson hydro jetting machine at a home", cap: "Our hydro jetter" },
+];
+const showGuarantee = OFFER_FLAGS.guarantee.on && !!OFFER_FLAGS.guarantee.copy;
+const regular = OFFER_FLAGS.regularPrice.on ? OFFER_FLAGS.regularPrice.amount : "";
+const valueStack = [
+  "Your drain cleared by a licensed plumber",
+  "A flow test after, so you know it drains",
+  "Your tech shows you what caused the clog",
+  "The price is set before any extra work",
+  ...(showGuarantee ? [OFFER_FLAGS.guarantee.copy] : []),
+];
+const areaNames = ["Corona", "Norco", "Eastvale", "Riverside", "Temescal Valley", "Chino Hills", "Ontario", "Lake Elsinore", "Temecula", "Murrieta"];
+const consent =
+  "By submitting, you agree that RT Olson Plumbing, Heating and Air Conditioning may call and text you at the number you gave about your request, including automated and AI calls and texts. Message frequency varies. Msg and data rates may apply. Reply STOP to opt out, HELP for help. See our ";
+const steps = [
+  { key: "problem", q: "What's going on?", a: ["Slow drain", "Fully clogged", "Backing up", "More than one drain"] },
+  { key: "where", q: "Where?", a: ["Kitchen", "Bathroom sink", "Tub or shower", "Toilet", "Not sure"] },
+  { key: "when", q: "How soon do you need it?", a: ["Today", "This week", "Just checking prices"] },
+];
+const answerBtn = "w-full text-left rounded-lg border-2 border-gray-200 bg-white px-4 py-4 text-lg font-bold text-gray-900 hover:border-red-500 focus:border-red-600 focus:outline-none flex items-center justify-between";
+const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px-4 py-3.5 text-lg text-gray-900 placeholder-gray-400 focus:border-gray-900 focus:outline-none";
+---
+
+<MetaLpShell
+  title="$49 Drain Cleaning in Corona | RT Olson Plumbing"
+  description={`$49 drain cleaning for new customers. Answer 4 quick questions. Licensed Corona plumbers, ${rating} stars on Google, open 24/7. Call ${META_PHONE}.`}
+  path={PAGE} variant="B" ctaHref="#quiz" preloadImage={hero}>
+
+  <section class="relative overflow-hidden text-white">
+    <div class="absolute inset-0 z-0">
+      <img src={hero.src} srcset={hero.srcset} sizes="100vw" alt="" aria-hidden="true" class="w-full h-full object-cover object-center" fetchpriority="high" />
+      <div class="absolute inset-0 bg-gray-950/75"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-6xl px-4 py-6 md:py-12 grid gap-6 md:gap-10 md:grid-cols-[1fr_1.05fr] md:items-start">
+
+      <div class="[text-shadow:0_1px_10px_rgba(0,0,0,0.5)]">
+        <p class="inline-block text-xs md:text-sm font-bold uppercase tracking-wide text-white bg-white/15 rounded px-2.5 py-1 mt-0 mb-3">New customers · Corona and nearby</p>
+        <h1 class="text-[2.4rem] leading-[1.02] md:text-6xl font-black text-white mt-0 mb-2">
+          $49 Drain Cleaning
+          {regular && <span class="block text-lg md:text-2xl font-bold text-white/70 mt-1">Regular price <s>{regular}</s></span>}
+        </h1>
+        <p class="text-base md:text-lg text-white/90 font-bold mt-0 mb-2">Your $49 visit includes:</p>
+        <ul class="list-none p-0 m-0 mb-4 grid gap-1.5 text-base md:text-lg">
+          {valueStack.map((v) => (
+            <li class="flex items-start gap-2 text-white"><Check size={20} stroke-width={3} class="text-green-400 shrink-0 mt-0.5" /> {v}</li>
+          ))}
+        </ul>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="flex text-yellow-400" aria-hidden="true">{[1,2,3,4,5].map(() => <Star size={18} fill="currentColor" stroke-width={0} />)}</span>
+          <span class="font-bold text-white">{rating}</span>
+          <span class="text-white/85 text-sm">from {reviewCount} Google reviews</span>
+          {license && <span class="text-white/85 text-sm">CA Lic. #{license}</span>}
+        </div>
+      </div>
+
+      <div id="quiz" class="scroll-mt-20 bg-white text-gray-900 rounded-xl shadow-2xl p-5 md:p-6" data-quiz>
+        <div class="mb-4" data-progress-wrap>
+          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wide text-gray-500 mb-1.5">
+            <button type="button" data-back class="invisible inline-flex items-center gap-0.5 text-gray-500 bg-transparent border-0 p-0 font-bold uppercase tracking-wide text-xs cursor-pointer"><ChevronLeft size={14} /> Back</button>
+            <span data-step-label>Step 1 of 5</span>
+          </div>
+          <div class="h-2.5 rounded-full bg-gray-200 overflow-hidden"><div data-bar class="h-full rounded-full transition-all duration-300" style={`width:20%;background:${RED}`}></div></div>
+        </div>
+
+        {steps.map((s, i) => (
+          <div data-step={i + 1} class={i === 0 ? "" : "hidden"}>
+            <h2 class="text-2xl font-black mt-0 mb-3 text-gray-900">{s.q}</h2>
+            <div class="grid gap-2.5">
+              {s.a.map((a) => (
+                <button type="button" class={answerBtn} data-answer={s.key} data-value={a}>{a}<span class="text-gray-400 text-xl" aria-hidden="true">›</span></button>
+              ))}
+            </div>
+            {i === 0 && <p class="text-sm text-gray-500 mt-3 mb-0">Takes about 30 seconds. Or call <a href={`tel:${META_PHONE_RAW}`} class="font-bold no-underline" style={`color:${RED}`}>{META_PHONE}</a></p>}
+          </div>
+        ))}
+
+        <div data-step="4" class="hidden">
+          <h2 class="text-2xl font-black mt-0 mb-1 text-gray-900">What's your ZIP code?</h2>
+          <p class="text-gray-600 mt-0 mb-3">We check that we serve your area.</p>
+          <form data-zip-form class="grid gap-3" novalidate>
+            <input type="text" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="92883" class={inputCls} aria-label="ZIP code" />
+            <div data-zip-result class="hidden"></div>
+            <button type="submit" data-zip-btn class="w-full rounded-md px-6 py-4 text-lg font-black text-white" style={`background:${RED}`}>Check my ZIP</button>
+          </form>
+        </div>
+
+        <div data-step="5" class="hidden">
+          <h2 class="text-2xl font-black mt-0 mb-1 text-gray-900">Where should we call or text you?</h2>
+          <p class="text-gray-600 mt-0 mb-3" data-zip-ok-line></p>
+          <form data-lead-form class="grid gap-3" novalidate>
+            <label class="grid gap-1 text-sm font-bold text-gray-700">Name
+              <input type="text" name="name" autocomplete="name" maxlength="120" placeholder="Your name" class={inputCls} />
+            </label>
+            <label class="grid gap-1 text-sm font-bold text-gray-700">Phone
+              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="(951) 555-0123" class={inputCls} />
+            </label>
+            <div class="absolute -left-[9999px] top-auto w-px h-px overflow-hidden" aria-hidden="true">
+              <label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+            <button type="submit" class="w-full rounded-md px-6 py-4 text-lg font-black text-white shadow-lg disabled:opacity-60" style={`background:${RED}`}>{CTA}</button>
+            <p data-lead-status class="hidden m-0 rounded-md px-3 py-2 text-sm font-medium bg-red-50 text-red-700 border border-red-200" role="status" aria-live="polite"></p>
+            <p class="text-[11px] leading-snug text-gray-500 m-0">{consent}<a href="/privacy/" class="underline text-gray-600">Privacy Policy</a>.</p>
+          </form>
+        </div>
+
+        <div data-step="6" class="hidden">
+          <p class="text-2xl font-black text-gray-900 mt-0 mb-1" data-thanks-title>You're all set!</p>
+          <p class="text-gray-700 mt-0 mb-3">Here is what happens next:</p>
+          <ol class="list-none p-0 m-0 mb-4 grid gap-2.5">
+            <li class="flex gap-3 items-start"><span class="w-7 h-7 shrink-0 rounded-full text-white font-black flex items-center justify-center text-sm" style={`background:${RED}`}>1</span><span>We call or text you within minutes to pick a time.</span></li>
+            <li class="flex gap-3 items-start"><span class="w-7 h-7 shrink-0 rounded-full text-white font-black flex items-center justify-center text-sm" style={`background:${RED}`}>2</span><span>A licensed RT Olson plumber clears your drain and tests the flow.</span></li>
+            <li class="flex gap-3 items-start"><span class="w-7 h-7 shrink-0 rounded-full text-white font-black flex items-center justify-center text-sm" style={`background:${RED}`}>3</span><span>Your tech shows you what caused it. Any extra work is priced before it starts.</span></li>
+          </ol>
+          <div class="rounded-lg bg-amber-50 border-2 border-dashed border-amber-400 p-4 mb-4" data-addon>
+            <p class="font-black text-gray-900 mt-0 mb-2">Want us to also check your water heater while we're there?</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-addon-answer="yes" class="rounded-md border-2 border-gray-900 bg-gray-900 text-white font-bold py-3 text-lg">Yes</button>
+              <button type="button" data-addon-answer="no" class="rounded-md border-2 border-gray-300 bg-white text-gray-900 font-bold py-3 text-lg">No thanks</button>
+            </div>
+          </div>
+          <p class="text-gray-700 mt-0 mb-2 text-center">Need it sooner? Call us now:</p>
+          <a href={`tel:${META_PHONE_RAW}`} class="w-full inline-flex items-center justify-center gap-2 rounded-md text-white font-bold text-lg px-6 py-4 no-underline" style={`background:${RED}`}><Phone size={20} stroke-width={2.5} /> Call {META_PHONE}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-gray-50 border-b border-gray-200">
+    <div class="mx-auto max-w-6xl px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+      <div class="flex flex-col items-center gap-1"><ShieldCheck size={26} style={`color:${RED}`} /><span class="font-bold text-sm md:text-base">{license ? `Licensed, CA Lic. #${license}` : "Licensed and insured"}</span></div>
+      <div class="flex flex-col items-center gap-1"><MapPin size={26} style={`color:${RED}`} /><span class="font-bold text-sm md:text-base">Local Corona plumbers since {brand.foundedYear}</span></div>
+      <div class="flex flex-col items-center gap-1"><Star size={26} style={`color:${RED}`} /><span class="font-bold text-sm md:text-base">{rating} stars, {reviewCount} Google reviews</span></div>
+      <div class="flex flex-col items-center gap-1"><Clock size={26} style={`color:${RED}`} /><span class="font-bold text-sm md:text-base">Open 24/7</span></div>
+    </div>
+  </section>
+
+  <section class="bg-white py-10 md:py-14">
+    <div class="mx-auto max-w-6xl px-4">
+      <h2 class="text-2xl md:text-3xl font-black mt-0 mb-6 text-center">Real RT Olson techs, real jobs</h2>
+      <div class="grid gap-4 md:grid-cols-3">
+        {photos.map((p) => (
+          <figure class="m-0">
+            <img src={p.src} srcset={p.srcset} sizes="(min-width: 768px) 360px, 100vw" alt={p.alt} class="w-full aspect-[3/2] object-cover rounded-xl" loading="lazy" />
+            <figcaption class="text-sm font-bold text-gray-700 mt-2">{p.cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {reviews.length > 0 && (
+    <section class="bg-gray-100 py-10 md:py-14">
+      <div class="mx-auto max-w-6xl px-4">
+        <h2 class="text-2xl md:text-3xl font-black mt-0 mb-2 text-center">{rating} stars from {reviewCount} Google reviews</h2>
+        <p class="text-center text-gray-600 mt-0 mb-6">What Corona-area customers say about RT Olson.</p>
+        <div class="grid gap-4 md:grid-cols-3">
+          {reviews.map((r) => (
+            <figure class="m-0 bg-white rounded-xl p-5 flex flex-col gap-2">
+              <span class="flex text-yellow-500" aria-label="5 stars">{[1,2,3,4,5].map(() => <Star size={16} fill="currentColor" stroke-width={0} />)}</span>
+              <blockquote class="m-0 text-gray-800 leading-relaxed">"{r.text}"</blockquote>
+              <figcaption class="text-sm font-bold text-gray-900">{r.author}, Google review</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="bg-white py-10 md:py-14">
+    <div class="mx-auto max-w-3xl px-4">
+      <h2 class="text-2xl md:text-3xl font-black mt-0 mb-5 text-center">Questions</h2>
+      <div class="grid gap-3">
+        <details class="rounded-lg border border-gray-200 p-4" open>
+          <summary class="font-black text-lg cursor-pointer">Is it really $49?</summary>
+          <p class="text-gray-700 mt-2 mb-0">Yes. $49 covers clearing one clogged drain for a new customer: a kitchen sink, bathroom sink, tub, shower or toilet, with a flow test after.</p>
+        </details>
+        <details class="rounded-lg border border-gray-200 p-4">
+          <summary class="font-black text-lg cursor-pointer">What if it needs more?</summary>
+          <p class="text-gray-700 mt-2 mb-0">Some clogs come back because of roots, grease or buildup deep in the line. Your tech shows you what caused it and gives you the price before any extra work, like a camera inspection or hydro jetting. Nothing extra happens without your OK.</p>
+        </details>
+        <details class="rounded-lg border border-gray-200 p-4">
+          <summary class="font-black text-lg cursor-pointer">Do you serve my area?</summary>
+          <p class="text-gray-700 mt-2 mb-0">We serve {areaNames.join(", ")} and nearby cities. Put your ZIP in the quiz and it tells you right away.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-gray-900 text-white py-10 md:py-14">
+    <div class="mx-auto max-w-3xl px-4 text-center">
+      <h2 class="text-2xl md:text-3xl font-black text-white mt-0 mb-2">Get that drain flowing for $49</h2>
+      <p class="text-white/80 mt-0 mb-6">Answer 4 quick questions or call. We are open 24/7.</p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a href="#quiz" class="inline-flex items-center justify-center font-bold text-lg px-8 py-4 rounded-md no-underline text-white" style={`background:${RED}`}>{CTA}</a>
+        <a href={`tel:${META_PHONE_RAW}`} class="inline-flex items-center justify-center gap-2 font-bold text-lg px-8 py-4 rounded-md no-underline bg-white text-gray-900"><Phone size={18} stroke-width={2.5} /> Call {META_PHONE}</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ ZIPS: serviceZips, MAIN_PHONE: brand.phone, MAIN_PHONE_RAW: brand.phoneRaw, META_PHONE }}>
+    (function () {
+      var quiz = document.querySelector("[data-quiz]");
+      if (!quiz || !window.metaLead) return;
+      var TOTAL = 5, step = 1, answers = {}, zip = "";
+      var bar = quiz.querySelector("[data-bar]"), label = quiz.querySelector("[data-step-label]");
+      var back = quiz.querySelector("[data-back]"), progress = quiz.querySelector("[data-progress-wrap]");
+      function go(n) {
+        step = n;
+        quiz.querySelectorAll("[data-step]").forEach(function (el) {
+          el.classList.toggle("hidden", Number(el.getAttribute("data-step")) !== n);
+        });
+        if (n > TOTAL) { progress.classList.add("hidden"); }
+        else {
+          bar.style.width = (n / TOTAL * 100) + "%";
+          label.textContent = "Step " + n + " of " + TOTAL;
+          back.classList.toggle("invisible", n === 1);
+        }
+        var focus = quiz.querySelector('[data-step="' + n + '"] input:not([tabindex])');
+        if (focus && n > 3) setTimeout(function () { try { focus.focus({ preventScroll: true }); } catch (e) {} }, 50);
+        if (n > 1) { try { quiz.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {} }
+      }
+      quiz.querySelectorAll("[data-answer]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          answers[b.getAttribute("data-answer")] = b.getAttribute("data-value");
+          go(step + 1);
+        });
+      });
+      back.addEventListener("click", function () { if (step > 1 && step <= TOTAL) go(step - 1); });
+
+      // step 4: ZIP against his real service area
+      var zf = quiz.querySelector("[data-zip-form]"), zr = quiz.querySelector("[data-zip-result]");
+      var zbtn = quiz.querySelector("[data-zip-btn]");
+      zf.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var z = String(zf.elements.namedItem("zip").value || "").replace(/\D/g, "").slice(0, 5);
+        zr.classList.remove("hidden");
+        if (z.length !== 5) {
+          zr.className = "rounded-md px-3 py-2 text-sm font-medium bg-red-50 text-red-700 border border-red-200";
+          zr.textContent = "Please enter your 5-digit ZIP code.";
+          return;
+        }
+        if (ZIPS[z]) {
+          zip = z;
+          quiz.querySelector("[data-zip-ok-line]").textContent = "Good news, we serve " + z + ". Last step:";
+          zr.className = "rounded-md px-3 py-3 text-base font-bold bg-green-50 text-green-800 border border-green-300";
+          zr.textContent = "Good news, we serve " + z + "!";
+          zbtn.disabled = true;
+          setTimeout(function () { zbtn.disabled = false; zr.classList.add("hidden"); go(5); }, 900);
+        } else {
+          zr.className = "rounded-md px-3 py-3 text-sm bg-gray-50 text-gray-800 border border-gray-300";
+          zr.innerHTML = "Sorry, " + z + " is outside the area we cover, so we can't offer the $49 visit there. " +
+            "If you think we might still reach you, call our main line at " +
+            '<a href="tel:' + MAIN_PHONE_RAW + '" class="font-bold">' + MAIN_PHONE + "</a>.";
+        }
+      });
+
+      // step 5: name + phone, then the lead
+      var lf = quiz.querySelector("[data-lead-form]"), ls = quiz.querySelector("[data-lead-status]");
+      var lbtn = lf.querySelector('button[type="submit"]'), LABEL = lbtn.textContent, submissionId = "";
+      function err(m) { ls.textContent = m; ls.classList.remove("hidden"); }
+      lf.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = String(lf.elements.namedItem("name").value || "").trim(), phone = String(lf.elements.namedItem("phone").value || "").trim();
+        if (!name || phone.replace(/\D/g, "").length < 10) { err("Please add your name and a 10-digit phone number."); return; }
+        var d = window.metaLead.base();
+        d.name = name; d.phone = phone; d.city = zip; d.zip = zip;
+        d.company_website = String(lf.elements.namedItem("company_website").value || "");
+        d.quiz = "problem:" + (answers.problem || "") + "; where:" + (answers.where || "") + "; when:" + (answers.when || "");
+        d.description = "Quiz answers\nWhat's going on? " + (answers.problem || "-") +
+          "\nWhere? " + (answers.where || "-") + "\nHow soon? " + (answers.when || "-") +
+          "\n\nOffer: $49 drain cleaning (Meta ad page B, quiz, " + d.landing_page + ").";
+        d.offer = "49-drain";
+        lbtn.disabled = true; lbtn.textContent = "Sending...";
+        window.metaLead.send(d).then(function (res) {
+          if (!res) { err("Something went wrong. Please call " + META_PHONE + " and we will get you scheduled right away."); return; }
+          submissionId = res.submission_id || "";
+          window.metaLead.lead(d.meta_event_id, 49);
+          quiz.querySelector("[data-thanks-title]").textContent = "You're all set, " + name.split(" ")[0] + "!";
+          go(6);
+        }).finally(function () { lbtn.disabled = false; lbtn.textContent = LABEL; });
+      });
+
+      // thank-you: the water heater add-on, saved on the lead
+      quiz.querySelectorAll("[data-addon-answer]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var ans = b.getAttribute("data-addon-answer"), box = quiz.querySelector("[data-addon]");
+          box.innerHTML = '<p class="font-bold text-gray-900 m-0">' +
+            (ans === "yes" ? "Got it. We'll have your tech check the water heater too." : "No problem. We'll focus on the drain.") + "</p>";
+          if (!submissionId) return;
+          fetch("/api/estimate", { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ addon_for: submissionId, addon_water_heater: ans }) }).catch(function () {});
+        });
+      });
+    })();
+  </script>
+</MetaLpShell>

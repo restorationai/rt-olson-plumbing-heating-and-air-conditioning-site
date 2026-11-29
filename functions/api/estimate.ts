@@ -418,6 +418,53 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return json({ ok: false, error: "invalid-json" }, 400);
   }
 
+  // THANK-YOU ADD-ON (Meta LP B, Santino 11-29): "Want us to also check your
+  // water heater while we're there?" arrives AFTER the lead, keyed by the
+  // submission id the first response returned. It only ever appends that one
+  // answer, once, to an /lp/ lead under two hours old for this company. A
+  // "yes" is emailed to the office (it is work for the visit); x-rankai-test
+  // saves it without the email.
+  if (data.addon_for !== undefined) {
+    const id = clean(data.addon_for, 40);
+    const ans = data.addon_water_heater === "yes" ? "yes" : data.addon_water_heater === "no" ? "no" : "";
+    if (!/^[0-9a-f-]{36}$/.test(id) || !ans || !env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
+      return json({ ok: false, error: "bad-addon" }, 400);
+    }
+    const rows = (await sbGet(env, `marketing_form_submissions?id=eq.${id}` +
+      `&select=id,company_id,created_at,name,phone,city,description,attribution&limit=1`)) as
+      Record<string, string>[] | null;
+    const row = rows?.[0];
+    const attr = row?.attribution || "";
+    if (!row || (env.COMPANY_ID && row.company_id !== env.COMPANY_ID) || !/landing=\/lp\//.test(attr)
+        || /addon_water_heater=/.test(attr) || Date.now() - Date.parse(row.created_at) > 2 * 3600e3) {
+      return json({ ok: false, error: "addon-not-allowed" }, 400);
+    }
+    const u = await fetch(`${env.SUPABASE_URL}/rest/v1/marketing_form_submissions?id=eq.${id}`, {
+      method: "PATCH",
+      headers: {
+        apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+        "Content-Type": "application/json", Prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        description: `${row.description || ""}\nAdd-on, also check the water heater: ${ans.toUpperCase()}`.slice(0, 4000),
+        attribution: `${attr} | addon_water_heater=${ans}`,
+      }),
+    });
+    let mail = "skipped:no";
+    if (ans === "yes") {
+      if (request.headers.get("x-rankai-test") === "1") mail = "skipped:test";
+      else {
+        const to = await resolveRecipient(env).catch(() => (brand.email || "").trim());
+        mail = await sendEmail(env, {
+          name: row.name, phone: row.phone, city: row.city, email: "",
+          lead_source: "meta_ads", attribution: "",
+          description: `ADD-ON for the lead above: they also want the water heater checked while the tech is there.\n\n${row.description || ""}`,
+        }, to).catch((e) => `error:${String(e).slice(0, 120)}`);
+      }
+    }
+    return json({ ok: u.ok, addon: ans, email: mail }, u.ok ? 200 : 502);
+  }
+
   // Spam gates — bots get a quiet success so they don't adapt.
   if (clean(data.company_website, 200)) return json({ ok: true });
   const fets = Number(data.fets || 0);
@@ -452,6 +499,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       data.fbc && `fbc=${clean(data.fbc, 200)}`,
       data.meta_event_id && `meta_event_id=${clean(data.meta_event_id, 60)}`,
       data.offer && `offer=${clean(data.offer, 60)}`,
+      // A/B (Santino 11-29): A = /lp/49-drain-cleaning/, B = the quiz funnel;
+      // quiz = B's answers, also written out in the description.
+      data.variant && `variant=${clean(data.variant, 8)}`,
+      data.quiz && `quiz=${clean(data.quiz, 200)}`,
       data.referrer && `ref=${clean(data.referrer, 200)}`,
       data.landing_page && `landing=${clean(data.landing_page, 200)}`,
     ].filter(Boolean).join(" | "),
@@ -490,6 +541,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       row = r && r.ok ? ((await r.json()) as unknown[])[0] : `error:${r ? r.status : "fetch"}`;
     }
     return json({ ok: true, test: true, lead, row,
+                  submission_id: row && typeof row === "object" ? (row as { id?: string }).id : "",
                   prospect_sms_preview: lead.sms_consent === "yes" ? prospectSmsBody(lead) : null });
   }
 
@@ -510,13 +562,15 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   // EVERY submission is its own event row (Santino 2026-09-10), now
   // carrying notify_status (2026-09-15: the RT Olson "did the client get
   // the email?" hunt becomes a glance at the card).
+  // The row id goes back to the page (Meta LP B's thank-you add-on question).
+  let submissionId = "";
   if (env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) {
-    await fetch(`${env.SUPABASE_URL}/rest/v1/marketing_form_submissions`, {
+    const ins = await fetch(`${env.SUPABASE_URL}/rest/v1/marketing_form_submissions`, {
       method: "POST",
       headers: {
         apikey: env.SUPABASE_SERVICE_ROLE_KEY,
         Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
-        "Content-Type": "application/json", Prefer: "return=minimal",
+        "Content-Type": "application/json", Prefer: "return=representation",
       },
       body: JSON.stringify({
         company_id: env.COMPANY_ID || null,
@@ -531,12 +585,16 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
                          webhook: { status: webhook } },
       }),
     }).catch(() => null);
+    if (ins && ins.ok) {
+      submissionId = String(((await ins.json().catch(() => [])) as { id?: string }[])[0]?.id || "");
+    }
   }
 
   // Email is the primary delivery channel; SMS + DB are best-effort extras.
   // A client who switched lead alerts off still gets a clean 200.
   const ok = email === "sent" || email === "skipped:alert-off";
   const body: Record<string, unknown> = { ok, email, sms, db, prospect_sms: prospectSms, auto_reply: autoReply, webhook };
+  if (submissionId) body.submission_id = submissionId;
   // Diagnostic only: expose the resolved recipient on explicit TEST submissions
   // so re-tests can verify routing. Never included on real leads.
   if (lead.description.includes("TEST")) body.to = toEmail;
