@@ -105,14 +105,16 @@ export const BEFORE_AFTER = {
 
 // "Did you know?" (round 9): ONLY verified facts from the fact bank,
 // Ads/meta/video-scripts/README.md, worded as the bank says, with its source label.
-// Round 10: each fact gets an icon + a big stat; ONE footnote names the sources.
+// Round 13 (Santino 12-05): the big stat IS the headline and the line under it completes the
+// sentence. Every fact is in the fact bank (Ads/meta/video-scripts/README.md), worded as it says.
 export const DID_YOU_KNOW = [
-  { icon: "house-drop", stat: "1 in 60 homes", fact: "Every year about 1 in 60 insured homes files a water damage or freezing claim.", source: "Insurance Information Institute, 2018-2022" },
-  { icon: "money", stat: "$14,000 cost", fact: "The average water damage or freezing claim is about $14,000.", source: "Insurance Information Institute, 2018-2022" },
-  { icon: "shield-x", stat: "Not always covered", fact: "Standard home insurance does not cover sewer backups unless you add it.", source: "Bankrate; NerdWallet" },
-  { icon: "pipe", stat: "Grease hardens", fact: "Grease poured down the drain cools and hardens in the pipe and builds into blockages.", source: "EPA pretreatment fact sheet" },
+  { icon: "backup", stat: "$2,000 to $10,000", rest: "is what most homeowners spend to clean up a sewage backup.", source: "Bob Vila (checked 2026-12-05; HomeGuide agrees on the $2,000 low end)" },
+  { icon: "house-drop", stat: "1 in 60 homes", rest: "with insurance files a water damage or freezing claim every year.", source: "Insurance Information Institute, 2018-2022" },
+  { icon: "money", stat: "$14,000 cost", rest: "on average for a water damage or freezing claim.", source: "Insurance Information Institute, 2018-2022" },
+  { icon: "shield-x", stat: "Not always covered", rest: "Standard home insurance does not cover sewer backups unless you add it.", source: "Bankrate; NerdWallet" },
+  { icon: "pipe", stat: "Grease hardens", rest: "when it cools in the pipe, and builds into blockages.", source: "EPA pretreatment fact sheet" },
 ];
-export const DID_YOU_KNOW_SOURCES = "Sources: Insurance Information Institute (2018-2022), Bankrate, NerdWallet, EPA";
+export const DID_YOU_KNOW_SOURCES = "Sources: Bob Vila, HomeGuide, Insurance Information Institute (2018-2022), Bankrate, NerdWallet, EPA";
 
 // The offer stack's BONUS lines (round 10, gold star). The camera bonus is Bob's (12-01).
 // bonus2 waits for Bob's yes on his 12-05 call: on: true shows it.

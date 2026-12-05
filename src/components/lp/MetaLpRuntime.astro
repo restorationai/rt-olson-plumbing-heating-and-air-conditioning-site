@@ -7,7 +7,7 @@
  *    lead (window.metaLead), the thank-you screen + water heater add-on. An overlay
  *    on A, C and D; INLINE on B (inline prop: the quiz sits right under B's
  *    headline + button, and every CTA scrolls to it);
- *  - the WEEKLY countdown (round 12): [data-cd-text] in the sticky bar counts to this
+ *  - the WEEKLY countdown (round 12/13): the boxed [data-cd-v] digits in the sticky bar count to this
  *    Sunday 11:59:59 PM Pacific (DEAL_WEEK) and rolls to next Sunday each week;
  *  - weekly spots: LIVE = /api/lp-claims?window=week, shown only with confirmed capacity;
  *    the STAGING-ONLY demo counter is the bundled script below (src/lib/lpDemo.ts guard);
@@ -42,7 +42,7 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
 ---
 
   <div id="claim" data-quiz-overlay data-inline={inline ? "" : undefined}
-    class={inline ? "bg-gray-100 px-3 py-5 md:py-10 scroll-mt-2" : "hidden fixed inset-0 z-[60] bg-gray-950/70 md:p-6 items-center justify-center"}
+    class={inline ? "bg-gray-100 px-3 py-5 md:py-10 scroll-mt-[64px]" : "hidden fixed inset-0 z-[60] bg-gray-950/70 md:p-6 items-center justify-center"}
     role={inline ? "region" : "dialog"} aria-modal={inline ? undefined : "true"} aria-label={CTA}>
     <div class={inline ? "relative bg-white mx-auto w-full max-w-lg rounded-2xl shadow-lg p-5 pt-4 md:p-7" : "relative bg-white w-full h-full md:h-auto md:max-h-[92vh] md:max-w-lg md:rounded-2xl overflow-y-auto p-5 pt-4 md:p-7"} data-quiz>
       <div class="flex items-center justify-between mb-2">
@@ -138,7 +138,8 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
         var sod = (+o.hour) * 3600 + (+o.minute) * 60 + (+o.second);
         var left = (dow === 0 ? 0 : (7 - dow) * 86400) + (86399 - sod);
         var d = Math.floor(left / 86400), t = two(Math.floor(left % 86400 / 3600)) + ":" + two(Math.floor(left % 3600 / 60)) + ":" + two(left % 60);
-        each("[data-cd-text]", function (el) { el.textContent = "ends in " + (d > 0 ? d + "d " : "") + t; });
+        var v = { d: String(d), h: two(Math.floor(left % 86400 / 3600)), m: two(Math.floor(left % 3600 / 60)), s: two(left % 60) };
+        each("[data-cd-v]", function (el) { el.textContent = v[el.getAttribute("data-cd-v")]; });
       }
       try { cd(); setInterval(cd, 1000); } catch (e) {}
 

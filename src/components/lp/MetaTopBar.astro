@@ -2,9 +2,10 @@
 /*
  * MetaTopBar: the top of every Meta $49 drain page. No countdown (round 7, Santino 12-04).
  * Round 8 (Santino 12-05), on every variant, mobile and desktop, small and calm:
- *  (1) a slim one-line STICKY announcement bar; round 12: the weekly countdown lives in it,
- *      "Holiday Deal · ends in 2d 04:13:22" (MetaLpRuntime fills [data-cd-text]; without
- *      JS it reads "Holiday Deal · this week only");
+ *  (1) the STICKY announcement bar, round 13: TWO lines, same font, size and style:
+ *      "Last Chance! Deal Ends in [d][h][m][s]" (boxed digits, MetaLpRuntime fills
+ *      [data-cd-v]; weekly, to Sunday 11:59:59 PM PT, rolling) and
+ *      "Holiday Deal | Get Your Drains Cleaned for Just $129 (struck) $49!". One line each at 360+;
  *  (2) the nav: logo left, a "Call now" button right (tel: the Meta number). The button
  *      replaces round 7's "or call" link; desktop also shows the number in it.
  * Looks per stack: "hoka" (A) the pink HokaLash strip + white nav; "default" (C, B) a
@@ -16,13 +17,26 @@ import { brand } from "~/lib/brand";
 import { META_LP } from "~/data/meta-lp";
 interface Props { stack?: "default" | "hoka" | "ironclad" }
 const { stack = "default" } = Astro.props;
-const { phone, phoneRaw, promoLabel, urgency, navName } = META_LP;
+import { OFFER_FLAGS } from "~/data/meta-lp";
+const { phone, phoneRaw, promoLabel, navName, price } = META_LP;
+const regular = OFFER_FLAGS.regularPrice.on ? OFFER_FLAGS.regularPrice.amount : 0;
 // "HOLIDAY DEAL" -> "Holiday Deal" (the bar styles it uppercase-bold anyway)
 const label = promoLabel.toLowerCase().replace(/(^|\s)\w/g, (m) => m.toUpperCase());
 const phoneSvg = `<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z" fill="currentColor"/></svg>`;
 ---
-<div class={`lp-announce lp-announce-${stack}`} role="timer" aria-live="off">
-  <span>{label && <b>{label}</b>} · <span class="num" data-cd-text>{urgency.toLowerCase()}</span></span>
+<div class={`lp-announce lp-announce-${stack}`}>
+  <div class="lp-a-line" role="timer" aria-label="Last chance, this week's deal ends Sunday at 11:59 PM">
+    <b>Last Chance!</b>&nbsp;Deal Ends in
+    <span class="lp-a-cd" aria-hidden="true">
+      <span><i data-cd-v="d">0</i><small>Days</small></span>
+      <span><i data-cd-v="h">00</i><small>Hrs</small></span>
+      <span><i data-cd-v="m">00</i><small>Min</small></span>
+      <span><i data-cd-v="s">00</i><small>Sec</small></span>
+    </span>
+  </div>
+  <div class="lp-a-line">
+    <b>{label}</b>&nbsp;| Get Your Drains Cleaned for Just&nbsp;{regular > 0 && <Fragment><s>${regular}</s>&nbsp;</Fragment>}<b class="lp-a-price">${price}!</b>
+  </div>
 </div>
 
 <header class={`lp-nav lp-nav-${stack}`}>
@@ -41,17 +55,24 @@ const phoneSvg = `<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="t
   /* mobile keeps only the essentials: anything marked lp-desk waits for desktop */
   @media (max-width: 767px) { .lp-desk { display: none !important; } }
 
-  .lp-announce { position: sticky; top: 0; z-index: 55; height: 30px; padding: 0 10px; display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; font-size: 13px; letter-spacing: .3px; line-height: 1; }
-  .lp-announce span { overflow: hidden; text-overflow: ellipsis; }
-  .lp-announce b { font-weight: 800; text-transform: uppercase; letter-spacing: .6px; }
+  .lp-announce { position: sticky; top: 0; z-index: 55; padding: 4px 8px 5px; display: grid; justify-items: center; gap: 3px; text-align: center; white-space: nowrap; overflow: hidden; font-size: min(13px, 3.2vw); font-weight: 500; letter-spacing: 0; line-height: 1.15; }
+  .lp-a-line { display: flex; align-items: center; justify-content: center; max-width: 100%; }
+  .lp-announce b { font-weight: 800; }
+  .lp-announce s { opacity: .7; text-decoration-thickness: 2px; }
+  .lp-a-cd { display: inline-flex; gap: 3px; margin-left: 6px; }
+  .lp-a-cd > span { display: inline-grid; justify-items: center; min-width: 24px; padding: 2px 3px 1px; border-radius: 4px; background: rgba(0,0,0,.82); color: #fff; line-height: 1; }
+  .lp-a-cd i { font-style: normal; font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .lp-a-cd small { font-size: 7px; font-weight: 600; letter-spacing: .2px; opacity: .85; margin-top: 1px; }
+  .lp-announce-ironclad .lp-a-cd > span { background: #0B2A4A; }
+  .lp-announce-default .lp-a-cd > span { background: #DC2626; }
   .lp-announce-default { background: #111827; color: #fff; }
   .lp-announce-default b { color: #F87171; }
   .lp-announce-hoka { background: #F9DCDC; color: #111827; font-family: "Poppins", system-ui, sans-serif; }
   .lp-announce-hoka b { color: #B91C1C; }
   .lp-announce-ironclad { background: #FFF1C9; color: #1B1400; font-family: "Montserrat", system-ui, sans-serif; font-weight: 500; }
   .lp-announce-ironclad b { color: #D7263D; }
-  @media (max-width: 370px) { .lp-announce { font-size: 12px; letter-spacing: 0; } .lp-announce b { letter-spacing: .2px; } }
-  @media (min-width: 768px) { .lp-announce { height: 34px; font-size: 15px; } }
+  @media (max-width: 370px) { .lp-a-cd i { font-size: 12px; } .lp-a-cd > span { min-width: 22px; } }
+  @media (min-width: 768px) { .lp-announce { font-size: 15px; } .lp-a-cd i { font-size: 14px; } .lp-a-cd > span { min-width: 28px; } }
 
   .lp-nav { background: #fff; border-bottom: 1px solid #E5E7EB; }
   .lp-nav-in { max-width: 72rem; margin: 0 auto; padding: 7px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
