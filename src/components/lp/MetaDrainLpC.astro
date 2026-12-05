@@ -345,7 +345,16 @@ const dykIcons: Record<string, string> = {
   (function () {
     // the mobile sticky bar shows only after the hero button leaves the screen, and (B) never
     // while the inline quiz is on screen, so it can't cover the quiz inputs
-    var mbar = document.querySelector("[data-mbar]"), btn = document.querySelector("[data-hero] .hero-cta");
+    var mbar0 = document.querySelector("[data-mbar]");
+    // A (Santino 12-05): the bar shows as soon as the page is scrolled past 120px, on every width
+    // (it used to wait for the hero button to leave the screen); html.quiz-open still hides it
+    if (mbar0 && document.body.classList.contains("ic") && document.querySelector('.lp7 [data-hero]') && !document.querySelector("[data-quiz-overlay][data-inline]")) {
+      var sync = function () { mbar0.classList.toggle("away", window.scrollY <= 120); };
+      mbar0.classList.add("away"); sync();
+      window.addEventListener("scroll", sync, { passive: true });
+      return;
+    }
+    var mbar = mbar0, btn = document.querySelector("[data-hero] .hero-cta");
     var quiz = document.querySelector("[data-quiz-overlay][data-inline]");
     if (!mbar || !btn || !("IntersectionObserver" in window)) return;
     var seen = new Map();
@@ -406,9 +415,9 @@ const dykIcons: Record<string, string> = {
      (#22C55E: the deal line's #15803D is under 3:1 on this dark hero, the brighter shade of the same
      green is 6.4:1+), the last CTA after the reviews wall, the sticky bar on wide screens too */
   .ic .lp7 .lp-marker {
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath fill='%23EF4444' d='M1 13C16 10.4 32 8.6 52 8.8C72 9 90 7.6 110 7.2C132 6.8 152 6.4 170 4.8C182 3.8 191 2.4 199 1C197 6.2 187 11.6 171 14.2C150 17.6 128 17 108 17.4C86 17.8 70 19.4 50 19C31 18.6 15 17.6 1 13Z'/%3E%3C/svg%3E") left 100% / 100% .46em no-repeat;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath fill='%23EF4444' d='M1 4.6C22 7.8 44 9.6 70 10.4C96 11.2 122 10.6 148 9.4C168 8.4 186 6.8 199 5.2C192 10.4 176 14.2 150 15.8C124 17.4 98 18.4 70 17.6C44 16.8 20 13.4 1 4.6Z'/%3E%3C/svg%3E") left 100% / 100% .46em no-repeat;
     -webkit-box-decoration-break: clone; box-decoration-break: clone;
-    padding: 0 .06em .2em; margin: 0 -.06em;
+    padding: 0 .06em .3em; margin: 0 -.06em;
     animation: lp-marker-draw .6s ease-out .2s both;
   }
   @keyframes lp-marker-draw { from { background-size: 0% .46em; } to { background-size: 100% .46em; } }
@@ -422,6 +431,7 @@ const dykIcons: Record<string, string> = {
   @media (min-width: 721px) {
     body.ic .mbar.lp-mbar { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; position: fixed; z-index: 45; left: 50%; bottom: 14px; width: min(560px, calc(100% - 32px)); transform: translateX(-50%); padding: 10px; border-radius: 14px; background: var(--navy); box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .25s ease; }
     body.ic .mbar.lp-mbar.away { transform: translate(-50%, 160%); }
+    html.quiz-open body.ic .mbar.lp-mbar { display: none; }
     body.ic .mbar.lp-mbar .call { display: grid; place-items: center; width: 54px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.3); color: #fff; }
     body.ic .mbar.lp-mbar .icbtn { font-size: 18px; padding: 14px 12px; }
     body.ic footer { padding-bottom: 100px; }
