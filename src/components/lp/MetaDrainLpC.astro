@@ -36,7 +36,8 @@ import { META_LP, OFFER_FLAGS } from "~/data/meta-lp";
 import MetaLpShell from "~/components/lp/MetaLpShell.astro";
 import MetaLpRuntime from "~/components/lp/MetaLpRuntime.astro";
 import MetaBeforeAfter from "~/components/lp/MetaBeforeAfter.astro";
-import { DID_YOU_KNOW, DID_YOU_KNOW_SOURCES, BONUSES } from "~/data/meta-lp";
+import { DID_YOU_KNOW, DID_YOU_KNOW_SOURCES, BONUSES, LP_SECTIONS } from "~/data/meta-lp";
+import MetaReviewsWall from "~/components/lp/MetaReviewsWall.astro";
 import { combinedGoogleRating } from "~/lib/gbpCombined";
 
 interface Props {
@@ -51,6 +52,9 @@ const quizInline = variant === "B";
 // A (red) only, Santino 12-05: roomier hero, sources moved to one footnote at the very bottom,
 // tighter "Holiday deal" section with green $49 + Save chip. D and B are unchanged.
 const isA = variant === "A";
+// A (Santino 12-05): "Did you know?" behind a config switch (LP_SECTIONS.A.didYouKnow); reviews as
+// the Loox-style wall at the bottom (MetaReviewsWall) instead of the 3-quote block
+const showDyk = !(isA && !LP_SECTIONS.A.didYouKnow);
 const { phone, phoneRaw, cta: CTA, price: PRICE, since: SINCE, headerCallLabel,
         promoLabel, urgency, freeCamera, bobLine, hook, bonus, guaranteeLine, foldLine, avatarDefault } = META_LP;
 // combined Google rating across his profiles (round 10), read at build time
@@ -149,6 +153,7 @@ const dykIcons: Record<string, string> = {
     <section class="block ba-after-quiz"><div class="wrap" style="display:grid;justify-items:center;gap:12px"><MetaBeforeAfter /></div></section>
   )}
 
+  {showDyk && (
   <section class="block dyk">
     <div class="wrap">
       <div class="sec-head">
@@ -167,6 +172,7 @@ const dykIcons: Record<string, string> = {
       {!isA && <p class="dyk-sources">{DID_YOU_KNOW_SOURCES}</p>}
     </div>
   </section>
+  )}
 
   <section class="block deal">
     <div class="wrap">
@@ -199,7 +205,7 @@ const dykIcons: Record<string, string> = {
     </div>
   </section>
 
-  {reviews.length > 0 && (
+  {!isA && reviews.length > 0 && (
     <section class="block alt">
       <div class="wrap">
         <div class="sec-head">
@@ -305,10 +311,12 @@ const dykIcons: Record<string, string> = {
     </div>
   </section>
 
+  {isA && <MetaReviewsWall />}
+
   <div class="ic-terms">
     <div class="wrap">
       <p>One drain per visit. For new customers. {urgency}. Service area includes {areaNames.slice(0, 6).join(", ")} and more.</p>
-      {isA && <p class="page-sources">{DID_YOU_KNOW_SOURCES}</p>}
+      {isA && showDyk && <p class="page-sources">{DID_YOU_KNOW_SOURCES}</p>}
     </div>
   </div>
 </div>

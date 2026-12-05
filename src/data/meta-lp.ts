@@ -104,6 +104,10 @@ export const BEFORE_AFTER = {
 
 // "Did you know?" (round 9): ONLY verified facts from the fact bank,
 // Ads/meta/video-scripts/README.md, worded as the bank says, with its source label.
+// Section switches for version A (Santino 12-05). didYouKnow false = the "A small clog can turn
+// into a big bill" section (and its sources footnote) is hidden on A; set true to bring it back.
+export const LP_SECTIONS = { A: { didYouKnow: false } };
+
 // Round 13 (Santino 12-05): the big stat IS the headline and the line under it completes the
 // sentence. Every fact is in the fact bank (Ads/meta/video-scripts/README.md), worded as it says.
 export const DID_YOU_KNOW = [

@@ -55,9 +55,8 @@ const icons = {
   <div class="lp-nav-in">
     {!isA && <span aria-hidden="true"></span>}
     <a href="/" aria-label={`${brand.displayName} home`} class="lp-brand"><img src={brand.logoUrl} alt="" class="lp-logo" loading="eager" /></a>
-    <a class="lp-callnow" href={`tel:${phoneRaw}`}><Fragment set:html={phoneSvg} />{isA
-      ? <span class="lp-cn-txt"><b>Call now</b><span class="lp-cn-sep"> · </span><small>Available 24/7</small></span>
-      : "Call now · 24/7"}</a>
+    {isA && <span class="lp-avail" aria-label="Available 24/7"><i aria-hidden="true"></i><span class="lp-avail-long">Available 24/7</span><span class="lp-avail-short" aria-hidden="true">24/7</span></span>}
+    <a class="lp-callnow" href={`tel:${phoneRaw}`}><Fragment set:html={phoneSvg} />{isA ? "Call Us Now" : "Call now · 24/7"}</a>
   </div>
 </header>
 
@@ -93,8 +92,21 @@ const icons = {
   .lp-cn-txt b { font-weight: 800; font-size: 13px; }
   .lp-cn-txt small { font-weight: 600; font-size: 10px; opacity: .95; }
   .lp-cn-sep { display: none; }
-  .lp-nav-left .lp-nav-in { grid-template-columns: auto 1fr; }
+  /* A (Santino 12-05): logo left | green dot + "Available 24/7" | "Call Us Now"; one line, never
+     wraps; under 360px the label shortens to "24/7" */
+  .lp-nav-left .lp-nav-in { grid-template-columns: auto 1fr auto; }
   .lp-nav-left .lp-brand { justify-self: start; }
+  .lp-avail { justify-self: end; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font: 700 13px/1 "Public Sans", system-ui, sans-serif; color: #15803D; }
+  .lp-avail i { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 3px rgba(34,197,94,.25); flex: none; }
+  .lp-avail-short { display: none; }
+  @media (max-width: 359px) { .lp-avail-long { display: none; } .lp-avail-short { display: inline; } }
+  .lp-nav-left .lp-callnow { white-space: nowrap; }
+  /* A: countdown digits ~+18% (label unchanged) */
+  @media (max-width: 767px) {
+    .lp-top-default .lp-cd-unit b { width: 15px; height: 25px; font-size: 15.5px; }
+    .lp-top-default .lp-cd-colon { font-size: 15px; line-height: 25px; }
+    .lp-top-default .lp-cd-lead { line-height: 25px; }
+  }
   .lp-truststrip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 9px 12px; color: #fff; font-family: "Public Sans", system-ui, sans-serif; }
   .lp-top-ironclad.lp-truststrip { background: #0B2A4A; }
   .lp-top-default.lp-truststrip, .lp-top-hoka.lp-truststrip { background: #1F2937; }

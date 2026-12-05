@@ -1,0 +1,367 @@
+{
+ "source": "Supabase marketing_gbp_reviews (synced from Google Business Profile, source gbp-v4), company CO-1786206263495, both profiles (Corona + Anaheim)",
+ "pulled": "2026-12-05",
+ "rule": "5-star, 60 to 420 characters of text, English; drain/clog/sewer jobs first, then plumbing, then the rest, newest first within each; wording verbatim (whitespace trimmed only); name = first name + last initial; date = Google's review date",
+ "reviews": [
+  {
+   "name": "Raymond H.",
+   "date": "Sep 2, 2026",
+   "iso": "2026-09-02",
+   "text": "Repair service was outstanding. The tech made absolutely no mess but cleaned everything regardless. The area around the toilet was spotless when he left."
+  },
+  {
+   "name": "Carrie C.",
+   "date": "Aug 14, 2026",
+   "iso": "2026-08-14",
+   "text": "RT Olson is now our go to plumber. Had a clogged kitchen sink…they came the same day and were in and out quickly. A pleasant experience from beginning to end. Shane and Luis were friendly and efficient. We highly recommend their services. Can’t wait until our next clog. 😂"
+  },
+  {
+   "name": "Donna M.",
+   "date": "Jun 21, 2026",
+   "iso": "2026-06-21",
+   "text": "Toilet was installed very quick, excellent work. Alfonso was very friendly and polite. Will be using this company for other services again!"
+  },
+  {
+   "name": "Johnny W.",
+   "date": "Feb 6, 2026",
+   "iso": "2026-02-06",
+   "text": "RT came out and fixed our toilet problem. He was fantastic and very friendly and professional. He definitely leads by example as the owner of his company.\nJohnny Williams\nWildrose Area\nTemescal Valley"
+  },
+  {
+   "name": "Jamie S.",
+   "date": "Oct 29, 2025",
+   "iso": "2025-10-29",
+   "text": "Quick and reliable service. Responded to my inquiry same day and helped with my clogged drain."
+  },
+  {
+   "name": "Michelle V.",
+   "date": "Oct 15, 2025",
+   "iso": "2025-10-15",
+   "text": "Shane and Giovanni came promptly to service our needs for two of our properties. Fixed and replaced the sink and reattached the spout to our tub faucet."
+  },
+  {
+   "name": "Aaron M.",
+   "date": "Sep 27, 2025",
+   "iso": "2025-09-27",
+   "text": "Rene just worked on my toilet, did an excellent job. Highly courteous and professional - I recommend the company and Rene for future repair work. He gave great advice for future maintenance as well. I will definitely be a return customer in the future as the need arises."
+  },
+  {
+   "name": "j R.",
+   "date": "Apr 14, 2025",
+   "iso": "2025-04-14",
+   "text": "Tyler was very thorough and professional. He recognized the problem with our toilet and quickly had it repaired. Would highly recommend him for all your plumbing needs."
+  },
+  {
+   "name": "Miriam C.",
+   "date": "Jan 8, 2025",
+   "iso": "2025-01-08",
+   "text": "Alfonso A was my technician and he is just so professional and knowledgeable and very thoughtful. He patiently explained to me when I asked questions and he left the under sink area so clean so I really appreciate his thoughtfulness is courtesy."
+  },
+  {
+   "name": "Roxie S.",
+   "date": "Dec 6, 2024",
+   "iso": "2024-12-06",
+   "text": "I am so thankful for David. He came out when I was not having a great day and helped me with my toilet that wasn’t working and flushed my water heater too. He was patient with me and explained everything to me. I would recommend him to my friends."
+  },
+  {
+   "name": "Tamara B.",
+   "date": "Aug 13, 2024",
+   "iso": "2024-08-13",
+   "text": "Just had the pleasure of having Jr/Alfonso the plumber install a new toilet for me. He was very professional and courteous. Being quick and thorough, he made sure the products installed were of good quality. I would recommend RT Olson Plumbing to anyone looking for great service."
+  },
+  {
+   "name": "Elizabeth H.",
+   "date": "Jun 14, 2024",
+   "iso": "2024-06-14",
+   "text": "Adam was very professional and completed my stopped up drain very quickly! I have always received excellent service from RT Olson Plumbing, and Adam’s work was just as outstanding! If you have any plumbing needs, RT Olson is the place to call!"
+  },
+  {
+   "name": "Dario K.",
+   "date": "Jul 30, 2023",
+   "iso": "2023-07-30",
+   "text": "RT Olsen is great with their work and prices. Gabriel and Santos worked with me to resolve my issue with my main sewer drainage. I had roots growing into my drainage they cleaned it out and then did a Trenchless sewer repair and also installed a two way access to the line. For future access. They responded quickly and got it resolve as quick as possible."
+  },
+  {
+   "name": "Dave M.",
+   "date": "Jun 3, 2023",
+   "iso": "2023-06-03",
+   "text": "Shane Came out quickly and got my sewer line videoed. Found my plugged problem and found another potential problem. Would highly recommend.\n\nThanks"
+  },
+  {
+   "name": "Julie M.",
+   "date": "Mar 30, 2023",
+   "iso": "2023-03-30",
+   "text": "Had to re-route a water clogged dryer vent and RT Olson did a great job! Quick response and amazing communication."
+  },
+  {
+   "name": "Paul L.",
+   "date": "Feb 6, 2023",
+   "iso": "2023-02-06",
+   "text": "Olson opened up my sewer line and found my problem roots in the line with camera"
+  },
+  {
+   "name": "Jim H.",
+   "date": "Feb 2, 2023",
+   "iso": "2023-02-02",
+   "text": "Great service. Showed up right on time and did a thorough sewer inspection. Highly recommend this company"
+  },
+  {
+   "name": "jon M.",
+   "date": "Nov 23, 2022",
+   "iso": "2022-11-23",
+   "text": "We've had RT Olson help us before (water heater replacement, toilet repair, etc).  We've found their service excellent, timely and responsive and unfailingly courteous and professional. Shane and David helped us this time (water pressure regulator) - excellent help! Also appreciate the \"up front\" help - very coureous and friendy over the phone.  Keep up the good work!!"
+  },
+  {
+   "name": "Bo N.",
+   "date": "Mar 27, 2019",
+   "iso": "2019-03-27",
+   "text": "I called with a draining problem some years ago, the service was so AMAZING, that they have become our go to pros. We have used them for drain problems, kitchen sink problems installation, dishwasher installation, and this morning for a new water heater installation. Don’t waste your time, there is no one better than Bob and his team, reliable, affordable, best on business service💯"
+  },
+  {
+   "name": "Elizabeth E.",
+   "date": "Nov 21, 2026",
+   "iso": "2026-11-21",
+   "text": "Professional, honest, and excellent workmanship. Also, prices are affordable. My go to plumber."
+  },
+  {
+   "name": "Ye B.",
+   "date": "Oct 26, 2026",
+   "iso": "2026-10-26",
+   "text": "Talked with the team at RT Olson Plumbing, Heating and Air Conditioning about how to protect a home from water damage. Friendly, knowledgeable and no pressure. Good to know who to call for plumbing."
+  },
+  {
+   "name": "Anssi V.",
+   "date": "Oct 25, 2026",
+   "iso": "2026-10-25",
+   "text": "I have been working with Bob for years now and they always come in clutch whether it is a leaky pipe, water heater or garbage disposal. His team is very professional and take pride in their work"
+  },
+  {
+   "name": "Steven K.",
+   "date": "Oct 25, 2026",
+   "iso": "2026-10-25",
+   "text": "Osborn plumbing has a great team. Amazing response and there work is the best. I have recommended your services to several people on our block and they have had the same amazing experience. You guys are amazing - thank you so much."
+  },
+  {
+   "name": "Kofi A.",
+   "date": "Oct 14, 2026",
+   "iso": "2026-10-14",
+   "text": "RT Olson plumbing moved two ACs for us from our backyard to the side of our house. They came to the house, gave us a quotes and started the job the next day. Needless to say their timing is A+. Scott was very professional as always and made sure I understood the process and gave me a great price compared to other quotes I had received."
+  },
+  {
+   "name": "Minh H.",
+   "date": "Sep 25, 2026",
+   "iso": "2026-09-25",
+   "text": "This is a very reliable business if you have any plumbing problems. Good service, fair price and  very prompt. I would recommend this business to everyone."
+  },
+  {
+   "name": "Michelle L.",
+   "date": "Sep 23, 2026",
+   "iso": "2026-09-23",
+   "text": "I always have a great experience with RT Olson plumbing and their technicians. Today Mike came out for a routine service, he showed up on time, was extremely knowledgeable and very pleasant. I will always recommend RT Olson to others as well."
+  },
+  {
+   "name": "Ara L.",
+   "date": "Sep 17, 2026",
+   "iso": "2026-09-17",
+   "text": "We have used RT Olson for both plumbing and A/C at our house and always feel taken care of - Super happy with the work they have done and highly recommend them !!"
+  },
+  {
+   "name": "Nancy P.",
+   "date": "Sep 13, 2026",
+   "iso": "2026-09-13",
+   "text": "We have nothing but praise for RT Olson Plumbing and AC. Scott from Riverside was our Technican and he was fabulous. He diagnosed the problem and got the necessary repairs done in no time and the problem was resolved. We think Scott did the best job and was professional and kind at the same time. We would reccomend this company to anyone and will use them again."
+  },
+  {
+   "name": "Roger K.",
+   "date": "Sep 10, 2026",
+   "iso": "2026-09-10",
+   "text": "I’m extremely pleased with the service that I received from Tim at Olson Plumbing for my HVAC system. He was extremely professional, responsive and very fair with pricing. I highly recommend them!"
+  },
+  {
+   "name": "Minnie R.",
+   "date": "Aug 30, 2026",
+   "iso": "2026-08-30",
+   "text": "The plumber technician arrived on time.  He was very polite.   He reviewed the project and explained to me what he needed to do.    I have no complaints.  Job well done.  I will always use this company.  Thanks again."
+  },
+  {
+   "name": "Geneva N.",
+   "date": "Aug 20, 2026",
+   "iso": "2026-08-20",
+   "text": "Louis serviced my tankless water heater and did an awesome job. Very professional and courteous. Mike came also to service my A/C. He also was very professional and thorough. I would  highly recommend RT Olson for your plumbing and A/C work."
+  },
+  {
+   "name": "David G.",
+   "date": "Jul 30, 2026",
+   "iso": "2026-07-30",
+   "text": "I had a leak detection service done today, and I couldn't be happier with the experience. The technician was incredibly prompt, friendly, professional, and, most importantly, honest. I truly appreciate the professionalism and would absolutely recommend RT Olson to anyone who needs a trustworthy plumber or leak detection service. Thank you for making a stressful situation so much easier and giving me peace of mind!"
+  },
+  {
+   "name": "Harold H.",
+   "date": "Jul 28, 2026",
+   "iso": "2026-07-28",
+   "text": "Promptly arrived and flushed my tankless water heater, both efficiently and professionally.  I was very impressed with his professionalism.  Keep up the great work!"
+  },
+  {
+   "name": "Darrilyn E.",
+   "date": "Jul 24, 2026",
+   "iso": "2026-07-24",
+   "text": "The technicians were prompt, courtesy and cleaned up thoroughly. Excited about the tankless water heater!"
+  },
+  {
+   "name": "andrew J.",
+   "date": "Jul 20, 2026",
+   "iso": "2026-07-20",
+   "text": "Friendly, knowledgeable,  knew what the job call for and replace my leaking pipe and faucet in 90 plus degree weather"
+  },
+  {
+   "name": "Eric B.",
+   "date": "Jul 17, 2026",
+   "iso": "2026-07-17",
+   "text": "Quick and professional. The plumber they sent had to clear some bushes away to get to the shut off valve but cleaned everything up and everything looked great when he left. The plumbing work he did looks great also. Quality parts were used."
+  },
+  {
+   "name": "Robert V.",
+   "date": "Jul 16, 2026",
+   "iso": "2026-07-16",
+   "text": "The team with RT Olson Plumbing and Heating acted quickly to help with our needs and was able to get the HVAC unit up and running again!"
+  },
+  {
+   "name": "joy L.",
+   "date": "Jul 16, 2026",
+   "iso": "2026-07-16",
+   "text": "I am so impressed with Olson plumbing service very professional. Their work was fast and efficient. I highly recommend this company and they stand by their work. I forgot the gentleman‘s name. I apologize. He’s the one with the red beard. and was very respectful and he’s the one that did the work thank you for your professionalism."
+  },
+  {
+   "name": "Virgina P.",
+   "date": "Jun 25, 2026",
+   "iso": "2026-06-25",
+   "text": "Great price,very nice plumber who went out of his way to fix our shower"
+  },
+  {
+   "name": "Dawn G.",
+   "date": "Jun 5, 2026",
+   "iso": "2026-06-05",
+   "text": "Bob and his team always come to our plumbing rescue. His company is very reliable, dependable and excellent customer service from his office staff and technician. Allen, the plumber was very professional, punctual, and got the job done timely."
+  },
+  {
+   "name": "Ricky L.",
+   "date": "Jun 4, 2026",
+   "iso": "2026-06-04",
+   "text": "Great overall experience with RT OLSON. Called them and explained what was going on with my water valve. They were thorough in explaining my options. They quoted the job and executed as promised. Would definitely recommend theses guys to help out with any plumbing and HVAC issues (we’ve used them in the past also for duct work)."
+  },
+  {
+   "name": "Glo N.",
+   "date": "Jun 1, 2026",
+   "iso": "2026-06-01",
+   "text": "Great service! Shane was so pleasant and solved our plumbing problem quickly."
+  },
+  {
+   "name": "Michael N.",
+   "date": "May 22, 2026",
+   "iso": "2026-05-22",
+   "text": "Service was excellent, friendly technicians and the work was done on time and on schedule, a very happy customer and highly recommend using RT Olson Plumbing if you're ever in a jam!"
+  },
+  {
+   "name": "Promise M.",
+   "date": "May 17, 2026",
+   "iso": "2026-05-17",
+   "text": "The service technician Marty Sealey did a fantastic job. He was friendly, extremely knowledgeable, professional,  and conversational by describing the issue as well as providing a thorough solution. I would definitely recommend RT Olsen Plumbing and their service technician, Marty Sealey,  and I am extremely pleased with their service. Thank you."
+  },
+  {
+   "name": "Roger L.",
+   "date": "May 13, 2026",
+   "iso": "2026-05-13",
+   "text": "Super friendly and knowledgeable technician. He flushed out my tank less water heater and did a plumbing inspection. Everything worked out great."
+  },
+  {
+   "name": "Lisa J.",
+   "date": "May 13, 2026",
+   "iso": "2026-05-13",
+   "text": "Thank you for taking care of the plumbing repair. We really appreciate your hard work and professionalism. The improvement makes a big difference for our home and family. Thank you again for your effort and support\nBest team 😊"
+  },
+  {
+   "name": "Sheila L.",
+   "date": "May 9, 2026",
+   "iso": "2026-05-09",
+   "text": "As usual RT Olson & employees did not disappoint. I had purchased a shower fixture to replace a leaking one however Marty suggested that it would not be the best option down the line and was able to offer me a solution that actually worked out better. His personality was also great and made the whole experience positive! Shout out also to Roxanna in the office. She always makes things better with her personality!"
+  },
+  {
+   "name": "Sharon W.",
+   "date": "May 7, 2026",
+   "iso": "2026-05-07",
+   "text": "Alfonso was awesome.  He showed up on time, walked me through everything he was going to do, explained why he was doing it and then did an outstanding job.  And he is a perfect gentleman.  I not only will be recommending RT Olsen Plumbing but plan on using them for my heating and air conditioning work.  Great company!!!"
+  },
+  {
+   "name": "Deanna B.",
+   "date": "Mar 21, 2026",
+   "iso": "2026-03-21",
+   "text": "Scott came out to do a service on our HVAC system. Was very professional,  clean with impeccable knowledge and customer service! Thanks RT Olson Plumbing Heating and Air."
+  },
+  {
+   "name": "Franchesca F.",
+   "date": "Feb 5, 2026",
+   "iso": "2026-02-05",
+   "text": "Bob did an excellent job installing our new toilets and angle stops. Came on time. Quick. Thorough. Reasonably priced. Highly recommend for plumbing needs."
+  },
+  {
+   "name": "Jeffrey R.",
+   "date": "Feb 2, 2026",
+   "iso": "2026-02-02",
+   "text": "I recently had some work done by Shane at RT Olson Plumbing. Our showerhead was leaking and they quickly set up an appointment for me. Shane was on time, professional and friendly. He fixed the leak had the issue quickly resolved. Their prices are great and I'm very happy with the service I received."
+  },
+  {
+   "name": "Amy S.",
+   "date": "Jan 14, 2026",
+   "iso": "2026-01-14",
+   "text": "I work for a property management company and we have RT Olson Plumbing on our \"Excellent Vendor\" list. They are quick, their prices are great and they are very professional. Recently we had a tenant with a leak that shut down water to 2 residences. RT Olson was out quickly to resolve the issue and get water back to the families.  I love to work with them."
+  },
+  {
+   "name": "vanessa W.",
+   "date": "Dec 24, 2025",
+   "iso": "2025-12-24",
+   "text": "I want to thank RT Plumbing for a wonderful job. They were very professional  and polite. I want to especially thank the guys Rudy. Shane and Aaron. I will be recommending the company to family and friends."
+  },
+  {
+   "name": "Dori G.",
+   "date": "Nov 21, 2025",
+   "iso": "2025-11-21",
+   "text": "I was having a very bad experience with another plumbing company that had not done the complete job they had charged me for when I fortunately called Bob’s company. They came out and told me exactly what was wrong. Bob gave me advice and practically held my hand as the other company tried to tell me that they had done all the work properly.   With Bob’s help I’m getting everything done properly."
+  },
+  {
+   "name": "Debbie C.",
+   "date": "Oct 29, 2025",
+   "iso": "2025-10-29",
+   "text": "Excellent customer service & workmanship! Shane & Giovanni quickly identified where the leak came from and fixed the pipe! Very happy with the communication and work!"
+  },
+  {
+   "name": "Lara C.",
+   "date": "Oct 24, 2025",
+   "iso": "2025-10-24",
+   "text": "I had a great experience with RT Olson plumbing services. Shane and Aaron were very prompt and professional when flushing our water heater and replacing the anode rod. I recommend RT Olson and will call on them in the future for my plumbing and HVAC needs."
+  },
+  {
+   "name": "Teresa J.",
+   "date": "Oct 12, 2025",
+   "iso": "2025-10-12",
+   "text": "Jovani and Santos were very professional and explained how to maintain our water heater.  They were very pleasnt to talk to.  Jovani answered all my questions.\n\nAlso SPECIAL thanks to Shane in helping us out and having these guys come out on Sunday.  Thank you everyone!\n\nTeresa"
+  },
+  {
+   "name": "Josh T.",
+   "date": "Sep 26, 2025",
+   "iso": "2025-09-26",
+   "text": "Rene came during the window expected. Was very knowledgeable and was able to help with the issues I had surrounding hot water. It’s pretty hard to find someone you can trust but I will for sure be using Olson plumbing for all my needs."
+  },
+  {
+   "name": "Michelle C.",
+   "date": "Sep 17, 2025",
+   "iso": "2025-09-17",
+   "text": "I was in a desperate situation and needed Sunday help and Shane came to the rescue and diagnosed my problem and immediately offered to fix the problem and assured he would return to complete.  Giovanni returned and completed job! I would highly recommend and will use RT Olsen Plumbing from now on ☺️"
+  },
+  {
+   "name": "Kari K.",
+   "date": "Sep 4, 2025",
+   "iso": "2025-09-04",
+   "text": "Best plumbing and HVAC contractor serving the vicinity of Corona, CA"
+  }
+ ]
+}
