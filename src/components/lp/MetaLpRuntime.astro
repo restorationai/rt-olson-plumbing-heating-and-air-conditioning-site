@@ -144,10 +144,12 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
       // ---- real claims this month (count only); counters hide when it can't be read
       function show(el) { el.classList.remove("hidden"); el.style.removeProperty("display"); }
       function showClaims(n) {
-        if (typeof n !== "number" || n < 1) return;
-        each("[data-claimed-n]", function (el) { el.textContent = String(n); });
-        each("[data-claimed-noun]", function (el) { el.textContent = n === 1 ? "customer" : "customers"; });
-        each("[data-claimed-line]", show);
+        if (typeof n !== "number" || n < 0) return;   // unreadable count: every counter stays hidden
+        if (n >= 1) {
+          each("[data-claimed-n]", function (el) { el.textContent = String(n); });
+          each("[data-claimed-noun]", function (el) { el.textContent = n === 1 ? "customer" : "customers"; });
+          each("[data-claimed-line]", show);
+        }
         if (!CAPACITY_CONFIRMED) return;       // no confirmed capacity = no spots counter, on any host
         var left = CAPACITY - n;
         if (left < 1) return;

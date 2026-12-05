@@ -88,6 +88,12 @@ const sealFill = isD ? "#FFC233" : "#DC2626";
 const sealInk = isD ? "#0B2A4A" : "#FFFFFF";
 const greenCheck = (size: number) => `<svg class="check" width="${size}" height="${size}" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="var(--ok)"/><path d="m6 10.3 2.6 2.6L14.2 7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ctaSmall = "Takes 30 seconds · no payment now";
+// round 11 scarcity line: built, OFF until Bob confirms his monthly capacity
+const SP = OFFER_FLAGS.spots;
+const spotsOn = SP.capacityConfirmed && SP.capacity > 0;
+const [spotsPre, spotsPost] = SP.line.replace("{limit}", String(SP.capacity)).split("{left}");
+const team = img("team-van");
+const customersServed = META_LP.customersServed;
 const goldStar = `<svg class="check" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.1 6.7.85-4.9 4.65 1.25 6.6L12 17.2l-6 3.2 1.25-6.6L2.35 9.15l6.7-.85L12 2.2Z" fill="#F5B301" stroke="#B7860B" stroke-width="1"/></svg>`;
 const ic = (d: string) => `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const dykIcons: Record<string, string> = {
@@ -110,8 +116,6 @@ const dykIcons: Record<string, string> = {
         <p class="hook">{hook}</p>
         <h1 class="h1-a"><span class="avatar-line"><span data-city-avatar>{avatarDefault}</span> Homeowners:</span> Get Your Drain Cleaned for Just <span class="price">${PRICE}</span></h1>
         {regular > 0 && <p class="reg-line" aria-label={`Regular price $${regular}`}>reg. <s>${regular}</s></p>}
-        <p class="bonus"><b>BONUS:</b> {bonus}</p>
-        <p class="g-line" {...gAttrs}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="currentColor"/></svg>{guaranteeLine}</p>
         {dealLive && (
           <div class="lp-cd" data-cd role="timer" aria-label={`Holiday deal ends ${META_LP.dealEndsLabel}`}>
             <span class="lp-cd-label">Holiday deal ends in</span>
@@ -123,6 +127,7 @@ const dykIcons: Record<string, string> = {
             </span>
           </div>
         )}
+        {spotsOn && <p class="scarcity" data-spots style="display:none">{spotsPre}<span class="num" data-spots-left></span>{spotsPost}</p>}
         <a class="icbtn hero-cta" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
         {!quizInline && <MetaBeforeAfter />}
         {!quizInline && <MetaTrustRow />}
@@ -221,6 +226,25 @@ const dykIcons: Record<string, string> = {
       </div>
     </section>
   )}
+
+  <section class="block about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">About us</span>
+        <h2>Your local RT Olson team</h2>
+      </div>
+      <div class="about-grid">
+        <img src={team.src} srcset={team.srcset} sizes="(min-width: 768px) 540px, 100vw" alt="The RT Olson Plumbing crew in front of a company van" width="1200" height="675" loading="lazy" />
+        <div class="about-copy">
+          <ul class="about-facts">
+            <li><Fragment set:html={greenCheck(22)} />Serving Corona since {SINCE}</li>
+            {license && <li><Fragment set:html={greenCheck(22)} />Licensed plumbers · CA #{license}</li>}
+            {customersServed && <li><Fragment set:html={greenCheck(22)} />{customersServed}+ customers served</li>}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="block alt">
     <div class="wrap">
@@ -326,8 +350,16 @@ const dykIcons: Record<string, string> = {
   :is(.ic, .icd) .lp7 .lp-cd-boxes > span { display: grid; justify-items: center; min-width: 40px; padding: 4px 4px 3px; border-radius: 6px; background: rgba(255,255,255,.12); line-height: 1; }
   :is(.ic, .icd) .lp7 .lp-cd-boxes b { font-family: var(--f-display); font-size: 18px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
   :is(.ic, .icd) .lp7 .lp-cd-boxes small { font-size: 9px; font-weight: 600; color: var(--on-navy-muted); margin-top: 2px; }
-  :is(.ic, .icd) .lp7 .avatar-line { display: block; font-size: .62em; font-stretch: 100%; line-height: 1.15; margin-bottom: 4px; color: var(--on-navy); }
-  @media (max-width: 480px) { :is(.ic, .icd) .lp7 .avatar-line { font-size: 17px; font-stretch: 88%; letter-spacing: -.005em; } }
+  :is(.ic, .icd) .lp7 .avatar-line { display: block; font-size: .8em; font-stretch: 100%; line-height: 1.12; margin-bottom: 12px; color: #FFFFFF; }
+  .icd .lp7 .avatar-line { color: var(--cta); }
+  @media (max-width: 480px) { :is(.ic, .icd) .lp7 .avatar-line { font-size: 22px; font-stretch: 90%; letter-spacing: -.005em; } }
+  :is(.ic, .icd) .lp7 .scarcity { font-size: 14px; font-weight: 700; color: var(--on-navy); line-height: 1.35; max-width: 460px; }
+  :is(.ic, .icd) .lp7 .about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: center; max-width: 980px; margin: 0 auto; }
+  :is(.ic, .icd) .lp7 .about-grid img { width: 100%; height: auto; border-radius: 12px; display: block; }
+  :is(.ic, .icd) .lp7 .about-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  :is(.ic, .icd) .lp7 .about-facts li { display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 17px; }
+  :is(.ic, .icd) .lp7 .about-copy p { color: var(--muted); margin-top: 14px; }
+  @media (max-width: 720px) { :is(.ic, .icd) .lp7 .about-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
   :is(.ic, .icd) .lp7 .dyk-icon { color: var(--alert); display: block; }
   :is(.ic, .icd) .lp7 .dyk-stat { display: block; font-family: var(--f-display); font-weight: 900; font-size: 34px; line-height: 1; color: var(--ink); }
   :is(.ic, .icd) .lp7 .dyk-fact { font-size: 15px; line-height: 1.4; color: var(--muted); }

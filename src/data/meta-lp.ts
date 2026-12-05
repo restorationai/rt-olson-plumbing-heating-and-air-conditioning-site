@@ -84,6 +84,11 @@ export const OFFER_FLAGS = {
   spots: {
     capacity: 0,
     capacityConfirmed: false,
+    // round 11 scarcity line, BUILT but OFF: renders (under the countdown) only when
+    // capacityConfirmed is true and capacity > 0. {left} = capacity minus the REAL claims
+    // this month from GET /api/lp-claims (count only, no PII); hidden if it can't be read.
+    // Never decremented by a timer.
+    line: "But hurry: only {left} of {limit} left at $49 this month. Once they're gone, they're gone.",
   },
 };
 
@@ -105,10 +110,10 @@ export const BEFORE_AFTER = {
 // Ads/meta/video-scripts/README.md, worded as the bank says, with its source label.
 // Round 10: each fact gets an icon + a big stat; ONE footnote names the sources.
 export const DID_YOU_KNOW = [
-  { icon: "house-drop", stat: "1 in 60", fact: "Every year about 1 in 60 insured homes files a water damage or freezing claim.", source: "Insurance Information Institute, 2018-2022" },
-  { icon: "money", stat: "$14,000", fact: "The average water damage or freezing claim is about $14,000.", source: "Insurance Information Institute, 2018-2022" },
-  { icon: "shield-x", stat: "Not covered", fact: "Standard home insurance does not cover sewer backups unless you add it.", source: "Bankrate; NerdWallet" },
-  { icon: "pipe", stat: "Hardens", fact: "Grease poured down the drain cools and hardens in the pipe and builds into blockages.", source: "EPA pretreatment fact sheet" },
+  { icon: "house-drop", stat: "1 in 60 homes", fact: "Every year about 1 in 60 insured homes files a water damage or freezing claim.", source: "Insurance Information Institute, 2018-2022" },
+  { icon: "money", stat: "$14,000 cost", fact: "The average water damage or freezing claim is about $14,000.", source: "Insurance Information Institute, 2018-2022" },
+  { icon: "shield-x", stat: "Not always covered", fact: "Standard home insurance does not cover sewer backups unless you add it.", source: "Bankrate; NerdWallet" },
+  { icon: "pipe", stat: "Grease hardens", fact: "Grease poured down the drain cools and hardens in the pipe and builds into blockages.", source: "EPA pretreatment fact sheet" },
 ];
 export const DID_YOU_KNOW_SOURCES = "Sources: Insurance Information Institute (2018-2022), Bankrate, NerdWallet, EPA";
 
