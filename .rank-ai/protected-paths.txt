@@ -1,0 +1,3 @@
+# Form handler fork (Nonstop GHL webhook + Meta LP attribution): the starter's functions/ refresh skips it;
+# port starter form changes by hand (tests/test_estimate_notify_status.py guards the contract)
+functions/api/estimate.ts
