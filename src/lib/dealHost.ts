@@ -4,7 +4,7 @@
 // site on rtolsonplumbing.com / www is untouched.
 //   /            -> page A (/lp/49-drain-cleaning/)
 //   /e           -> page E (/lp/49-drain-cleaning-e/)
-//   /api/*, /_astro/*, /images/*, /favicon*  -> as-is (lead endpoint + the pages' own files)
+//   /api/*, /_astro/*, /images/*, /fonts/*, /favicon*  -> as-is (lead endpoint + the pages' own files)
 //   /privacy/, /terms/ -> the main site's (the consent line links to the privacy policy)
 //   anything else -> /  (query kept)
 export const DEAL_HOST = "deal.rtolsonplumbing.com";
@@ -20,7 +20,7 @@ export function dealRoute(host: string, pathname: string, search = ""): DealRout
   const p = pathname || "/";
   if (p === "/") return { kind: "page", asset: "/lp/49-drain-cleaning/" };
   if (p === "/e" || p === "/e/") return { kind: "page", asset: "/lp/49-drain-cleaning-e/" };
-  if (p.startsWith("/api/") || p.startsWith("/_astro/") || p.startsWith("/images/") || /^\/favicon[^/]*$/.test(p)) {
+  if (p.startsWith("/api/") || p.startsWith("/_astro/") || p.startsWith("/images/") || p.startsWith("/fonts/") || /^\/favicon[^/]*$/.test(p)) {
     return { kind: "pass" };
   }
   if (p === "/privacy" || p === "/privacy/") return { kind: "redirect", to: `${MAIN_ORIGIN}/privacy/`, status: 302 };
