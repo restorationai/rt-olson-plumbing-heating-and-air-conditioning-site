@@ -30,6 +30,8 @@
 import { brand } from "../../src/lib/brand";
 import { META_LP } from "../../src/data/meta-lp";
 import { buildAttribution, clean } from "../../src/lib/leadAttribution";
+// the starter's submit-time lead screen (Santino 12-05), ported into this fork
+import { isMetaLpLead, screenSubmission, stampNotifyStatus, storeSubmission } from "../_shared/form-screen";
 
 type Env = {
   SENDGRID_API_KEY?: string;
@@ -417,7 +419,7 @@ async function insertContact(env: Env, lead: Record<string, string>): Promise<st
   return `error:${r.status}:${errText}`;
 }
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUntil }) => {
   let data: Record<string, unknown>;
   try {
     data = (await request.json()) as Record<string, unknown>;
@@ -529,58 +531,87 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
                   prospect_sms_preview: lead.sms_consent === "yes" ? prospectSmsBody(lead) : null });
   }
 
-  const alertOn = await websiteLeadAlertOn(env);
-  const toEmail = await resolveRecipient(env).catch(() => (brand.email || "").trim());
+  // EVERY submission is its own event row (Santino 2026-09-10), stored FIRST (12-05, the starter's
+  // lead screen ported into this fork) so the screen can key its verdict on the row id; the outcome
+  // of each send is merged onto it as notify_status afterwards (stampNotifyStatus keeps any key
+  // another writer added, e.g. the Conversions API sync's capi stamp). The row id goes back to the
+  // page (the Meta LP thank-you add-on question).
+  const row = {
+    company_id: env.COMPANY_ID || null,
+    name: lead.name, phone: lead.phone, city: lead.city,
+    email: lead.email || null, description: lead.description || null,
+    lead_source: lead.lead_source, attribution: lead.attribution || null,
+  };
+  const rowId = await storeSubmission(env, row);
 
-  const [email, sms, db, prospectSms, autoReply, webhook] = await Promise.all([
-    alertOn ? sendEmail(env, lead, toEmail).catch((e) => `error:${String(e).slice(0, 200)}`)
-      : Promise.resolve("skipped:alert-off"),
-    alertOn ? sendSms(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`)
-      : Promise.resolve("skipped:alert-off"),
-    insertContact(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
-    sendProspectSms(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
-    sendLeadAutoReply(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
-    postWebhooks(lead).catch((e) => `error:${String(e).slice(0, 200)}`),
-  ]);
+  const deliver = async (): Promise<{ ok: boolean; body: Record<string, unknown> }> => {
+    const alertOn = await websiteLeadAlertOn(env);
+    const toEmail = await resolveRecipient(env).catch(() => (brand.email || "").trim());
 
-  // EVERY submission is its own event row (Santino 2026-09-10), now
-  // carrying notify_status (2026-09-15: the RT Olson "did the client get
-  // the email?" hunt becomes a glance at the card).
-  // The row id goes back to the page (Meta LP B's thank-you add-on question).
-  let submissionId = "";
-  if (env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) {
-    const ins = await fetch(`${env.SUPABASE_URL}/rest/v1/marketing_form_submissions`, {
-      method: "POST",
-      headers: {
-        apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-        Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
-        "Content-Type": "application/json", Prefer: "return=representation",
-      },
-      body: JSON.stringify({
-        company_id: env.COMPANY_ID || null,
-        name: lead.name, phone: lead.phone, city: lead.city,
-        email: lead.email || null, description: lead.description || null,
-        lead_source: lead.lead_source, attribution: lead.attribution || null,
-        notify_status: { email: { status: email, to: toEmail },
-                         sms: { status: sms },
-                         prospect_sms: { status: prospectSms,
-                                         consent: lead.sms_consent === "yes" },
-                         auto_reply: { status: autoReply },
-                         webhook: { status: webhook } },
-      }),
-    }).catch(() => null);
-    if (ins && ins.ok) {
-      submissionId = String(((await ins.json().catch(() => [])) as { id?: string }[])[0]?.id || "");
+    // LEAD SCREEN (Santino 12-05): a vendor pitch, job seeker, lead broker or test the screen
+    // clearly calls "not" alerts nobody (client email + text, customer reply + text, the Nonstop
+    // webhook). Timeout / error / "lead" = alert exactly as before: a real lead is never dropped.
+    const screen = await screenSubmission(rowId);
+    const held = screen === "not";
+    const HELD = "skipped:screen-not";
+
+    const [email, sms, db, prospectSms, autoReply, webhook] = await Promise.all([
+      held ? Promise.resolve(HELD)
+        : alertOn ? sendEmail(env, lead, toEmail).catch((e) => `error:${String(e).slice(0, 200)}`)
+        : Promise.resolve("skipped:alert-off"),
+      held ? Promise.resolve(HELD)
+        : alertOn ? sendSms(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`)
+        : Promise.resolve("skipped:alert-off"),
+      insertContact(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
+      held ? Promise.resolve(HELD) : sendProspectSms(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
+      held ? Promise.resolve(HELD) : sendLeadAutoReply(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
+      held ? Promise.resolve(HELD) : postWebhooks(lead).catch((e) => `error:${String(e).slice(0, 200)}`),
+    ]);
+
+    // notify_status (2026-09-15: the RT Olson "did the client get the email?" hunt becomes a
+    // glance at the card) + the screen verdict
+    const ns: Record<string, unknown> = {
+      screen,
+      email: { status: email, to: toEmail },
+      sms: { status: sms },
+      prospect_sms: { status: prospectSms, consent: lead.sms_consent === "yes" },
+      auto_reply: { status: autoReply },
+      webhook: { status: webhook },
+    };
+    if (isMetaLpLead(lead.attribution)) ns.meta_lp = true;
+    if (rowId) {
+      await stampNotifyStatus(env, rowId, ns);
+    } else if (env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) {
+      // the first insert failed: one more try with the full row
+      await fetch(`${env.SUPABASE_URL}/rest/v1/marketing_form_submissions`, {
+        method: "POST",
+        headers: {
+          apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+          Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+          "Content-Type": "application/json", Prefer: "return=minimal",
+        },
+        body: JSON.stringify({ ...row, notify_status: ns }),
+      }).catch(() => null);
     }
-  }
 
-  // Email is the primary delivery channel; SMS + DB are best-effort extras.
-  // A client who switched lead alerts off still gets a clean 200.
-  const ok = email === "sent" || email === "skipped:alert-off";
-  const body: Record<string, unknown> = { ok, email, sms, db, prospect_sms: prospectSms, auto_reply: autoReply, webhook };
-  if (submissionId) body.submission_id = submissionId;
-  // Diagnostic only: expose the resolved recipient on explicit TEST submissions
-  // so re-tests can verify routing. Never included on real leads.
-  if (lead.description.includes("TEST")) body.to = toEmail;
-  return json(body, ok ? 200 : 502);
+    // Email is the primary delivery channel; SMS + DB are best-effort extras. A client who switched
+    // lead alerts off, or a screened-out pitch, still gets a clean 200 (pitches learn nothing).
+    const ok = email === "sent" || email === "skipped:alert-off" || email === HELD;
+    const body: Record<string, unknown> = { ok, email, sms, db, prospect_sms: prospectSms, auto_reply: autoReply, webhook };
+    if (rowId) body.submission_id = rowId;
+    // Diagnostic only: expose the resolved recipient on explicit TEST submissions
+    // so re-tests can verify routing. Never included on real leads.
+    if (lead.description.includes("TEST")) body.to = toEmail;
+    return { ok, body };
+  };
+
+  // THE VISITOR NEVER WAITS ON THE SCREEN (12-05): once the row is stored the lead is safe, so the
+  // browser gets its success (thank-you screen, pixel Lead, the add-on's row id) at once and the
+  // screen + alerts finish in waitUntil. A row we could NOT store keeps the synchronous path.
+  if (rowId && typeof waitUntil === "function") {
+    waitUntil(deliver().catch(() => null));
+    return json({ ok: true, queued: true, submission_id: rowId });
+  }
+  const res = await deliver();
+  return json(res.body, res.ok ? 200 : 502);
 };
