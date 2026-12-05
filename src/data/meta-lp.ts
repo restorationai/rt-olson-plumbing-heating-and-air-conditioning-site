@@ -2,11 +2,10 @@
 // 12-04): A /lp/49-drain-cleaning/, B (quiz) /lp/49-drain-cleaning-quiz/,
 // C /lp/49-drain-cleaning-v2/, D /lp/49-drain-cleaning-v3/.
 
-// THE DEAL'S END (round 9, Santino 12-05): one value. Bob confirms the date on his
-// 12-05 10 AM call. The countdown counts to it and HIDES once it passes (never resets);
-// the bar's "ends Dec 31" hides with it. Change both lines together.
-const DEAL_ENDS_AT = "2026-12-31T23:59:00-08:00";   // 11:59 PM Pacific
-const DEAL_ENDS_LABEL = "Dec 31";
+// THE DEAL IS WEEKLY (round 12, Santino 12-05): a weekly deal with weekly spots. The
+// countdown in the sticky bar runs to this Sunday 11:59 PM Pacific and rolls to the next
+// Sunday each week (MetaLpRuntime). It is a REAL weekly close, the same for everyone.
+export const DEAL_WEEK = { endsWeekday: "Sun", endsAt: "23:59:59", tz: "America/Los_Angeles" };
 
 export const META_LP = {
   // The Meta tracking line (rings Bob's ServiceTitan line). The ONLY number
@@ -28,10 +27,8 @@ export const META_LP = {
   // The promo label (round 7, Santino 12-04: was "BLACK FRIDAY DEAL"). The
   // countdown is GONE on every variant; urgency is the words below, no timer.
   promoLabel: "HOLIDAY DEAL",
-  dealEndsAt: DEAL_ENDS_AT,
-  dealEndsLabel: DEAL_ENDS_LABEL,
-  // round 9: the real end date replaces "This week only"
-  urgency: `Ends ${DEAL_ENDS_LABEL}`,
+  // round 12: weekly wording everywhere ("this week only")
+  urgency: "This week only",
   // round 9 mobile fold (Santino 12-05; Ads/meta/landing-page-checklist.md)
   hook: "Holiday grease hardens in your pipes",
   // round 10 avatar headline: "{City} Homeowners: ..." from ?city= (the 45-town allow-list,
@@ -81,14 +78,14 @@ export const OFFER_FLAGS = {
   // other fake scarcity). Set capacity to Bob's REAL monthly number and
   // capacityConfirmed true to turn it on; "used" is the real count from
   // /api/lp-claims, never set here.
+  // WEEKLY $49 spots (round 12). LIVE PATH: the line under the hero button shows only when
+  // capacityConfirmed is true (Bob confirms 25/week), with {left} = capacity minus the REAL
+  // claims this week from GET /api/lp-claims?window=week (Mon 00:00 to Sun 23:59 PT, count
+  // only, no PII); hidden if it can't be read. Never decremented by a timer on a real host.
   spots: {
-    capacity: 0,
+    capacity: 25,
     capacityConfirmed: false,
-    // round 11 scarcity line, BUILT but OFF: renders (under the countdown) only when
-    // capacityConfirmed is true and capacity > 0. {left} = capacity minus the REAL claims
-    // this month from GET /api/lp-claims (count only, no PII); hidden if it can't be read.
-    // Never decremented by a timer.
-    line: "But hurry: only {left} of {limit} left at $49 this month. Once they're gone, they're gone.",
+    line: "But hurry: only {left} of {limit} left this week. Once they're gone, they're gone.",
   },
 };
 
@@ -133,4 +130,20 @@ export const GBP_COMBINED = {
     { place: "Corona", rating: 4.9, count: 628 },
     { place: "Anaheim", rating: 5.0, count: 51 },
   ],
+};
+
+// =====================================================================================
+// !!! DEMO, STAGING ONLY, NEVER SHIP !!!  (Santino 12-05, for presenting to Bob)
+// LIVE USES /api/lp-claims?window=week (spots above). Both demos run ONLY when the page's
+// hostname starts with "staging." on our pages.dev project: enforced in CODE, not by
+// these flags (src/lib/lpDemo.ts isStagingHost, used at the edge AND in the browser;
+// tests/test_rt_olson_meta_lp.py proves a production host can never show them).
+//  - demoSpots: fake weekly "{left} of 25" that starts a little under 25 and ticks down
+//    slowly. Default OFF; on a staging host it also turns on with ?demo_spots=1.
+//  - customersServed: "11,000+ happy customers" in About us, staging host only.
+//    CONFIRM THE REAL NUMBER WITH BOB BEFORE LIVE (then set META_LP.customersServed).
+// =====================================================================================
+export const STAGING_DEMO = {
+  demoSpots: false,
+  customersServed: "11,000",
 };

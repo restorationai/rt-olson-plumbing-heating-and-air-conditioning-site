@@ -2,8 +2,9 @@
 /*
  * MetaTopBar: the top of every Meta $49 drain page. No countdown (round 7, Santino 12-04).
  * Round 8 (Santino 12-05), on every variant, mobile and desktop, small and calm:
- *  (1) a slim one-line announcement bar; round 9: "Holiday Deal · ends Dec 31" (the
- *      "ends" part hides once META_LP.dealEndsAt passes, MetaLpRuntime);
+ *  (1) a slim one-line STICKY announcement bar; round 12: the weekly countdown lives in it,
+ *      "Holiday Deal · ends in 2d 04:13:22" (MetaLpRuntime fills [data-cd-text]; without
+ *      JS it reads "Holiday Deal · this week only");
  *  (2) the nav: logo left, a "Call now" button right (tel: the Meta number). The button
  *      replaces round 7's "or call" link; desktop also shows the number in it.
  * Looks per stack: "hoka" (A) the pink HokaLash strip + white nav; "default" (C, B) a
@@ -15,13 +16,13 @@ import { brand } from "~/lib/brand";
 import { META_LP } from "~/data/meta-lp";
 interface Props { stack?: "default" | "hoka" | "ironclad" }
 const { stack = "default" } = Astro.props;
-const { phone, phoneRaw, promoLabel, dealEndsLabel, navName } = META_LP;
+const { phone, phoneRaw, promoLabel, urgency, navName } = META_LP;
 // "HOLIDAY DEAL" -> "Holiday Deal" (the bar styles it uppercase-bold anyway)
 const label = promoLabel.toLowerCase().replace(/(^|\s)\w/g, (m) => m.toUpperCase());
 const phoneSvg = `<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z" fill="currentColor"/></svg>`;
 ---
-<div class={`lp-announce lp-announce-${stack}`}>
-  <span>{label && <b>{label}</b>}<span data-deal-end> · ends {dealEndsLabel}</span></span>
+<div class={`lp-announce lp-announce-${stack}`} role="timer" aria-live="off">
+  <span>{label && <b>{label}</b>} · <span class="num" data-cd-text>{urgency.toLowerCase()}</span></span>
 </div>
 
 <header class={`lp-nav lp-nav-${stack}`}>
@@ -40,7 +41,7 @@ const phoneSvg = `<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="t
   /* mobile keeps only the essentials: anything marked lp-desk waits for desktop */
   @media (max-width: 767px) { .lp-desk { display: none !important; } }
 
-  .lp-announce { height: 30px; padding: 0 10px; display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; font-size: 13px; letter-spacing: .3px; line-height: 1; }
+  .lp-announce { position: sticky; top: 0; z-index: 55; height: 30px; padding: 0 10px; display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; font-size: 13px; letter-spacing: .3px; line-height: 1; }
   .lp-announce span { overflow: hidden; text-overflow: ellipsis; }
   .lp-announce b { font-weight: 800; text-transform: uppercase; letter-spacing: .6px; }
   .lp-announce-default { background: #111827; color: #fff; }

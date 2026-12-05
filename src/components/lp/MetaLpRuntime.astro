@@ -7,8 +7,10 @@
  *    lead (window.metaLead), the thank-you screen + water heater add-on. An overlay
  *    on A, C and D; INLINE on B (inline prop: the quiz sits right under B's
  *    headline + button, and every CTA scrolls to it);
- *  - the REAL countdown (round 9): [data-cd] counts to META_LP.dealEndsAt; once it passes,
- *    every [data-cd] and [data-deal-end] HIDES (never resets);
+ *  - the WEEKLY countdown (round 12): [data-cd-text] in the sticky bar counts to this
+ *    Sunday 11:59:59 PM Pacific (DEAL_WEEK) and rolls to next Sunday each week;
+ *  - weekly spots: LIVE = /api/lp-claims?window=week, shown only with confirmed capacity;
+ *    the STAGING-ONLY demo counter is the bundled script below (src/lib/lpDemo.ts guard);
  *  - the REAL claims count (/api/lp-claims), fetched only when a page carries a
  *    [data-claimed-*] line or [data-spots*] counter. Spots show ONLY with Bob's
  *    confirmed capacity, on every host (no staging placeholder, Santino 12-04).
@@ -119,27 +121,26 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
     </div>
   </div>
 
-  <script is:inline define:vars={{ ZIPS: areas.zips, MAIN_PHONE: brand.phone, MAIN_PHONE_RAW: brand.phoneRaw, META_PHONE, CAPACITY: spots.capacity, CAPACITY_CONFIRMED: spots.capacityConfirmed && spots.capacity > 0, PRICE, DEAL_END: META_LP.dealEndsAt, OFFER_NOTE: `+ FREE camera inspection (video texted to the customer) + ${G.headline}` }}>
+  <script is:inline define:vars={{ ZIPS: areas.zips, MAIN_PHONE: brand.phone, MAIN_PHONE_RAW: brand.phoneRaw, META_PHONE, CAPACITY: spots.capacity, CAPACITY_CONFIRMED: spots.capacityConfirmed && spots.capacity > 0, PRICE, OFFER_NOTE: `+ FREE camera inspection (video texted to the customer) + ${G.headline}` }}>
     (function () {
       var CITY = (document.querySelector('meta[name="lp-city"]') || {}).content || "Corona";
       var STAGING = /\.pages\.dev$/.test(location.hostname) || location.hostname === "localhost";
 
       function each(sel, fn) { document.querySelectorAll(sel).forEach(fn); }
 
-      // ---- the real deal countdown (round 9): to one fixed end date; gone once it passes
-      var END = Date.parse(DEAL_END), cdTimer = 0;
+      // ---- the weekly countdown (round 12): to this Sunday 11:59:59 PM Pacific, then the next
       function two(n) { return (n < 10 ? "0" : "") + n; }
       function cd() {
-        var left = Math.floor((END - Date.now()) / 1000);
-        if (!(left > 0)) {
-          each("[data-cd],[data-deal-end]", function (el) { el.style.display = "none"; });
-          if (cdTimer) clearInterval(cdTimer);
-          return;
-        }
-        var v = { d: String(Math.floor(left / 86400)), h: two(Math.floor(left % 86400 / 3600)), m: two(Math.floor(left % 3600 / 60)), s: two(left % 60) };
-        each("[data-cd-v]", function (el) { el.textContent = v[el.getAttribute("data-cd-v")]; });
+        var o = {};
+        new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" })
+          .formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+        var dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday);
+        var sod = (+o.hour) * 3600 + (+o.minute) * 60 + (+o.second);
+        var left = (dow === 0 ? 0 : (7 - dow) * 86400) + (86399 - sod);
+        var d = Math.floor(left / 86400), t = two(Math.floor(left % 86400 / 3600)) + ":" + two(Math.floor(left % 3600 / 60)) + ":" + two(left % 60);
+        each("[data-cd-text]", function (el) { el.textContent = "ends in " + (d > 0 ? d + "d " : "") + t; });
       }
-      try { cd(); cdTimer = setInterval(cd, 1000); } catch (e) {}
+      try { cd(); setInterval(cd, 1000); } catch (e) {}
 
       // ---- real claims this month (count only); counters hide when it can't be read
       function show(el) { el.classList.remove("hidden"); el.style.removeProperty("display"); }
@@ -151,6 +152,7 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
           each("[data-claimed-line]", show);
         }
         if (!CAPACITY_CONFIRMED) return;       // no confirmed capacity = no spots counter, on any host
+        if (document.documentElement.hasAttribute("data-demo-spots")) return;   // staging demo owns it
         var left = CAPACITY - n;
         if (left < 1) return;
         each("[data-spots-left]", function (el) { el.textContent = String(left); });
@@ -159,10 +161,11 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
         each("[data-spots-alt]", function (el) { el.style.display = "none"; });
       }
       var preview = STAGING ? Number(new URLSearchParams(location.search).get("preview_claims") || "") : 0;
-      var wantsClaims = document.querySelector("[data-claimed-line],[data-spots]");
+      // demo spots (staging only) own the counter when on; the live count never mixes in
+      var wantsClaims = !document.documentElement.hasAttribute("data-demo-spots") && document.querySelector("[data-claimed-line],[data-spots]");
       if (!wantsClaims) {}
       else if (preview > 0) showClaims(preview);       // staging design preview only, never on the real domain
-      else fetch("/api/lp-claims").then(function (r) { return r.json(); }).then(function (j) { showClaims(j && j.count); }).catch(function () {});
+      else fetch("/api/lp-claims?window=week").then(function (r) { return r.json(); }).then(function (j) { showClaims(j && j.count); }).catch(function () {});
 
       // ---- the quiz, opened in place from every CTA
       var overlay = document.querySelector("[data-quiz-overlay]"), quiz = overlay.querySelector("[data-quiz]");
@@ -272,4 +275,25 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
         });
       });
     })();
+  </script>
+
+  <script>
+    // !!! DEMO, STAGING ONLY, NEVER SHIP. Live uses /api/lp-claims?window=week. !!!
+    // Santino 12-05: a fake weekly "{left} of 25" for presenting to Bob. lpDemo.demoSpotsOn
+    // refuses every host but "staging.<project>.pages.dev" (production pages.dev and the
+    // client's domain included), whatever STAGING_DEMO.demoSpots says.
+    import { demoSpotsOn, demoStart } from "~/lib/lpDemo";
+    import { STAGING_DEMO, OFFER_FLAGS } from "~/data/meta-lp";
+    if (demoSpotsOn(location.hostname, STAGING_DEMO.demoSpots, location.search)) {
+      document.documentElement.setAttribute("data-demo-spots", "");
+      const limit = OFFER_FLAGS.spots.capacity;
+      let left = demoStart(limit, Math.random());
+      const paint = () => {
+        document.querySelectorAll<HTMLElement>("[data-spots-left]").forEach((el) => { el.textContent = String(left); });
+        document.querySelectorAll<HTMLElement>("[data-spots]").forEach((el) => { el.classList.remove("hidden"); el.style.removeProperty("display"); });
+      };
+      paint();
+      const tick = () => { if (left > 3) { left -= 1; paint(); setTimeout(tick, 45000 + Math.random() * 45000); } };
+      setTimeout(tick, 40000 + Math.random() * 30000);
+    }
   </script>
