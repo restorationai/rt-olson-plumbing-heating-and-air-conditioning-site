@@ -77,15 +77,16 @@ export const OFFER_FLAGS = {
   },
 };
 
-// BEFORE / AFTER strip under the headline (round 8, Santino 12-05). Today: the AI pair
-// cropped from our generated Meta ad (gen-20261202-0106 split-1, so the ad and the page
-// match), baked-in ad text left out of the crops. When Bob sends real before/after
-// photos of one of his jobs: drop them in public/images/lp/, point src at them, set
-// real: true (that also drops the small "Example photos" note). on: false hides it.
+// BEFORE / AFTER strip under the headline (round 8, Santino 12-05). Today: RT Olson's own
+// clean source photos from the 12-05 ad batch (gen-20261205-0617 photos/before.png +
+// after.png: the same sink as his new Meta ads, no ad text), cropped centred on the drain
+// so it shows in both tiles. Still AI-made, so the small "Example photos" note stays
+// (Meta Ads 12-05) until Bob's REAL pair arrives: drop those in public/images/lp/, point
+// src at them and set real: true (that also drops the note). on: false hides the strip.
 export const BEFORE_AFTER = {
   on: true,
   real: false,
   note: "Example photos",
-  before: { src: "/images/lp/drain-before.webp", alt: "Before: a clogged sink full of standing water", label: "Before", pos: "center" },
-  after: { src: "/images/lp/drain-after.webp", alt: "After: a clear sink, draining", label: "After", pos: "right bottom" },
+  before: { src: "/images/lp/drain-before-sink.webp", alt: "Before: a clogged sink full of standing water", label: "Before", pos: "center" },
+  after: { src: "/images/lp/drain-after-sink.webp", alt: "After: the same sink, clear and draining", label: "After", pos: "center" },
 };
