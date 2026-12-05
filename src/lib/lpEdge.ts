@@ -34,6 +34,8 @@ export const lpEdge: PagesFunction = async ({ request, next }) => {
         if (/display:\s*none/.test(e.getAttribute("style") || "")) e.removeAttribute("style");
       },
     })
+    // its production stand-in (e.g. the "4.9★ Google Rating" column): gone on staging only
+    .on("[data-not-staging]", { element(e) { if (staging) e.remove(); } })
     .on("[data-city-avatar]", { element(e) { if (avatar) e.setInnerContent(avatar); } })
     .on("[data-unconfirmed]", {
       element(e) {

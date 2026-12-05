@@ -1,97 +1,112 @@
 ---
 /*
- * MetaTopBar: the top of every Meta $49 drain page. No countdown (round 7, Santino 12-04).
- * Round 8 (Santino 12-05), on every variant, mobile and desktop, small and calm:
- *  (1) the STICKY announcement bar, round 13: TWO lines, same font, size and style:
- *      "Last Chance! Deal Ends in [d][h][m][s]" (boxed digits, MetaLpRuntime fills
- *      [data-cd-v]; weekly, to Sunday 11:59:59 PM PT, rolling) and
- *      "Holiday Deal | Get Your Drains Cleaned for Just $129 (struck) $49!". One line each at 360+;
- *  (2) the nav: logo left, a "Call now" button right (tel: the Meta number). The button
- *      replaces round 7's "or call" link; desktop also shows the number in it.
- * Looks per stack: "hoka" (A) the pink HokaLash strip + white nav; "default" (C, B) a
- * near-black strip + white nav; "ironclad" (D) the cream strip + navy nav (ironclad-d.css).
- * The rating line sits under the claim button (in the page), not here.
- * Rendered by MetaLpShell straight inside <body>.
+ * MetaTopBar: the top of every Meta $49 drain page. Round 13 (Santino 12-05): built in the
+ * structure of his HokaLash mobile header reference, four stacked strips, our text:
+ *  (1) COUNTDOWN BAR (sticky, with 2): black; left "LAST CHANCE! DEAL ENDS IN:" white bold
+ *      caps; right the countdown, each unit two red digit tiles (#D7262E) with a small white
+ *      label ABOVE (Days / Hours / Minutes / Seconds), white colons between. Weekly, to
+ *      Sunday 11:59:59 PM PT, rolling (MetaLpRuntime fills [data-cdt]); Days hides at 0.
+ *  (2) OFFER BAR (sticky, with 1): the variant's brand color, dark text, centered, max 2
+ *      lines: "HOLIDAY DEAL | Get Your Drains Cleaned for Just $129 (struck) $49!".
+ *  (3) NAV: white, logo centered, a compact "Call now" button right (the Meta number).
+ *  (4) TRUST STRIP: dark band, two columns: "30-Day Clog-Free Guarantee" and, ON THE
+ *      STAGING HOST ONLY, "11,000+ Happy Customers" (unconfirmed; the edge removes it on every
+ *      other host and keeps the "4.9★ Google Rating" column there instead, lpEdge/lpDemo).
+ * One font family (Public Sans) across the strips. Rendered by MetaLpShell inside <body>.
  */
 import { brand } from "~/lib/brand";
-import { META_LP } from "~/data/meta-lp";
+import { META_LP, OFFER_FLAGS, STAGING_DEMO } from "~/data/meta-lp";
+import { combinedGoogleRating } from "~/lib/gbpCombined";
 interface Props { stack?: "default" | "hoka" | "ironclad" }
 const { stack = "default" } = Astro.props;
-import { OFFER_FLAGS } from "~/data/meta-lp";
-const { phone, phoneRaw, promoLabel, navName, price } = META_LP;
+const { phoneRaw, promoLabel, price } = META_LP;
 const regular = OFFER_FLAGS.regularPrice.on ? OFFER_FLAGS.regularPrice.amount : 0;
-// "HOLIDAY DEAL" -> "Holiday Deal" (the bar styles it uppercase-bold anyway)
-const label = promoLabel.toLowerCase().replace(/(^|\s)\w/g, (m) => m.toUpperCase());
+const gr = await combinedGoogleRating();
+const tiles = (u: string) => [0, 1].map((i) => `<b data-cdt="${u}${i}">0</b>`).join("");
 const phoneSvg = `<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z" fill="currentColor"/></svg>`;
+const ic = (d: string) => `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const icons = {
+  badge: ic(`<path d="M12 2.5l2.2 1.6 2.7-.2.9 2.6 2.3 1.4-.6 2.7 1 2.5-1.9 2 .1 2.7-2.6.8-1.5 2.3-2.6-.9-2.6.9-1.5-2.3-2.6-.8.1-2.7-1.9-2 1-2.5-.6-2.7 2.3-1.4.9-2.6 2.7.2Z"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/>`),
+  heart: ic(`<path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.2 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4Z"/>`),
+  star: ic(`<path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9L12 2.8Z"/>`),
+};
 ---
-<div class={`lp-announce lp-announce-${stack}`}>
-  <div class="lp-a-line" role="timer" aria-label="Last chance, this week's deal ends Sunday at 11:59 PM">
-    <b>Last Chance!</b>&nbsp;Deal Ends in
-    <span class="lp-a-cd" aria-hidden="true">
-      <span><i data-cd-v="d">0</i><small>Days</small></span>
-      <span><i data-cd-v="h">00</i><small>Hrs</small></span>
-      <span><i data-cd-v="m">00</i><small>Min</small></span>
-      <span><i data-cd-v="s">00</i><small>Sec</small></span>
+<div class={`lp-sticky lp-top-${stack}`}>
+  <div class="lp-cdbar" role="timer" aria-label="Last chance: this week's deal ends Sunday at 11:59 PM">
+    <span class="lp-cd-lead">LAST CHANCE! DEAL ENDS IN:</span>
+    <span class="lp-cd-units" aria-hidden="true">
+      <span class="lp-cd-unit" data-cd-days><small>Days</small><span><Fragment set:html={tiles("d")} /></span></span>
+      <i class="lp-cd-colon" data-cd-days>:</i>
+      <span class="lp-cd-unit"><small>Hours</small><span><Fragment set:html={tiles("h")} /></span></span>
+      <i class="lp-cd-colon">:</i>
+      <span class="lp-cd-unit"><small>Minutes</small><span><Fragment set:html={tiles("m")} /></span></span>
+      <i class="lp-cd-colon">:</i>
+      <span class="lp-cd-unit"><small>Seconds</small><span><Fragment set:html={tiles("s")} /></span></span>
     </span>
   </div>
-  <div class="lp-a-line">
-    <b>{label}</b>&nbsp;| Get Your Drains Cleaned for Just&nbsp;{regular > 0 && <Fragment><s>${regular}</s>&nbsp;</Fragment>}<b class="lp-a-price">${price}!</b>
+  <div class="lp-offerbar">
+    <span><b>{promoLabel}</b> | Get Your Drains Cleaned for <span style="white-space:nowrap">Just {regular > 0 && <Fragment><s>${regular}</s>{" "}</Fragment>}${price}!</span></span>
   </div>
 </div>
 
-<header class={`lp-nav lp-nav-${stack}`}>
+<header class="lp-nav">
   <div class="lp-nav-in">
-    <a href="/" aria-label={`${brand.displayName} home`} class="lp-brand">
-      {stack === "ironclad"
-        ? <span class="lp-logo-tile"><img src={brand.logoUrl} alt="" width="44" height="44" loading="eager" /></span>
-        : <img src={brand.logoUrl} alt="" class="lp-logo" loading="eager" />}
-      <span class="lp-desk lp-name">{stack === "ironclad" ? "RT Olson Plumbing, Heating & Air" : navName}</span>
-    </a>
-    <a class="lp-callnow" href={`tel:${phoneRaw}`}><Fragment set:html={phoneSvg} />Call now<span class="lp-desk">· {phone}</span></a>
+    <span aria-hidden="true"></span>
+    <a href="/" aria-label={`${brand.displayName} home`} class="lp-brand"><img src={brand.logoUrl} alt="" class="lp-logo" loading="eager" /></a>
+    <a class="lp-callnow" href={`tel:${phoneRaw}`}><Fragment set:html={phoneSvg} />Call now</a>
   </div>
 </header>
 
+<div class={`lp-truststrip lp-top-${stack}`}>
+  <div class="lp-ts-item"><Fragment set:html={icons.badge} /><b>30-Day Clog-Free<br />Guarantee</b></div>
+  {STAGING_DEMO.customersServed && <div class="lp-ts-item" data-staging-only style="display:none"><Fragment set:html={icons.heart} /><b>{STAGING_DEMO.customersServed}+ Happy<br />Customers</b></div>}
+  <div class="lp-ts-item" data-not-staging><Fragment set:html={icons.star} /><b>{gr.avg}★ Google<br />Rating</b></div>
+</div>
+
 <style is:global>
-  /* mobile keeps only the essentials: anything marked lp-desk waits for desktop */
   @media (max-width: 767px) { .lp-desk { display: none !important; } }
-
-  .lp-announce { position: sticky; top: 0; z-index: 55; padding: 4px 8px 5px; display: grid; justify-items: center; gap: 3px; text-align: center; white-space: nowrap; overflow: hidden; font-size: min(13px, 3.2vw); font-weight: 500; letter-spacing: 0; line-height: 1.15; }
-  .lp-a-line { display: flex; align-items: center; justify-content: center; max-width: 100%; }
-  .lp-announce b { font-weight: 800; }
-  .lp-announce s { opacity: .7; text-decoration-thickness: 2px; }
-  .lp-a-cd { display: inline-flex; gap: 3px; margin-left: 6px; }
-  .lp-a-cd > span { display: inline-grid; justify-items: center; min-width: 24px; padding: 2px 3px 1px; border-radius: 4px; background: rgba(0,0,0,.82); color: #fff; line-height: 1; }
-  .lp-a-cd i { font-style: normal; font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
-  .lp-a-cd small { font-size: 7px; font-weight: 600; letter-spacing: .2px; opacity: .85; margin-top: 1px; }
-  .lp-announce-ironclad .lp-a-cd > span { background: #0B2A4A; }
-  .lp-announce-default .lp-a-cd > span { background: #DC2626; }
-  .lp-announce-default { background: #111827; color: #fff; }
-  .lp-announce-default b { color: #F87171; }
-  .lp-announce-hoka { background: #F9DCDC; color: #111827; font-family: "Poppins", system-ui, sans-serif; }
-  .lp-announce-hoka b { color: #B91C1C; }
-  .lp-announce-ironclad { background: #FFF1C9; color: #1B1400; font-family: "Montserrat", system-ui, sans-serif; font-weight: 500; }
-  .lp-announce-ironclad b { color: #D7263D; }
-  @media (max-width: 370px) { .lp-a-cd i { font-size: 12px; } .lp-a-cd > span { min-width: 22px; } }
-  @media (min-width: 768px) { .lp-announce { font-size: 15px; } .lp-a-cd i { font-size: 14px; } .lp-a-cd > span { min-width: 28px; } }
-
+  .lp-sticky { position: sticky; top: 0; z-index: 55; font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .lp-cdbar { background: #000; color: #fff; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 6px 10px 7px; }
+  .lp-cd-lead { font-weight: 800; font-size: 15px; line-height: 1.12; letter-spacing: .02em; max-width: 9.5em; text-align: left; }
+  .lp-cd-units { display: inline-flex; align-items: flex-end; gap: 3px; flex: none; }
+  .lp-cd-unit { display: grid; justify-items: center; gap: 2px; }
+  .lp-cd-unit small { font-size: 9px; font-weight: 600; line-height: 1; color: #fff; }
+  .lp-cd-unit > span { display: inline-flex; gap: 2px; }
+  .lp-cd-unit b { display: grid; place-items: center; width: 17px; height: 25px; border-radius: 6px; background: #D7262E; color: #fff; font-weight: 800; font-size: 16px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .lp-cd-colon { font-style: normal; font-weight: 800; font-size: 16px; line-height: 25px; color: #fff; }
+  .lp-offerbar { padding: 6px 12px; text-align: center; color: #111827; font-size: 13.5px; font-weight: 400; line-height: 1.3; }
+  .lp-offerbar b { font-weight: 800; }
+  .lp-offerbar s { text-decoration-thickness: 2px; text-decoration-color: #D7262E; opacity: .75; }
+  .lp-top-ironclad .lp-offerbar { background: #F5B800; }
+  .lp-top-default .lp-offerbar, .lp-top-hoka .lp-offerbar { background: #FBD5D5; }
   .lp-nav { background: #fff; border-bottom: 1px solid #E5E7EB; }
-  .lp-nav-in { max-width: 72rem; margin: 0 auto; padding: 7px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .lp-brand { display: flex; align-items: center; gap: 12px; min-width: 0; text-decoration: none; color: #111827; }
-  .lp-logo { height: 38px; width: auto; flex: none; }
-  .lp-name { font-weight: 900; font-size: 18px; line-height: 1.1; }
-  .lp-callnow { display: inline-flex; align-items: center; gap: 6px; flex: none; white-space: nowrap; text-decoration: none; font-weight: 800; font-size: 15px; line-height: 1; padding: 10px 14px; border-radius: 8px; background: #DC2626; color: #fff; }
+  .lp-nav-in { max-width: 72rem; margin: 0 auto; padding: 6px 12px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+  .lp-brand { display: block; line-height: 0; }
+  .lp-logo { height: 44px; width: auto; }
+  .lp-callnow { justify-self: end; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; text-decoration: none; font-weight: 800; font-size: 13px; line-height: 1; padding: 8px 10px; border-radius: 8px; background: #D7262E; color: #fff; font-family: "Public Sans", system-ui, sans-serif; }
   .lp-callnow:hover { background: #B91C1C; color: #fff; }
-  .lp-nav-ironclad { background: var(--navy, #0B2A4A); border-bottom-color: rgba(255,255,255,.08); }
-  .lp-nav-ironclad .lp-brand { color: #fff; }
-  .lp-nav-ironclad .lp-name { font-family: var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: .01em; }
-  .lp-nav-ironclad .lp-callnow { background: var(--cta, #FFC233); color: var(--cta-ink, #1B1400); }
-  .lp-logo-tile { width: 38px; height: 38px; border-radius: 8px; background: #fff; display: grid; place-items: center; overflow: hidden; flex: none; }
-  .lp-logo-tile img { width: 34px; height: 34px; object-fit: contain; }
+  .lp-truststrip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 9px 12px; color: #fff; font-family: "Public Sans", system-ui, sans-serif; }
+  .lp-top-ironclad.lp-truststrip { background: #0B2A4A; }
+  .lp-top-default.lp-truststrip, .lp-top-hoka.lp-truststrip { background: #1F2937; }
+  .lp-ts-item { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .lp-ts-item svg { flex: none; }
+  .lp-top-ironclad .lp-ts-item svg { color: #F5B800; }
+  .lp-top-default .lp-ts-item svg, .lp-top-hoka .lp-ts-item svg { color: #F87171; }
+  .lp-ts-item b { font-size: 13px; font-weight: 800; line-height: 1.2; text-align: left; }
+  @media (max-width: 370px) {
+    .lp-cd-lead { font-size: 14px; }
+    .lp-cd-unit b { width: 16px; height: 24px; font-size: 15px; }
+    .lp-cd-unit small { font-size: 8.5px; }
+    .lp-offerbar { font-size: 13px; }
+  }
   @media (min-width: 768px) {
-    .lp-nav-in { padding: 10px 16px; }
-    .lp-logo { height: 48px; }
-    .lp-logo-tile { width: 44px; height: 44px; }
-    .lp-logo-tile img { width: 40px; height: 40px; }
-    .lp-callnow { font-size: 16px; padding: 11px 16px; }
+    .lp-cd-lead { max-width: none; font-size: 16px; }
+    .lp-cd-unit b { width: 22px; height: 30px; font-size: 19px; }
+    .lp-cd-unit small { font-size: 10px; }
+    .lp-cd-colon { line-height: 30px; font-size: 19px; }
+    .lp-offerbar { font-size: 15px; }
+    .lp-logo { height: 54px; }
+    .lp-callnow { font-size: 15px; padding: 10px 14px; }
+    .lp-truststrip { max-width: none; justify-content: center; grid-template-columns: auto auto; gap: 60px; }
   }
 </style>
