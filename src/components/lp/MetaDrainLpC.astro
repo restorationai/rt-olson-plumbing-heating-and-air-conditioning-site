@@ -119,7 +119,9 @@ const dykIcons: Record<string, string> = {
   <section class="hero" data-hero>
     <div class="wrap">
       <div class="hero-copy">
-        <h1 class="h1-a"><span class="avatar-line"><span data-city-avatar>{avatarDefault}</span> Homeowners:</span> Get Your Drain Cleaned for Just <span class="price">${PRICE}</span></h1>
+        <h1 class="h1-a"><span class="avatar-line">{isA
+          ? <Fragment><span class="lp-marker"><span data-city-avatar>{avatarDefault}</span> Homeowners</span>:</Fragment>
+          : <Fragment><span data-city-avatar>{avatarDefault}</span> Homeowners:</Fragment>}</span> Get Your Drain Cleaned for Just <span class="price">${PRICE}</span></h1>
         {regular > 0 && <p class="reg-line" aria-label={`Regular price $${regular}`}>reg. <s>${regular}</s></p>}
         <a class="icbtn hero-cta" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
         <p class="hero-rating" aria-label={`Rated ${gr.avg} out of 5 from ${gr.total} Google reviews`}>{gr.avg}<span class="star">★</span> from {gr.total} Google reviews</p>
@@ -312,6 +314,15 @@ const dykIcons: Record<string, string> = {
   </section>
 
   {isA && <MetaReviewsWall />}
+  {isA && (
+    <section class="lp-last-cta">
+      <div class="wrap">
+        <p class="lp-last-line">Get your drain cleared for ${PRICE} this week</p>
+        <a class="icbtn" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
+        <a class="lp-last-call" href={`tel:${phoneRaw}`}>Call Us Now · {phone}</a>
+      </div>
+    </section>
+  )}
 
   <div class="ic-terms">
     <div class="wrap">
@@ -390,6 +401,31 @@ const dykIcons: Record<string, string> = {
   :is(.ic, .icd) .lp7 .dyk-end s { color: var(--on-navy-muted); text-decoration-color: var(--alert); text-decoration-thickness: 3px; }
   :is(.ic, .icd) .lp7 .dyk-price { color: var(--accent-dark, #F87171); }
   .icd .lp7 .dyk-price { color: var(--cta); }
+  /* A only (Santino 12-05): hand-drawn marker under "{City} Homeowners" (an SVG path stretched per
+     line fragment, so a wrapped line gets its own stroke; no layout shift), green headline $49
+     (#22C55E: the deal line's #15803D is under 3:1 on this dark hero, the brighter shade of the same
+     green is 6.4:1+), the last CTA after the reviews wall, the sticky bar on wide screens too */
+  .ic .lp7 .lp-marker {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath fill='%23EF4444' d='M1 13C16 10.4 32 8.6 52 8.8C72 9 90 7.6 110 7.2C132 6.8 152 6.4 170 4.8C182 3.8 191 2.4 199 1C197 6.2 187 11.6 171 14.2C150 17.6 128 17 108 17.4C86 17.8 70 19.4 50 19C31 18.6 15 17.6 1 13Z'/%3E%3C/svg%3E") left 100% / 100% .46em no-repeat;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    padding: 0 .06em .2em; margin: 0 -.06em;
+    animation: lp-marker-draw .6s ease-out .2s both;
+  }
+  @keyframes lp-marker-draw { from { background-size: 0% .46em; } to { background-size: 100% .46em; } }
+  @media (prefers-reduced-motion: reduce) { .ic .lp7 .lp-marker { animation: none; } }
+  .ic .lp7 .hero h1 .price { color: #22C55E; }
+  .ic .lp-last-cta { background: var(--navy); color: #fff; text-align: center; padding: 34px 0 38px; }
+  .ic .lp-last-cta .wrap { display: grid; justify-items: center; gap: 14px; }
+  .ic .lp-last-line { font-family: var(--f-display); font-weight: 900; font-size: clamp(24px, 6vw, 34px); line-height: 1.1; margin: 0; color: #fff; }
+  .ic .lp-last-cta .icbtn { width: min(100%, 460px); }
+  .ic .lp-last-call { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  @media (min-width: 721px) {
+    body.ic .mbar.lp-mbar { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; position: fixed; z-index: 45; left: 50%; bottom: 14px; width: min(560px, calc(100% - 32px)); transform: translateX(-50%); padding: 10px; border-radius: 14px; background: var(--navy); box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .25s ease; }
+    body.ic .mbar.lp-mbar.away { transform: translate(-50%, 160%); }
+    body.ic .mbar.lp-mbar .call { display: grid; place-items: center; width: 54px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.3); color: #fff; }
+    body.ic .mbar.lp-mbar .icbtn { font-size: 18px; padding: 14px 12px; }
+    body.ic footer { padding-bottom: 100px; }
+  }
   /* A only (body .ic): roomier hero, tighter holiday-deal section, green $49 + Save chip */
   .ic .lp7 .avatar-line { margin-bottom: 20px; }
   .ic .lp7 .hero-cta { margin-top: 14px; }
