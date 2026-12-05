@@ -29,6 +29,12 @@ export const META_LP = {
   freeCamera: "FREE camera inspection, with the video of your pipe texted to your phone",
   // Bob's own line, word for word
   bobLine: "If we don't fix it, you don't pay a dollar",
+  // round 8 (Santino 12-05): the slim announcement bar on every variant, one line
+  announce: "$49 drain cleaning",
+  // the hero's darkened background photo: Bob's REAL photos (photo manifest, GBP).
+  // A, C, D = his tech clearing a kitchen sink; B keeps the crew + van photo.
+  heroPhoto: "drain-kitchen-sink",
+  heroPhotoB: "drain-crew-van",
   // the calm mobile fold's one line under the headline
   foldLine: "+ FREE camera inspection · 30-day clog-free guarantee",
   // the name beside the logo in the nav (Santino 11-29 round 6)
@@ -69,4 +75,17 @@ export const OFFER_FLAGS = {
     capacity: 0,
     capacityConfirmed: false,
   },
+};
+
+// BEFORE / AFTER strip under the headline (round 8, Santino 12-05). Today: the AI pair
+// cropped from our generated Meta ad (gen-20261202-0106 split-1, so the ad and the page
+// match), baked-in ad text left out of the crops. When Bob sends real before/after
+// photos of one of his jobs: drop them in public/images/lp/, point src at them, set
+// real: true (that also drops the small "Example photos" note). on: false hides it.
+export const BEFORE_AFTER = {
+  on: true,
+  real: false,
+  note: "Example photos",
+  before: { src: "/images/lp/drain-before.webp", alt: "Before: a clogged sink full of standing water", label: "Before", pos: "center" },
+  after: { src: "/images/lp/drain-after.webp", alt: "After: a clear sink, draining", label: "After", pos: "right bottom" },
 };

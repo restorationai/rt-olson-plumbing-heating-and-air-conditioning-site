@@ -17,6 +17,11 @@
  *    included, the trust badges and the license all sit below the fold. Desktop adds the
  *    holiday eyebrow (C, D) and a quiet offer card beside the hero.
  *  - "Serving {City} and neighboring areas since 2014": ONCE, below the fold, in the trust section.
+ * Round 8 (Santino 12-05), the mobile fold top to bottom, each piece small and calm:
+ *  the announcement bar + nav with "Call now" (MetaTopBar; replaces the "or call" link),
+ *  then the hero on Bob's real photo (darkened): headline + reg. $129 struck + the one line,
+ *  the before/after strip (MetaBeforeAfter, BEFORE_AFTER config), the claim button +
+ *  "Takes 30 seconds · no payment now", then "4.9★ · 628 reviews". The rest stays below.
  *  - Spots counter: none (capacity unconfirmed). No other scarcity.
  * Real facts only; no em dashes.
  */
@@ -24,6 +29,7 @@ import { brand } from "~/lib/brand";
 import { META_LP, OFFER_FLAGS } from "~/data/meta-lp";
 import MetaLpShell from "~/components/lp/MetaLpShell.astro";
 import MetaLpRuntime from "~/components/lp/MetaLpRuntime.astro";
+import MetaBeforeAfter from "~/components/lp/MetaBeforeAfter.astro";
 
 interface Props {
   path: string;
@@ -34,7 +40,7 @@ const { path, variant = "C" } = Astro.props;
 const stack = variant === "A" ? "hoka" : variant === "D" ? "ironclad" : "default";
 const isD = variant === "D";
 const { phone, phoneRaw, cta: CTA, price: PRICE, since: SINCE, headerCallLabel,
-        promoLabel, urgency, reason, freeCamera, bobLine, foldLine } = META_LP;
+        promoLabel, urgency, reason, freeCamera, bobLine, foldLine, heroPhoto } = META_LP;
 const callVerb = /text/i.test(headerCallLabel) ? "call or text" : "call";
 const regular = OFFER_FLAGS.regularPrice.on ? OFFER_FLAGS.regularPrice.amount : 0;
 const save = regular ? regular - PRICE : 0;
@@ -51,6 +57,7 @@ const img = (name: string) => ({
   src: `/images/lp/${name}.webp`,
   srcset: `/images/lp/${name}-768w.webp 768w, /images/lp/${name}.webp 1200w`,
 });
+const heroImg = img(heroPhoto);
 const cam = img("drain-camera-inspection");
 const jet = img("drain-hydro-jetter");
 // what's included (below the fold)
@@ -72,18 +79,20 @@ const ctaSmall = "Takes 30 seconds · no payment now";
 <MetaLpShell
   title="Your Clogged Drain Cleared for $49 | RT Olson Plumbing"
   description={`Your clogged drain cleared for $49, not $${regular}, plus a free camera inspection and a 30-day clog-free guarantee. Local RT Olson plumbers, ${rating} stars from ${reviewCount} Google reviews. Call ${phone}.`}
-  path={path} variant={variant} ctaHref="#claim" mbar={false} stack={stack}>
+  path={path} variant={variant} ctaHref="#claim" mbar={false} stack={stack} preloadImage={heroImg}>
 
 <div class={`${isD ? "icdx" : "icx"} lp7`} id="top">
   <section class="hero" data-hero>
+    <img class="hero-photo" src={heroImg.src} srcset={heroImg.srcset} sizes="100vw" alt="" aria-hidden="true" fetchpriority="high" />
+    <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-copy">
-        {stack !== "hoka" && promoLabel && <span class="eyebrow lp-desk"><span>{promoLabel} · {urgency}</span></span>}
         <h1 class="h1-a">Your Clogged Drain Cleared for <span class="price">${PRICE}</span></h1>
         {regular > 0 && <p class="reg-line" aria-label={`Regular price $${regular}`}>reg. <s>${regular}</s></p>}
         <p class="fold-line">{foldLine}</p>
+        <MetaBeforeAfter />
         <a class="icbtn hero-cta" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
-        <p class="or-call">or call <a href={`tel:${phoneRaw}`} class="num">{phone}</a></p>
+        <p class="hero-rating" aria-label={`Rated ${rating} out of 5 from ${reviewCount} Google reviews`}>{rating}<span class="star">★</span> · {reviewCount} reviews</p>
       </div>
 
       <aside class="offer" aria-label="The $49 drain cleaning offer">
@@ -297,8 +306,14 @@ const ctaSmall = "Takes 30 seconds · no payment now";
   :is(.ic, .icd) .lp7 .reg-line s { text-decoration-color: var(--alert); text-decoration-thickness: 3px; }
   :is(.ic, .icd) .lp7 .fold-line { font-size: 17px; font-weight: 700; color: var(--on-navy); line-height: 1.35; text-wrap: balance; }
   :is(.ic, .icd) .lp7 .hero-cta { width: 100%; max-width: 460px; padding-block: 18px; }
-  :is(.ic, .icd) .lp7 .or-call { font-size: 14px; color: var(--on-navy-muted); margin-top: -6px; }
-  :is(.ic, .icd) .lp7 .or-call a { color: var(--on-navy); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  :is(.ic, .icd) .lp7 .hero { position: relative; overflow: hidden; }
+  :is(.ic, .icd) .lp7 .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; z-index: 0; }
+  :is(.ic, .icd) .lp7 .hero-shade { position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(3,7,18,.58), rgba(3,7,18,.74)); }
+  .icd .lp7 .hero-shade { background: linear-gradient(180deg, rgba(11,42,74,.66), rgba(11,42,74,.8)); }
+  :is(.ic, .icd) .lp7 .hero .wrap { position: relative; z-index: 1; }
+  :is(.ic, .icd) .lp7 .hero h1, :is(.ic, .icd) .lp7 .fold-line { text-shadow: 0 1px 10px rgba(0,0,0,.4); }
+  :is(.ic, .icd) .lp7 .hero-rating { font-size: 14px; font-weight: 700; color: var(--on-navy); margin-top: -4px; }
+  :is(.ic, .icd) .lp7 .hero-rating .star { color: #F5A400; }
   :is(.ic, .icd) .lp7 .offer .today { background: #E7F5EC; color: var(--ok); }
   :is(.ic, .icd) .lp7 .sec-sub { color: var(--muted); font-size: 17px; margin-top: 10px; }
   :is(.ic, .icd) .lp7 .inv-head { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 18px 20px; border-bottom: 1px solid var(--line); font-family: var(--f-display); flex-wrap: wrap; }
@@ -319,8 +334,10 @@ const ctaSmall = "Takes 30 seconds · no payment now";
   :is(.ic, .icd) .lp7 .final-sub { color: var(--muted); font-weight: 600; margin-top: -8px; }
   :is(.ic, .icd) .lp7 .ic-terms { color: var(--muted); font-size: 13px; text-align: center; padding-block: 0 26px; }
   @media (max-width: 960px) {
-    :is(.ic, .icd) .lp7 .hero .wrap { padding-block: 22px 30px; }
-    :is(.ic, .icd) .lp7 .hero-copy { gap: 14px; }
+    :is(.ic, .icd) .lp7 .hero .wrap { padding-block: 16px 22px; }
+    :is(.ic, .icd) .lp7 .hero-copy { gap: 11px; }
+    :is(.ic, .icd) .lp7 .reg-line { margin-top: -6px; }
+    :is(.ic, .icd) .lp7 .lp-ba { max-width: none; }
     :is(.ic, .icd) .lp7 .hero-cta { justify-self: stretch; max-width: none; }
   }
   @media (max-width: 720px) {

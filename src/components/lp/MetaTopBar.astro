@@ -1,88 +1,74 @@
 ---
 /*
- * MetaTopBar: the top of every Meta $49 drain page. Round 7 (Santino 12-04): CALM.
- * The countdown is gone on every variant (urgency is the words "This week only",
- * no timer), and the "since 2014" trust bar left the top (it lives once, below the
- * fold, in the trust section).
- *
- * MOBILE (all variants): one slim bar, logo + "4.9★ · 628 reviews". Nothing else.
- * DESKTOP (a little more, equally calm): logo + name, rating + the Meta number, and
- *   stack="hoka" (A): a thin sale strip above ("HOLIDAY DEAL | ... · This week only");
- *   stack="ironclad" (D): the cream promo strip above, the navy header (ironclad-d.css);
- *   stack="default" (C, B): no strip (C carries the label in its hero eyebrow).
+ * MetaTopBar: the top of every Meta $49 drain page. No countdown (round 7, Santino 12-04).
+ * Round 8 (Santino 12-05), on every variant, mobile and desktop, small and calm:
+ *  (1) a slim one-line announcement bar: "Holiday Deal · $49 drain cleaning · This week only";
+ *  (2) the nav: logo left, a "Call now" button right (tel: the Meta number). The button
+ *      replaces round 7's "or call" link; desktop also shows the number in it.
+ * Looks per stack: "hoka" (A) the pink HokaLash strip + white nav; "default" (C, B) a
+ * near-black strip + white nav; "ironclad" (D) the cream strip + navy nav (ironclad-d.css).
+ * The rating line sits under the claim button (in the page), not here.
  * Rendered by MetaLpShell straight inside <body>.
  */
 import { brand } from "~/lib/brand";
-import { META_LP, OFFER_FLAGS } from "~/data/meta-lp";
+import { META_LP } from "~/data/meta-lp";
 interface Props { stack?: "default" | "hoka" | "ironclad" }
 const { stack = "default" } = Astro.props;
-const { phone, phoneRaw, price, promoLabel, urgency, navName } = META_LP;
-const regular = OFFER_FLAGS.regularPrice.on ? OFFER_FLAGS.regularPrice.amount : 0;
-const rating = brand.gbpRatingValue;
-const reviewCount = brand.gbpReviewCount;
-const ratingLabel = `Rated ${rating} out of 5 from ${reviewCount} Google reviews`;
+const { phone, phoneRaw, promoLabel, urgency, announce, navName } = META_LP;
+// "HOLIDAY DEAL" -> "Holiday Deal" (the bar styles it uppercase-bold anyway)
+const label = promoLabel.toLowerCase().replace(/(^|\s)\w/g, (m) => m.toUpperCase());
+const phoneSvg = `<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z" fill="currentColor"/></svg>`;
 ---
-{stack === "hoka" && promoLabel && (
-  <div class="hk-sale lp-desk">
-    <span><strong>{promoLabel}</strong> | Get your drain cleaned for just ${price}{regular > 0 && ` (reg. $${regular})`} + FREE camera inspection · {urgency}</span>
-  </div>
-)}
+<div class={`lp-announce lp-announce-${stack}`}>
+  <span>{label && <b>{label}</b>}{label && " · "}{announce} · {urgency}</span>
+</div>
 
-{stack === "ironclad" ? (
-  <Fragment>
-    {promoLabel && (
-      <div class="promo lp-desk">
-        <div class="wrap"><b>{promoLabel}:</b> Get a full drain cleaning for just <strong>${price}</strong>{regular > 0 && <Fragment>{" "}<s>${regular}</s></Fragment>} · {urgency}</div>
-      </div>
-    )}
-    <header class="site-head lp-bar">
-      <div class="wrap">
-        <a class="brand" href="/" aria-label={`${brand.displayName} home`}>
-          <span class="logo-tile"><img src={brand.logoUrl} alt="" width="44" height="44" loading="eager" /></span>
-          <span class="brand-name lp-desk">RT Olson<small>Plumbing, Heating &amp; Air</small></span>
-        </a>
-        <div class="lp-bar-right">
-          <span class="lp-rating" aria-label={ratingLabel}>{rating}<span class="lp-star">★</span> · {reviewCount} reviews</span>
-          <a class="phone num lp-desk" href={`tel:${phoneRaw}`}>{phone}</a>
-        </div>
-      </div>
-    </header>
-  </Fragment>
-) : (
-  <header class="bg-white border-b border-gray-200">
-    <div class="mx-auto max-w-6xl px-4 flex items-center justify-between gap-3 py-1.5 md:py-2.5">
-      <a href="/" aria-label={`${brand.displayName} home`} class="no-underline flex items-center gap-3 min-w-0">
-        <img src={brand.logoUrl} alt="" class="h-9 md:h-12 w-auto shrink-0" loading="eager" />
-        <span class="lp-desk font-black text-gray-900 leading-tight text-lg">{navName}</span>
-      </a>
-      <div class="flex items-center gap-5 shrink-0">
-        <span class="text-sm md:text-base font-bold text-gray-900 whitespace-nowrap" aria-label={ratingLabel}>{rating}<span class="text-amber-500">★</span> · {reviewCount} reviews</span>
-        <a href={`tel:${phoneRaw}`} class="lp-desk no-underline font-black text-xl whitespace-nowrap tabular-nums text-red-600 hover:text-red-700">{phone}</a>
-      </div>
-    </div>
-  </header>
-)}
+<header class={`lp-nav lp-nav-${stack}`}>
+  <div class="lp-nav-in">
+    <a href="/" aria-label={`${brand.displayName} home`} class="lp-brand">
+      {stack === "ironclad"
+        ? <span class="lp-logo-tile"><img src={brand.logoUrl} alt="" width="44" height="44" loading="eager" /></span>
+        : <img src={brand.logoUrl} alt="" class="lp-logo" loading="eager" />}
+      <span class="lp-desk lp-name">{stack === "ironclad" ? "RT Olson Plumbing, Heating & Air" : navName}</span>
+    </a>
+    <a class="lp-callnow" href={`tel:${phoneRaw}`}><Fragment set:html={phoneSvg} />Call now<span class="lp-desk">· {phone}</span></a>
+  </div>
+</header>
 
 <style is:global>
-  /* mobile shows only the slim bar: anything marked lp-desk waits for desktop */
+  /* mobile keeps only the essentials: anything marked lp-desk waits for desktop */
   @media (max-width: 767px) { .lp-desk { display: none !important; } }
-  /* A's desktop sale strip (the HokaLash strip, round 6 sizes) */
-  .hk-sale { background: #F9DCDC; color: #111827; height: 31px; padding: 0 16px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: "Poppins", system-ui, sans-serif; font-size: 15px; letter-spacing: .5px; white-space: nowrap; }
-  .hk-sale strong { font-weight: 700; color: #B91C1C; }
-  /* D's calm navy bar */
-  .icd .lp-bar .wrap { padding-block: 8px; }
-  .icd .lp-bar .brand { color: var(--on-navy); min-width: 0; }
-  .icd .lp-bar .brand-name small { color: var(--on-navy-muted); }
-  .icd .lp-bar-right { display: flex; align-items: center; gap: 18px; }
-  .icd .lp-rating { font-size: 14px; font-weight: 700; color: var(--on-navy); white-space: nowrap; }
-  .icd .lp-star { color: var(--cta); }
-  .icd .lp-bar .phone { font-family: var(--f-display); font-weight: 800; font-size: 22px; color: var(--on-navy); text-decoration: none; white-space: nowrap; }
-  .icd .logo-tile { width: 36px; height: 36px; border-radius: 8px; background: #fff; display: grid; place-items: center; overflow: hidden; flex: none; }
-  .icd .logo-tile img { width: 33px; height: 33px; object-fit: contain; }
+
+  .lp-announce { height: 30px; padding: 0 10px; display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; font-size: 13px; letter-spacing: .3px; line-height: 1; }
+  .lp-announce span { overflow: hidden; text-overflow: ellipsis; }
+  .lp-announce b { font-weight: 800; text-transform: uppercase; letter-spacing: .6px; }
+  .lp-announce-default { background: #111827; color: #fff; }
+  .lp-announce-default b { color: #F87171; }
+  .lp-announce-hoka { background: #F9DCDC; color: #111827; font-family: "Poppins", system-ui, sans-serif; }
+  .lp-announce-hoka b { color: #B91C1C; }
+  .lp-announce-ironclad { background: #FFF1C9; color: #1B1400; font-family: "Montserrat", system-ui, sans-serif; font-weight: 500; }
+  .lp-announce-ironclad b { color: #D7263D; }
+  @media (max-width: 370px) { .lp-announce { font-size: 12px; letter-spacing: 0; } .lp-announce b { letter-spacing: .2px; } }
+  @media (min-width: 768px) { .lp-announce { height: 34px; font-size: 15px; } }
+
+  .lp-nav { background: #fff; border-bottom: 1px solid #E5E7EB; }
+  .lp-nav-in { max-width: 72rem; margin: 0 auto; padding: 7px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .lp-brand { display: flex; align-items: center; gap: 12px; min-width: 0; text-decoration: none; color: #111827; }
+  .lp-logo { height: 38px; width: auto; flex: none; }
+  .lp-name { font-weight: 900; font-size: 18px; line-height: 1.1; }
+  .lp-callnow { display: inline-flex; align-items: center; gap: 6px; flex: none; white-space: nowrap; text-decoration: none; font-weight: 800; font-size: 15px; line-height: 1; padding: 10px 14px; border-radius: 8px; background: #DC2626; color: #fff; }
+  .lp-callnow:hover { background: #B91C1C; color: #fff; }
+  .lp-nav-ironclad { background: var(--navy, #0B2A4A); border-bottom-color: rgba(255,255,255,.08); }
+  .lp-nav-ironclad .lp-brand { color: #fff; }
+  .lp-nav-ironclad .lp-name { font-family: var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: .01em; }
+  .lp-nav-ironclad .lp-callnow { background: var(--cta, #FFC233); color: var(--cta-ink, #1B1400); }
+  .lp-logo-tile { width: 38px; height: 38px; border-radius: 8px; background: #fff; display: grid; place-items: center; overflow: hidden; flex: none; }
+  .lp-logo-tile img { width: 34px; height: 34px; object-fit: contain; }
   @media (min-width: 768px) {
-    .icd .lp-bar .wrap { padding-block: 12px; }
-    .icd .lp-rating { font-size: 15px; }
-    .icd .logo-tile { width: 44px; height: 44px; border-radius: 9px; }
-    .icd .logo-tile img { width: 40px; height: 40px; }
+    .lp-nav-in { padding: 10px 16px; }
+    .lp-logo { height: 48px; }
+    .lp-logo-tile { width: 44px; height: 44px; }
+    .lp-logo-tile img { width: 40px; height: 40px; }
+    .lp-callnow { font-size: 16px; padding: 11px 16px; }
   }
 </style>

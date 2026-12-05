@@ -9,6 +9,9 @@
  * holiday deal (HOLIDAY DEAL · This week only, the reason, Save $80, what's included,
  * the confirmed 30-day clog-free guarantee, Bob's line), the trust row ("since 2014"
  * once), how it works, reviews, the free camera inspection, FAQ, final CTA.
+ * Round 8 (Santino 12-05): the announcement bar + nav with "Call now" on top (MetaTopBar),
+ * the van photo behind the headline, and the before/after strip (MetaBeforeAfter) between
+ * the button and the quiz.
  * No countdown, no spots counter, no other scarcity. Thank-you + water heater add-on
  * unchanged. {City}: [data-city] filled at the edge (lpEdge). No em dashes.
  */
@@ -16,12 +19,13 @@ import { brand } from "~/lib/brand";
 import { META_LP, OFFER_FLAGS } from "~/data/meta-lp";
 import MetaLpShell from "~/components/lp/MetaLpShell.astro";
 import MetaLpRuntime from "~/components/lp/MetaLpRuntime.astro";
+import MetaBeforeAfter from "~/components/lp/MetaBeforeAfter.astro";
 import { Phone, Star, Check, MapPin, Clock, Camera, Droplets, ShieldCheck, BadgeCheck } from "@lucide/astro";
 
 interface Props { variant: "A" | "B"; path: string }
 const { variant, path } = Astro.props;
 const { phone: META_PHONE, phoneRaw: META_PHONE_RAW, cta: CTA, price: PRICE, since: SINCE,
-        promoLabel, urgency, reason, freeCamera, bobLine } = META_LP;
+        promoLabel, urgency, reason, freeCamera, bobLine, heroPhotoB } = META_LP;
 const RED = "#dc2626";
 const regular = OFFER_FLAGS.regularPrice.on ? OFFER_FLAGS.regularPrice.amount : 0;
 const save = regular ? regular - PRICE : 0;
@@ -38,7 +42,7 @@ const img = (name: string) => ({
   src: `/images/lp/${name}.webp`,
   srcset: `/images/lp/${name}-768w.webp 768w, /images/lp/${name}.webp 1200w`,
 });
-const hero = img("drain-crew-van");
+const hero = img(heroPhotoB);
 const cam = img("drain-camera-inspection");
 const jet = img("drain-hydro-jetter");
 const covers = [
@@ -64,10 +68,11 @@ const btnCall = "w-full sm:w-auto inline-flex items-center justify-center gap-2 
         <img src={hero.src} srcset={hero.srcset} sizes="100vw" alt="" aria-hidden="true" class="w-full h-full object-cover object-center" fetchpriority="high" />
         <div class="absolute inset-0 bg-gray-950/80"></div>
       </div>
-      <div class="relative z-10 mx-auto max-w-3xl px-4 pt-6 pb-6 md:py-12 text-center [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">
+      <div class="relative z-10 mx-auto max-w-3xl px-4 pt-5 pb-5 md:py-12 text-center [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">
         <h1 class="text-[2.1rem] leading-[1.06] md:text-6xl font-black text-white mt-0 mb-1">Your Clogged Drain Cleared for <span class="whitespace-nowrap">${PRICE}</span></h1>
         {regular > 0 && <p class="text-xl md:text-2xl font-bold text-white/70 mt-0 mb-4" aria-label={`Regular price $${regular}`}>reg. <span class="line-through decoration-red-500 decoration-[3px]">${regular}</span></p>}
         <a href="#claim" data-open-quiz class={`${btnPrimary} [text-shadow:none]`} style={`background:${RED}`}>{CTA}</a>
+        <MetaBeforeAfter class="mx-auto mt-4 [text-shadow:none]" />
       </div>
     </section>
 
