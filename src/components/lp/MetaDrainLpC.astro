@@ -48,6 +48,9 @@ const { path, variant = "D" } = Astro.props;
 const isD = variant !== "A";          // D and B share the navy/yellow look
 const stack = isD ? "ironclad" : "default";
 const quizInline = variant === "B";
+// A (red) only, Santino 12-05: roomier hero, sources moved to one footnote at the very bottom,
+// tighter "Holiday deal" section with green $49 + Save chip. D and B are unchanged.
+const isA = variant === "A";
 const { phone, phoneRaw, cta: CTA, price: PRICE, since: SINCE, headerCallLabel,
         promoLabel, urgency, freeCamera, bobLine, hook, bonus, guaranteeLine, foldLine, avatarDefault } = META_LP;
 // combined Google rating across his profiles (round 10), read at build time
@@ -161,7 +164,7 @@ const dykIcons: Record<string, string> = {
       <div class="cta-stack">
         <a class="icbtn" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
       </div>
-      <p class="dyk-sources">{DID_YOU_KNOW_SOURCES}</p>
+      {!isA && <p class="dyk-sources">{DID_YOU_KNOW_SOURCES}</p>}
     </div>
   </section>
 
@@ -170,7 +173,9 @@ const dykIcons: Record<string, string> = {
       <div class="sec-head">
         <span class="kicker">{promoLabel} · {urgency}</span>
         <h2>Everything you get for ${PRICE}</h2>
-        <p class="sec-sub">Get it cleared this week for ${PRICE}{regular > 0 && `, not $${regular}`}. One drain, for new customers.</p>
+        {isA
+          ? <p class="sec-sub">Get it cleared for ${PRICE}{regular > 0 && `, not $${regular}`}, this week only.</p>
+          : <p class="sec-sub">Get it cleared this week for ${PRICE}{regular > 0 && `, not $${regular}`}. One drain, for new customers.</p>}
       </div>
       <div class="invoice">
         <div class="inv-head">
@@ -187,6 +192,7 @@ const dykIcons: Record<string, string> = {
           <span class="t2 num">Yours: ${PRICE}</span>
         </div>
       </div>
+      {isA && <p class="inv-fine">One drain. New customers.</p>}
       <div class="cta-stack">
         <a class="icbtn" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
       </div>
@@ -292,6 +298,7 @@ const dykIcons: Record<string, string> = {
   <div class="ic-terms">
     <div class="wrap">
       <p>One drain per visit. For new customers. {urgency}. Service area includes {areaNames.slice(0, 6).join(", ")} and more.</p>
+      {isA && <p class="page-sources">{DID_YOU_KNOW_SOURCES}</p>}
     </div>
   </div>
 </div>
@@ -365,6 +372,15 @@ const dykIcons: Record<string, string> = {
   :is(.ic, .icd) .lp7 .dyk-end s { color: var(--on-navy-muted); text-decoration-color: var(--alert); text-decoration-thickness: 3px; }
   :is(.ic, .icd) .lp7 .dyk-price { color: var(--accent-dark, #F87171); }
   .icd .lp7 .dyk-price { color: var(--cta); }
+  /* A only (body .ic): roomier hero, tighter holiday-deal section, green $49 + Save chip */
+  .ic .lp7 .avatar-line { margin-bottom: 20px; }
+  .ic .lp7 .hero-cta { margin-top: 14px; }
+  .ic .lp7 .dyk { padding-bottom: 28px; }
+  .ic .lp7 .deal { padding-top: 28px; }
+  .ic .lp7 .inv-now { color: #15803D; }
+  body.ic .lp7 .save-a { background: #15803D; color: #FFFFFF; }
+  .ic .lp7 .inv-fine { text-align: center; font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .ic .lp7 .page-sources { font-size: 11px; color: var(--muted); margin-top: 8px; }
   :is(.ic, .icd) .lp7 .dyk-sources { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 14px; }
   :is(.ic, .icd) .lp7 .inv-bonus { background: #FFF8E1; }
   :is(.ic, .icd) .lp7 .g-big .seal { width: 190px; height: 190px; }
