@@ -76,7 +76,7 @@ const jet = img("drain-hydro-jetter");
 // what's included (below the fold)
 const included = [
   { t: "One clogged drain cleared by a licensed plumber: kitchen sink, bathroom sink, tub, shower or toilet", g: false },
-  { t: BONUSES.camera, g: false, bonus: true },
+  { t: BONUSES.camera, g: false, bonus: true, cam: true },
   ...(BONUSES.bonus2.on ? [{ t: BONUSES.bonus2.text, g: false, bonus: true }] : []),
   { t: `${G.headline}: ${G.line.charAt(0).toLowerCase()}${G.line.slice(1)}`, g: true },
   { t: `${bobLine}.`, g: true },
@@ -184,7 +184,7 @@ const dykIcons: Record<string, string> = {
           {save > 0 && <span class="save-a">Save ${save}</span>}
         </div>
         {included.map((c) => (
-          <div class={`inv-row inv-row-2${c.bonus ? " inv-bonus" : ""}`} {...(c.g ? gAttrs : {})}><Fragment set:html={c.bonus ? goldStar : greenCheck(22)} /><b>{c.t}</b></div>
+          <div class={`inv-row inv-row-2${c.bonus ? " inv-bonus" : ""}${isA && c.cam ? " inv-row-cam" : ""}`} {...(c.g ? gAttrs : {})}><Fragment set:html={c.bonus ? goldStar : greenCheck(22)} /><b>{c.t}</b>{isA && c.cam && <img class="inv-cam" src={cam.srcset.split(" ")[0]} alt="RT Olson tech running a camera inspection at a cleanout" width="768" height="512" loading="lazy" />}</div>
         ))}
         {extras.map((x) => <div class="inv-row inv-row-2"><Fragment set:html={greenCheck(22)} /><b>{x}</b></div>)}
         <div class="inv-total">
@@ -229,9 +229,19 @@ const dykIcons: Record<string, string> = {
         <img src={team.src} srcset={team.srcset} sizes="(min-width: 768px) 540px, 100vw" alt="The RT Olson Plumbing crew in front of a company van" width="1200" height="675" loading="lazy" />
         <div class="about-copy">
           <ul class="about-facts">
-            <li><Fragment set:html={greenCheck(22)} />Serving Corona since {SINCE}</li>
-            {license && <li><Fragment set:html={greenCheck(22)} />Licensed plumbers · CA #{license}</li>}
-            {customersServed && <li><Fragment set:html={greenCheck(22)} />{customersServed}+ happy customers</li>}
+            {isA ? (
+              <Fragment>
+                <li><Fragment set:html={greenCheck(22)} />Proudly Serving Corona Since {SINCE}</li>
+                <li><Fragment set:html={greenCheck(22)} />{gr.avg}★ from {gr.total} Google reviews</li>
+                {customersServed && <li><Fragment set:html={greenCheck(22)} />{customersServed}+ Happy Customers</li>}
+              </Fragment>
+            ) : (
+              <Fragment>
+                <li><Fragment set:html={greenCheck(22)} />Serving Corona since {SINCE}</li>
+                {license && <li><Fragment set:html={greenCheck(22)} />Licensed plumbers · CA #{license}</li>}
+                {customersServed && <li><Fragment set:html={greenCheck(22)} />{customersServed}+ happy customers</li>}
+              </Fragment>
+            )}
           </ul>
         </div>
       </div>
@@ -242,7 +252,7 @@ const dykIcons: Record<string, string> = {
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">Questions</span>
-        <h2>Before you claim</h2>
+        <h2>{isA ? "A few things you may be wondering" : "Before you claim"}</h2>
       </div>
       <div class="faq">
         <details open><summary>Is it really ${PRICE}?</summary><p>Yes. For new customers, ${PRICE} clears one clogged drain{regular > 0 && ` (regular $${regular})`}: a kitchen sink, bathroom sink, tub, shower or toilet. The camera inspection is free, and we text you the video of your pipe.</p></details>
@@ -380,6 +390,8 @@ const dykIcons: Record<string, string> = {
   .ic .lp7 .inv-now { color: #15803D; }
   body.ic .lp7 .save-a { background: #15803D; color: #FFFFFF; }
   .ic .lp7 .inv-fine { text-align: center; font-size: 13px; color: var(--muted); margin-top: 10px; }
+  body.ic .lp7 .inv-row-cam { grid-template-columns: 24px minmax(0,1fr) 84px; }
+  .ic .lp7 .inv-cam { width: 84px; height: 64px; object-fit: cover; border-radius: 8px; display: block; }
   .ic .lp7 .page-sources { font-size: 11px; color: var(--muted); margin-top: 8px; }
   :is(.ic, .icd) .lp7 .dyk-sources { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 14px; }
   :is(.ic, .icd) .lp7 .inv-bonus { background: #FFF8E1; }
