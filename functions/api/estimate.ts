@@ -52,6 +52,9 @@ const LEAD_WEBHOOKS = [
   "https://services.leadconnectorhq.com/hooks/PpMavzbSje8KveUcTI97/webhook-trigger/4a0ca9ca-0499-4784-a4c6-ba0503d9b801",
 ];
 const MIN_RENDER_MS = 3000;
+// the add-on path's test check (the lead path keeps its own inline x-rankai-test block, which
+// tests/test_estimate_notify_status.py locates by its exact text, so only one copy of it exists)
+const isTestRequest = (r: Request) => r.headers.get("x-rankai-test") === "1";
 // Pages with their own tracking line (Meta Ads lane 11-29): the confirmation
 // text and auto-reply email point a lead from these pages at that number,
 // never the main NAP number, so the callback call stays attributed.
@@ -456,7 +459,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     });
     let mail = "skipped:no";
     if (ans === "yes") {
-      if (request.headers.get("x-rankai-test") === "1") mail = "skipped:test";
+      if (isTestRequest(request)) mail = "skipped:test";
       else {
         const to = await resolveRecipient(env).catch(() => (brand.email || "").trim());
         mail = await sendEmail(env, {
