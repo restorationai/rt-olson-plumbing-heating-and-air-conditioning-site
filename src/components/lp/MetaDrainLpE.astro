@@ -1,0 +1,116 @@
+---
+/*
+ * META ADS $49 DRAIN PAGE, VERSION E (/lp/49-drain-cleaning-e/, Santino 12-05): ChatGPT's page,
+ * REVERTED to its original layout, spacing, copy and sections (source: the handoff index.html;
+ * byte-identical original at https://rankai-preview-rtolson-chatgpt.pages.dev/). Changed ONLY:
+ *   1. the top bar (.demo, same look) carries A's offer-bar wording;
+ *   2. the trust checkmarks: 11,000+ happy customers / Licensed and insured / Serving Corona since 2014;
+ *   3. invisible wiring: form -> /api/estimate as variant E with the consent line, ZIP check,
+ *      pixel PageView/Lead (+ ua= in attribution), the Meta number on every tel link and the header
+ *      number, noindex; ChatGPT's embedded fonts served as files (identical rendering);
+ *   5. the one em dash in its copy is a comma (no em dashes on any site, law 11-26);
+ *   4. mockup-only words removed ("Preview only", "concept preview", "offer mockup ... before
+ *      launch", "connections pending", "demonstration form"); footer carries CA Lic. #997337.
+ * Styles: src/styles/lp-e.css (ChatGPT's CSS, embedded fonts removed).
+ */
+import "~/styles/lp-e.css";
+import { META_LP, OFFER_FLAGS } from "~/data/meta-lp";
+import areas from "~/data/meta-lp-areas.json";
+import MetaLpShellBare from "~/components/lp/MetaLpShellBare.astro";
+
+interface Props { path: string }
+const { path } = Astro.props;
+const { phone, phoneRaw, price: PRICE } = META_LP;
+const G = OFFER_FLAGS.guarantee;
+const consent =
+  "By submitting, you agree that RT Olson Plumbing, Heating and Air Conditioning may call and text you at the number you gave about your request, including automated and AI calls and texts. Message frequency varies. Msg and data rates may apply. Reply STOP to opt out, HELP for help. See our ";
+const hero = { src: "/images/lp/e/rt-olson-vans.webp", srcset: "/images/lp/e/rt-olson-vans.webp 1376w" };
+---
+<MetaLpShellBare
+  title="RT Olson Plumbing | $49 Drain Cleaning in Corona"
+  description="Corona homeowners: get your qualifying drain cleared for just $49. If we can’t clear it, you don’t pay."
+  path={path} variant="E"
+  preloadImage={hero}>
+<div class="demo"><b>HOLIDAY DEAL</b> | Get Your Drains Cleaned for Just <s>$129</s> $49!</div>
+<div class="wrap"><header><a class="brand" href="#" aria-label="RT Olson Plumbing home"><img src="/images/lp/e/rt-olson-logo.png" alt="RT Olson Plumbing, Heating & Air Conditioning"><span>RT OLSON<small>PLUMBING, HEATING & AIR</small></span></a><nav aria-label="Main navigation"><a href="#included">What’s included</a><a href="#guarantees">Our guarantees</a><a href="#questions">FAQs</a></nav><a class="header-call" href={`tel:${phoneRaw}`} data-phone-link="" aria-label={`Call RT Olson at ${phone}, available 24/7`}><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span><strong>Call now <span class="header-number">{phone}</span></strong><small>Available 24/7</small></span></a></header>
+<main><section class="hero"><div class="hero-copy"><p class="eyebrow">Corona homeowners</p><h1>Get your drain<br>cleared for<br><span>just $49.</span></h1><p class="hero-promise"><strong class="hero-guarantee">If we can’t clear it, you don’t pay.</strong></p><a class="btn hero-cta" href="#booking">Claim my $49 drain cleaning <span aria-hidden="true">→</span></a><p class="cta-note">No payment now.</p><a class="review-line" href="https://search.google.com/local/reviews?placeid=ChIJrwzUDFa23IARkhGQxTSJGY8" target="_blank" rel="noopener"><span aria-hidden="true">★★★★★</span> <strong>4.9/5</strong> on Google <small>Rating shown on RT Olson’s website</small></a><p class="hero-description">Help for your clogged sink, tub, shower, or laundry drain from your local RT Olson team.</p><p class="micro">New customers · One qualifying household drain · Terms apply.</p></div><div class="hero-visual"><img src="/images/lp/e/rt-olson-vans.webp" fetchpriority="high" alt="RT Olson branded blue plumbing service vans in Southern California"><div class="price"><span>DRAIN CLEANING</span><strong><small>$</small>49</strong><span>SPECIAL OFFER</span></div><div class="visual-caption">Your local Corona plumbing team.<small>RT Olson Plumbing, Heating & Air Conditioning</small></div></div></section>
+<div class="benefits" aria-label="Business credentials"><span>11,000+ happy customers</span><span>Licensed and insured</span><span>Serving Corona since 2014</span></div>
+<section class="section included" id="included"><div class="intro"><div><span class="section-label">A clear offer. A clear next step.</span><h2>Here’s what you get<br>for just $49.</h2></div><p>One qualifying household drain, a look inside the pipe, and clear promises before work begins.</p></div><div class="services"><article class="service"><span class="included-icon" aria-hidden="true">✓</span><h3>One drain cleared</h3><p>For a qualifying, accessible kitchen sink, bathroom sink, tub, shower, or laundry drain.</p></article><article class="service"><span class="included-icon" aria-hidden="true">✓</span><h3>Camera inspection included</h3><p>See the inspection footage and understand what the technician finds. Camera access is confirmed before service.</p></article><article class="service"><span class="included-icon" aria-hidden="true">✓</span><h3>You approve any extra work</h3><p>If your drain needs something outside the offer, review the explanation and price before deciding.</p></article></div><p class="offer-footnote">For new residential customers. Main sewer backups, commercial properties, repairs, and hydro jetting are excluded.</p></section><section class="guarantees" id="guarantees" aria-labelledby="guarantee-title"><div class="guarantee-heading"><span class="section-label">Two simple promises</span><h2 id="guarantee-title">Feel good about getting it fixed.</h2></div><div class="guarantee-grid"><article class="guarantee-card"><span class="promise-label">NO CLEAR, NO PAY</span><h3>If we can’t clear it,<br>you don’t pay.</h3><p>If the included $49 service can’t clear your qualifying drain, there’s no charge for that service, even if you decline additional work.</p></article><article class="guarantee-card"><span class="promise-label">30-DAY FREE RETURN</span><h3>Same drain clogs again?<br>We come back free.</h3><p>If the same serviced drain clogs within 30 days, we return at no charge. Unrelated repairs and additional services aren’t included.</p></article></div></section></div>
+<section class="booking-area" id="offer"><div class="wrap booking-grid"><div class="booking-copy"><span class="section-label">Make the next step simple</span><h2>A few details.<br>Then we take it from there.</h2><p>Tell us how to reach you and where you’re located. The next step is confirming eligibility and an appointment time.</p><ul class="steps"><li><strong>Share your contact details</strong><span>Enter your name, phone number, and ZIP code.</span></li><li><strong>Confirm the details</strong><span>Confirm your Corona-area address, availability, and offer eligibility.</span></li><li><strong>Get a plan for your drain</strong><span>Approve any work outside the offer before it begins.</span></li></ul><p class="disclosure"><strong>Offer details:</strong> New customers only. One qualifying, accessible residential sink, tub, shower, or laundry drain. Main sewer backups, commercial properties, repairs, and hydro jetting excluded. Additional work requires approval. The 30-day promise covers a free return for the same serviced drain.</p></div>
+<form id="booking" tabindex="-1" aria-labelledby="booking-title"><span class="form-kicker">YOUR $49 DRAIN CLEANING</span><h3 id="booking-title">Let’s clear that drain.</h3><p>No payment now. Enter your details below.</p><label for="name">Full name</label><input id="name" name="name" autocomplete="name" placeholder="Your name" required><div class="row"><div><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 000-0000" required minlength="7" maxlength="20"></div><div><label for="zip">ZIP code</label><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="ZIP code" pattern={"[0-9]{5}"} required></div></div><div class="e-hp" aria-hidden="true"><label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div><button class="btn" type="submit">Claim my $49 drain cleaning</button><p class="disclosure e-consent">{consent}<a href="/privacy/">Privacy Policy</a>.</p><p id="result" role="status" hidden></p></form></div></section>
+<div class="wrap"><section class="section local-proof" id="team"><div class="team-strip"><img src="/images/lp/e/rt-olson-team.webp" alt="RT Olson team members beside their branded plumbing van" loading="lazy"><div><span class="section-label">Local people. Local service.</span><h3>Meet the team behind the van.</h3><p>RT Olson Plumbing, Heating & Air Conditioning serves Corona and nearby communities. Share your contact details, review the offer details, and take the next step toward a freely flowing drain.</p></div></div><figure class="customer-quote"><span class="quote-stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Professional, honest, and excellent workmanship. Also, prices are affordable. My go to plumber.”</blockquote><figcaption>Elizabeth · Google review · November 2026 <a href="https://rtolsonplumbing.com/#" target="_blank" rel="noopener">As featured on RT Olson’s website</a></figcaption></figure></section><section class="section faq" id="questions"><h2>A few things you may be wondering.</h2><details><summary>What does the $49 offer cover?</summary><p>The offer includes cleaning one qualifying, accessible household drain and a camera inspection. It is for new residential customers. Main sewer backups, commercial properties, repairs, and hydro jetting are excluded.</p></details><details><summary>What if you can’t clear my drain?</summary><p>If the included service cannot clear your qualifying drain, you don’t pay for that service. Any additional work is explained and priced for approval before it begins.</p></details><details><summary>What if the drain clogs again?</summary><p>If the same serviced drain clogs again within 30 days, we come back free. This is a free-return promise for the same drain, not a promise that unrelated repairs or additional services are included.</p></details><details><summary>Can I request service for more than one drain?</summary><p>Yes. Choose “Other / not sure” when describing the problem. Multiple affected fixtures may need a different service, so ask the business to confirm the scope and price first.</p></details><details><summary>Is my appointment confirmed after I submit?</summary><p>No. An appointment request needs confirmation from the business.</p></details><details><summary>What areas do you serve?</summary><p>RT Olson serves Corona and surrounding communities. Enter your ZIP code so service availability and offer eligibility can be confirmed.</p></details></section><section class="closing"><div><h2>Corona homeowners,<br>let’s get your drain flowing.</h2><p>Just $49. If we can’t clear it, you don’t pay.</p></div><a class="btn" href="#booking">Get the $49 offer</a></section></main><footer><a class="brand" href="#"><img src="/images/lp/e/rt-olson-logo.png" alt="RT Olson Plumbing"><span>RT OLSON<small>PLUMBING, HEATING & AIR</small></span></a><span>RT Olson Plumbing, Heating & Air Conditioning<br>CA Lic. #997337</span></footer></div><div class="mobile"><a class="btn" href="#booking">Claim my $49 cleaning</a><a class="mobile-call" href={`tel:${phoneRaw}`} data-phone-link="" aria-label={`Call RT Olson at ${phone}, available 24/7`}><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call<small>24/7</small></span></a></div>
+
+<style is:global>
+  /* wiring only (no visual change to ChatGPT's page): honeypot, consent link, our thank-you */
+  .lp-bare .demo s { text-decoration-thickness: 1.5px; }
+  .lp-bare .e-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .lp-bare .e-consent a { color: inherit; text-decoration: underline; }
+  .lp-bare .e-thanks h3 { margin-bottom: 8px; }
+  .lp-bare .e-thanks ol { padding-left: 20px; line-height: 1.6; color: var(--muted); }
+  .lp-bare .e-addon { border: 2px dashed #e8b900; background: #fff8dc; border-radius: 10px; padding: 14px; margin: 16px 0; }
+  .lp-bare .e-addon p { margin: 0 0 10px; font-weight: 700; color: var(--ink); }
+  .lp-bare .e-addon div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lp-bare .e-addon button { min-height: 46px; border-radius: 6px; font-weight: 700; cursor: pointer; border: 2px solid #073681; }
+  .lp-bare .e-addon button[data-v="yes"] { background: #073681; color: #fff; }
+  .lp-bare .e-addon button[data-v="no"] { background: #fff; color: #073681; }
+  html.e-thanked .mobile { display: none !important; }
+</style>
+
+<script is:inline define:vars={{ ZIPS: areas.zips, META_PHONE: phone, META_PHONE_RAW: phoneRaw, PRICE, OFFER_NOTE: `+ FREE camera inspection (video texted to the customer) + ${G.headline}` }}>
+  (function () {
+    // ChatGPT's form-arrival highlight when a Claim link jumps to the form (kept)
+    var booking = document.getElementById("booking");
+    document.querySelectorAll('a[href="#booking"]').forEach(function (link) {
+      link.addEventListener("click", function () { booking.classList.remove("arrival"); requestAnimationFrame(function () { booking.classList.add("arrival"); try { booking.focus({ preventScroll: true }); } catch (e) {} }); });
+    });
+    booking.addEventListener("animationend", function () { booking.classList.remove("arrival"); });
+
+    // our lead flow (variant E): name + phone + ZIP -> /api/estimate via window.metaLead
+    var result = document.getElementById("result"), btn = booking.querySelector('button[type="submit"]'), LABEL = btn.textContent;
+    function say(msg) { result.hidden = false; result.textContent = msg; }
+    booking.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = String(booking.elements.namedItem("name").value || "").trim();
+      var phone = String(booking.elements.namedItem("phone").value || "").trim();
+      var zip = String(booking.elements.namedItem("zip").value || "").replace(/\D/g, "").slice(0, 5);
+      if (!name || phone.replace(/\D/g, "").length < 10) { say("Please add your name and a 10-digit phone number."); return; }
+      if (zip.length !== 5) { say("Please enter your 5-digit ZIP code."); return; }
+      var towns = ZIPS[zip];
+      if (!towns || !towns.length) { say("Sorry, " + zip + " is outside the area we cover, so we can't offer the $" + PRICE + " visit there."); return; }
+      if (!window.metaLead) { say("Something went wrong. Please call " + META_PHONE + " and we will get you scheduled right away."); return; }
+      var d = window.metaLead.base();
+      d.name = name; d.phone = phone; d.city = zip; d.zip = zip;
+      d.company_website = String(booking.elements.namedItem("company_website").value || "");
+      d.quiz = "form:E; town:" + towns[0];
+      d.description = "Form lead\nZIP " + zip + " (" + towns[0] + ")\n\nOffer: $" + PRICE + " drain cleaning " + OFFER_NOTE +
+        " (Meta ad page, variant " + d.variant + ", " + d.landing_page + ").";
+      d.offer = PRICE + "-drain";
+      btn.disabled = true; btn.textContent = "Sending...";
+      window.metaLead.send(d).then(function (res) {
+        if (!res) { say("Something went wrong. Please call " + META_PHONE + " and we will get you scheduled right away."); return; }
+        var submissionId = res.submission_id || "";
+        window.metaLead.lead(d.meta_event_id, PRICE);
+        document.documentElement.classList.add("e-thanked");
+        var first = name.split(" ")[0].replace(/[<>&"]/g, "");
+        booking.innerHTML = '<div class="e-thanks"><span class="form-kicker">YOUR $' + PRICE + ' DRAIN CLEANING</span>' +
+          "<h3>You're all set, " + first + "! Your $" + PRICE + " drain cleaning is claimed.</h3>" +
+          "<p>Here is what happens next:</p><ol><li>We call or text you to pick a time.</li>" +
+          "<li>A local RT Olson plumber clears your drain, tests the flow with you and texts you the camera video of your pipe.</li>" +
+          "<li>Your tech shows you what caused it. Any extra work is priced before it starts.</li></ol>" +
+          '<div class="e-addon" data-addon><p>Want us to also check your water heater while we\'re there?</p><div><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No thanks</button></div></div>' +
+          '<p>Want it sooner? Call us now:</p><a class="btn" href="tel:' + META_PHONE_RAW + '" style="width:100%">Call ' + META_PHONE + "</a></div>";
+        booking.scrollIntoView({ behavior: "smooth", block: "start" });
+        booking.querySelectorAll("[data-addon] button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var ans = b.getAttribute("data-v"), box = booking.querySelector("[data-addon]");
+            box.innerHTML = "<p>" + (ans === "yes" ? "Got it. Your tech will check your water heater too." : "No problem. Your tech will focus on your drain.") + "</p>";
+            if (!submissionId) return;
+            fetch("/api/estimate", { method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ addon_for: submissionId, addon_water_heater: ans }) }).catch(function () {});
+          });
+        });
+      }).finally(function () { if (btn.isConnected) { btn.disabled = false; btn.textContent = LABEL; } });
+    });
+  })();
+</script>
+</MetaLpShellBare>

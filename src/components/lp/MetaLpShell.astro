@@ -1,0 +1,99 @@
+---
+/*
+ * MetaLpShell: the frame of the Meta ads $49 drain pages (A /lp/49-drain-cleaning/,
+ * B /lp/49-drain-cleaning-quiz/, C -v2/, D -v3/). Meta Ads lane, Santino 11-28/11-29,
+ * round 7 12-04 (calm top: MetaTopBar, no countdown).
+ *   - noindex,nofollow (the sitemap filter and llms.txt already leave /lp/ out)
+ *   - Meta pixel base code (PageView) on these pages only; window.metaLead.lead()
+ *     fires the Lead event after a successful submit
+ *   - the Meta number in the header, footer and sticky bar; DniSwap is deliberately
+ *     NOT included, so the sitewide swap can never rewrite it
+ *   - BDA's GTM container is left off so no second tag double-counts
+ *   - window.metaLead (bundled script, src/lib/metaLpParams): attribution + submit
+ */
+import "~/styles/global.css";
+import "~/styles/ironclad.css";
+import MetaTopBar from "~/components/lp/MetaTopBar.astro";
+import MetaLpTracking from "~/components/lp/MetaLpTracking.astro";
+import MetaLpLeadScript from "~/components/lp/MetaLpLeadScript.astro";
+import { brand } from "~/lib/brand";
+import { META_LP } from "~/data/meta-lp";
+import { Phone } from "@lucide/astro";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  variant: "A" | "B" | "C" | "D" | "E";
+  ctaHref: string;
+  /** false = the page draws its own sticky mobile bar (version C, Ironclad style) */
+  mbar?: boolean;
+  /** the top of the page (MetaTopBar): "default" (C, B), "hoka" (A: desktop sale strip)
+   *  or "ironclad" (D: navy bar + desktop promo strip, body .icd) */
+  stack?: "default" | "hoka" | "ironclad";
+  preloadImage?: { src: string; srcset: string };
+}
+const { title, description, path, variant, ctaHref, preloadImage, mbar = true, stack = "default" } = Astro.props;
+const { phone, phoneRaw, cta } = META_LP;
+const RED = "#dc2626";
+const license = (brand.licenseNumbers || [])[0] || "";
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="color-scheme" content="light" />
+    <meta name="lp-city" content="Corona" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={`${brand.canonicalUrl}${path}`} />
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" />
+    {mbar === false && (
+      <Fragment>
+        {/* version C's type (the Ironclad reference fonts) */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Public+Sans:wght@400;500;600;700${stack === "hoka" ? "&family=Poppins:wght@400;500;700" : ""}${stack === "ironclad" ? "&family=Montserrat:wght@500;700" : ""}&display=swap`} />
+      </Fragment>
+    )}
+    {preloadImage && <link rel="preload" as="image" href={preloadImage.src} imagesrcset={preloadImage.srcset} imagesizes="100vw" />}
+
+    <MetaLpTracking />
+  </head>
+  <body class={`${stack === "ironclad" ? "icd" : "ic"} min-h-screen flex flex-col bg-white font-sans antialiased text-gray-900`} data-lp-path={path} data-lp-variant={variant}>
+
+    {/* calm top (round 7, Santino 12-04): mobile = logo + rating only, no countdown */}
+    <MetaTopBar stack={stack} />
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="bg-gray-950 text-white/60 text-xs pt-8 pb-24 md:pb-8 px-4">
+      <div class="mx-auto max-w-6xl flex flex-col md:flex-row md:justify-between gap-3 text-center md:text-left">
+        <div>
+          <p class="m-0 font-bold text-white/80">{brand.legalName}</p>
+          <p class="m-0 text-white/60">{brand.streetAddress}, {brand.addressCity}, {brand.addressState} {brand.postalCode}</p>
+          <p class="m-0 text-white/60"><a href={`tel:${phoneRaw}`} class="text-white/80 no-underline font-bold">{phone}</a>{license && <span> · CA Lic. #{license}</span>}</p>
+        </div>
+        <div class="flex flex-col gap-1 md:items-end">
+          <div class="flex gap-4 justify-center">
+            <a href="/privacy/" class="text-white/60 no-underline">Privacy Policy</a>
+            <a href="/terms/" class="text-white/60 no-underline">Terms of Service</a>
+          </div>
+          <span>© {new Date().getFullYear()} {brand.legalName}</span>
+        </div>
+      </div>
+    </footer>
+
+    {mbar && <div id="lp-call-bar" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-gray-200 shadow-[0_-4px_24px_rgba(0,0,0,0.12)] p-2 grid grid-cols-[auto_1fr] gap-2">
+      <a href={`tel:${phoneRaw}`} class="inline-flex items-center justify-center gap-1 text-white font-bold px-2.5 py-3 rounded-md no-underline text-[13px] whitespace-nowrap" style={`background:${RED}`}><Phone size={14} stroke-width={2.5} /> {phone}</a>
+      <a href={ctaHref} data-cta data-open-quiz class="inline-flex items-center justify-center font-bold px-2 py-3 rounded-md no-underline text-[13px] whitespace-nowrap bg-gray-900 text-white">{cta}</a>
+    </div>}
+
+    <MetaLpLeadScript />
+  </body>
+</html>

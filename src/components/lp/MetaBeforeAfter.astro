@@ -1,0 +1,38 @@
+---
+/*
+ * MetaBeforeAfter: the before/after strip under the headline of the Meta $49 drain pages
+ * (round 8, Santino 12-05): two photos side by side, ~160px tall, labeled BEFORE / AFTER.
+ * Photos come from BEFORE_AFTER in src/data/meta-lp.ts (today the AI pair from our Meta
+ * ad; Bob's real job photos swap in there). Plain CSS, so it works on B (Tailwind) and on
+ * the Ironclad pages (A, C, D) alike.
+ */
+import { BEFORE_AFTER } from "~/data/meta-lp";
+interface Props { class?: string }
+const { class: cls = "" } = Astro.props;
+const B = BEFORE_AFTER;
+---
+{B.on && (
+  <figure class={`lp-ba ${cls}`}>
+    <div class="lp-ba-row">
+      {[B.before, B.after].map((p, i) => (
+        <div class={`lp-ba-tile ${i ? "lp-ba-after" : "lp-ba-before"}`}>
+          <img src={p.src} alt={p.alt} width="400" height="348" loading="eager" decoding="async" style={`object-position:${p.pos}`} />
+          <span class="lp-ba-tag">{p.label}</span>
+        </div>
+      ))}
+    </div>
+    {!B.real && B.note && <figcaption class="lp-ba-note">{B.note}</figcaption>}
+  </figure>
+)}
+
+<style is:global>
+  .lp-ba { margin: 0; width: 100%; max-width: 460px; }
+  .lp-ba-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .lp-ba-tile { position: relative; height: 158px; border-radius: 10px; overflow: hidden; background: #374151; }
+  .lp-ba-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lp-ba-tag { position: absolute; left: 8px; top: 8px; padding: 4px 8px; border-radius: 5px; font: 800 11px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+  .lp-ba-before .lp-ba-tag { background: #DC2626; }
+  .lp-ba-after .lp-ba-tag { background: #15803D; }
+  .lp-ba-note { margin-top: 4px; font-size: 10.5px; line-height: 1.2; color: rgba(255,255,255,.6); text-align: right; }
+  @media (min-width: 768px) { .lp-ba-tile { height: 170px; } }
+</style>

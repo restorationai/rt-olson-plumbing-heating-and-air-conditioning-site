@@ -1,0 +1,520 @@
+---
+/*
+ * META ADS $49 DRAIN PAGE, ONE BODY FOR EVERY LIVE VARIANT (round 9, Santino 12-05; built
+ * against Ads/meta/landing-page-checklist.md):
+ *   D = /lp/49-drain-cleaning-v3/     THE BASE: navy/yellow (ironclad-d.css, .icd)
+ *   A = /lp/49-drain-cleaning/        D's exact layout in RT Olson red/black/white (ironclad.css, .ic)
+ *   B = /lp/49-drain-cleaning-quiz/   D's page with the 5-step quiz inline under the hero button
+ *   C (/lp/49-drain-cleaning-v2/)     RETIRED: 301 to A at the edge (functions/lp/49-drain-cleaning-v2)
+ * Round 9 mobile fold, top to bottom: bar "Holiday Deal · ends Dec 31", nav (logo + Call now),
+ * the hook, the headline (reg. $129 struck); round 12: the WEEKLY countdown sits in the
+ * sticky bar (MetaTopBar), the weekly scarcity line under the button (hidden by default), the button +
+ * "Takes 30 seconds · no payment now", the before/after strip ("Example photos"), the reviews
+ * line. No photo behind the hero text. Then "Did you know?" (fact bank facts only, sources shown).
+ *
+ * Round 7 (Santino 12-04, Bob agreed the offer on his 12-01 call):
+ *  - HOLIDAY DEAL, urgency = the words "This week only". NO countdown anywhere.
+ *  - Offer: $49 one drain (reg. $129, struck), new customers; FREE camera inspection with the
+ *    video texted to your phone; 30-day clog-free guarantee (CONFIRMED by Bob); Bob's own line
+ *    "If we don't fix it, you don't pay a dollar"; the reason: holiday grease hardens in your pipes.
+ *  - CALM MOBILE FOLD, top to bottom and nothing else: the slim bar (logo + rating, MetaTopBar),
+ *    the headline with reg. $129 struck, the one line, the big button + "Takes 30 seconds · no
+ *    payment now", a small "or call". The 24/7 line, the Save $80 chip, the guarantee box, what's
+ *    included, the trust badges and the license all sit below the fold. Desktop adds the
+ *    holiday eyebrow (C, D) and a quiet offer card beside the hero.
+ *  - "Serving {City} and neighboring areas since 2014": ONCE, below the fold, in the trust section.
+ * Round 8 (Santino 12-05), the mobile fold top to bottom, each piece small and calm:
+ *  the announcement bar + nav with "Call now" (MetaTopBar; replaces the "or call" link),
+ *  then the hero on Bob's real photo (darkened): headline + reg. $129 struck + the one line,
+ *  the before/after strip (MetaBeforeAfter, BEFORE_AFTER config), the claim button +
+ *  "Takes 30 seconds · no payment now", then "4.9★ · 628 reviews". The rest stays below.
+ *  - Spots counter: none (capacity unconfirmed). No other scarcity.
+ * Real facts only; no em dashes.
+ */
+import { brand } from "~/lib/brand";
+import { META_LP, OFFER_FLAGS } from "~/data/meta-lp";
+import MetaLpShell from "~/components/lp/MetaLpShell.astro";
+import MetaLpRuntime from "~/components/lp/MetaLpRuntime.astro";
+import MetaBeforeAfter from "~/components/lp/MetaBeforeAfter.astro";
+import { DID_YOU_KNOW, DID_YOU_KNOW_SOURCES, BONUSES, LP_SECTIONS } from "~/data/meta-lp";
+import MetaReviewsWall from "~/components/lp/MetaReviewsWall.astro";
+import { combinedGoogleRating } from "~/lib/gbpCombined";
+
+interface Props {
+  path: string;
+  /** "D" = the navy/yellow base; "A" = D in RT Olson red/black/white; "B" = D + the quiz inline */
+  variant?: "A" | "B" | "D";
+}
+const { path, variant = "D" } = Astro.props;
+const isD = variant !== "A";          // D and B share the navy/yellow look
+const stack = isD ? "ironclad" : "default";
+const quizInline = variant === "B";
+// A (red) only, Santino 12-05: roomier hero, sources moved to one footnote at the very bottom,
+// tighter "Holiday deal" section with green $49 + Save chip. D and B are unchanged.
+const isA = variant === "A";
+// A (Santino 12-05): "Did you know?" behind a config switch (LP_SECTIONS.A.didYouKnow); reviews as
+// the Loox-style wall at the bottom (MetaReviewsWall) instead of the 3-quote block
+const showDyk = !(isA && !LP_SECTIONS.A.didYouKnow);
+const { phone, phoneRaw, cta: CTA, price: PRICE, since: SINCE, headerCallLabel,
+        promoLabel, urgency, freeCamera, bobLine, hook, bonus, guaranteeLine, foldLine, avatarDefault } = META_LP;
+// combined Google rating across his profiles (round 10), read at build time
+const gr = await combinedGoogleRating();
+const callVerb = /text/i.test(headerCallLabel) ? "call or text" : "call";
+const regular = OFFER_FLAGS.regularPrice.on ? OFFER_FLAGS.regularPrice.amount : 0;
+const save = regular ? regular - PRICE : 0;
+const G = OFFER_FLAGS.guarantee;
+// a promise Bob has not confirmed ships hidden; the edge shows it on staging and deletes it live
+const gAttrs = G.confirmed ? {} : { "data-unconfirmed": "guarantee", style: "display:none" };
+const extras = [OFFER_FLAGS.sameDay, OFFER_FLAGS.noTripFee].filter((f) => f.on).map((f) => f.copy);
+const rating = brand.gbpRatingValue;
+const reviewCount = brand.gbpReviewCount;
+const license = (brand.licenseNumbers || [])[0] || "";
+const reviews = brand.gbpReviews.filter((r) => r.rating === 5 && !/…$/.test(r.text)).slice(0, 3);
+const initials = (n: string) => n.replace(/[^A-Za-z ]/g, "").split(" ").filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "G";
+const img = (name: string) => ({
+  src: `/images/lp/${name}.webp`,
+  srcset: `/images/lp/${name}-768w.webp 768w, /images/lp/${name}.webp 1200w`,
+});
+const cam = img("drain-camera-inspection");
+const jet = img("drain-hydro-jetter");
+// what's included (below the fold)
+const included = [
+  { t: "One clogged drain cleared by a licensed plumber: kitchen sink, bathroom sink, tub, shower or toilet", g: false },
+  { t: BONUSES.camera, g: false, bonus: true, cam: true },
+  ...(BONUSES.bonus2.on ? [{ t: BONUSES.bonus2.text, g: false, bonus: true }] : []),
+  { t: `${G.headline}: ${G.line.charAt(0).toLowerCase()}${G.line.slice(1)}`, g: true },
+  { t: `${bobLine}.`, g: true },
+  { t: "You watch the water run before we leave, so you know it drains", g: false },
+  { t: "Got a second slow drain? Your tech can clear it for $29 on the same visit", g: false },
+];
+const areaNames = ["Corona", "Norco", "Eastvale", "Riverside", "Temescal Valley", "Chino Hills", "Ontario", "Lake Elsinore", "Temecula", "Murrieta"];
+const sealFill = isD ? "#FFC233" : "#DC2626";
+const sealInk = isD ? "#0B2A4A" : "#FFFFFF";
+const greenCheck = (size: number) => `<svg class="check" width="${size}" height="${size}" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="var(--ok)"/><path d="m6 10.3 2.6 2.6L14.2 7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ctaSmall = "Takes 30 seconds · no payment now";
+// round 12 weekly scarcity line under the button: always in the HTML but HIDDEN; the live
+// path shows it only with confirmed capacity (real weekly count), the staging demo only on
+// the staging host (lpDemo). Nothing shows it by default.
+const SP = OFFER_FLAGS.spots;
+const [spotsPre, spotsPost] = SP.line.replace("{limit}", String(SP.capacity)).split("{left}");
+const team = img("team-van");
+const customersServed = META_LP.customersServed;
+const goldStar = `<svg class="check" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.1 6.7.85-4.9 4.65 1.25 6.6L12 17.2l-6 3.2 1.25-6.6L2.35 9.15l6.7-.85L12 2.2Z" fill="#F5B301" stroke="#B7860B" stroke-width="1"/></svg>`;
+const ic = (d: string) => `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const dykIcons: Record<string, string> = {
+  "house-drop": ic(`<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M12 11.5c-1.6 2.2-2.6 3.6-2.6 4.8a2.6 2.6 0 0 0 5.2 0c0-1.2-1-2.6-2.6-4.8Z"/>`),
+  money: ic(`<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>`),
+  "shield-x": ic(`<path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10v-6L12 2.5Z"/><path d="m9.3 9.3 5.4 5.4M14.7 9.3l-5.4 5.4"/>`),
+  backup: ic(`<circle cx="12" cy="15" r="6.5"/><circle cx="12" cy="15" r="2"/><path d="M12 2.5v5M9.5 5 12 2.5 14.5 5"/>`),
+  pipe: ic(`<path d="M3 8h8a3 3 0 0 1 3 3v10"/><path d="M3 13h5a1 1 0 0 1 1 1v7"/><path d="M2.5 6.5v8M8 21h7.5"/><path d="M17.5 4.5c-1 1.4-1.6 2.3-1.6 3.1a1.6 1.6 0 0 0 3.2 0c0-.8-.6-1.7-1.6-3.1Z"/>`),
+};
+---
+
+<MetaLpShell
+  title="Get Your Drain Cleaned for Just $49 | RT Olson Plumbing"
+  description={`Get your drain cleaned for just $49, not $${regular}, plus a free camera inspection and a 30-day clog-free guarantee. Local RT Olson plumbers, ${rating} stars from ${reviewCount} Google reviews. Call ${phone}.`}
+  path={path} variant={variant} ctaHref="#claim" mbar={false} stack={stack}>
+
+<div class={`${isD ? "icdx" : "icx"} lp7`} id="top">
+  <section class="hero" data-hero>
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1 class="h1-a"><span class="avatar-line">{isA
+          ? <Fragment><span class="lp-marker"><span data-city-avatar>{avatarDefault}</span> Homeowners</span>:</Fragment>
+          : <Fragment><span data-city-avatar>{avatarDefault}</span> Homeowners:</Fragment>}</span> Get Your Drain Cleaned for Just{isA ? "\u00a0" : " "}<span class="price">${PRICE}</span></h1>
+        {regular > 0 && <p class="reg-line" aria-label={`Regular price $${regular}`}>reg. <s>${regular}</s></p>}
+        <a class="icbtn hero-cta" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
+        <p class="hero-rating" aria-label={`Rated ${gr.avg} out of 5 from ${gr.total} Google reviews`}>{gr.avg}<span class="star">★</span> from {gr.total} Google reviews</p>
+        <p class="scarcity" data-spots style="display:none">{spotsPre}<span class="num" data-spots-left></span>{spotsPost}</p>
+        {!quizInline && <MetaBeforeAfter />}
+      </div>
+
+      <aside class="offer" aria-label="The $49 drain cleaning offer">
+        <span class="today">New customers · {urgency}</span>
+        <div class="price-row">
+          <div class="big-price num"><sup>$</sup>{PRICE}</div>
+          {regular > 0 && <div class="was"><s>Reg. ${regular}</s><span class="save">You save ${save}</span></div>}
+        </div>
+        <ul class="offer-list">
+          <li><Fragment set:html={greenCheck(18)} />One clogged drain cleared</li>
+          <li><Fragment set:html={greenCheck(18)} />FREE camera inspection, video texted to you</li>
+          <li {...gAttrs}><Fragment set:html={greenCheck(18)} />{G.headline}</li>
+          <li {...gAttrs}><Fragment set:html={greenCheck(18)} />{bobLine}</li>
+          {extras.map((x) => <li><Fragment set:html={greenCheck(18)} />{x}</li>)}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+{quizInline && (
+  <Fragment set:html={"</div>"} />
+)}
+{quizInline && <MetaLpRuntime inline />}
+{quizInline && <Fragment set:html={`<div class="icdx lp7">`} />}
+  {quizInline && (
+    <section class="block ba-after-quiz"><div class="wrap" style="display:grid;justify-items:center;gap:12px"><MetaBeforeAfter /></div></section>
+  )}
+
+  {showDyk && (
+  <section class="block dyk">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Did you know?</span>
+        <h2>A small clog can turn into a big bill</h2>
+      </div>
+      <ul class="dyk-list">
+        {DID_YOU_KNOW.map((f) => (
+          <li><span class="dyk-icon" aria-hidden="true"><Fragment set:html={dykIcons[f.icon]} /></span><span class="dyk-stat">{f.stat}</span><span class="dyk-fact">{f.rest}</span></li>
+        ))}
+      </ul>
+      <p class="dyk-end">{regular > 0 && <Fragment><s>${regular}</s>{" "}</Fragment>}<span class="dyk-price">${PRICE}</span> cleaning now beats a backup later</p>
+      <div class="cta-stack">
+        <a class="icbtn" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
+      </div>
+      {!isA && <p class="dyk-sources">{DID_YOU_KNOW_SOURCES}</p>}
+    </div>
+  </section>
+  )}
+
+  <section class="block deal">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">{promoLabel} · {urgency}</span>
+        <h2>Everything you get for ${PRICE}</h2>
+        {isA
+          ? <p class="sec-sub">Get it cleared for ${PRICE}{regular > 0 && `, not $${regular}`}, this week only.</p>
+          : <p class="sec-sub">Get it cleared this week for ${PRICE}{regular > 0 && `, not $${regular}`}. One drain, for new customers.</p>}
+      </div>
+      <div class="invoice">
+        <div class="inv-head">
+          <span class="inv-now num">${PRICE}</span>
+          {regular > 0 && <s class="inv-was num">${regular}</s>}
+          {save > 0 && <span class="save-a">Save ${save}</span>}
+        </div>
+        {included.map((c) => (
+          <div class={`inv-row inv-row-2${c.bonus ? " inv-bonus" : ""}${isA && c.cam ? " inv-row-cam" : ""}`} {...(c.g ? gAttrs : {})}><Fragment set:html={c.bonus ? goldStar : greenCheck(22)} /><b>{c.t}</b>{isA && c.cam && <img class="inv-cam" src={cam.srcset.split(" ")[0]} alt="RT Olson tech running a camera inspection at a cleanout" width="768" height="512" loading="lazy" />}</div>
+        ))}
+        {extras.map((x) => <div class="inv-row inv-row-2"><Fragment set:html={greenCheck(22)} /><b>{x}</b></div>)}
+        <div class="inv-total">
+          <span class="t1">{regular > 0 ? <Fragment>Regular price <s class="num">${regular}</s></Fragment> : "Your price"}</span>
+          <span class="t2 num">Yours: ${PRICE}</span>
+        </div>
+      </div>
+      {isA && <p class="inv-fine">One drain. New customers.</p>}
+      <div class="cta-stack">
+        <a class="icbtn" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
+      </div>
+    </div>
+  </section>
+
+  {!isA && reviews.length > 0 && (
+    <section class="block alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker"><span class="stars">★★★★★</span> {gr.avg} out of 5 · {gr.total} Google reviews</span>
+          <h2>Hear it from real RT Olson customers</h2>
+        </div>
+        <div class="reviews">
+          {reviews.map((r) => (
+            <figure class="review">
+              <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <q>{r.text}</q>
+              <figcaption class="who"><span class="avatar">{initials(r.author)}</span><div><b>{r.author}</b><span>Google review · {r.when}</span></div></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="block about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">About us</span>
+        <h2>Your local RT Olson team</h2>
+      </div>
+      <div class="about-grid">
+        <img src={team.src} srcset={team.srcset} sizes="(min-width: 768px) 540px, 100vw" alt="The RT Olson Plumbing crew in front of a company van" width="1200" height="675" loading="lazy" />
+        <div class="about-copy">
+          <ul class="about-facts">
+            {isA ? (
+              <Fragment>
+                <li><Fragment set:html={greenCheck(22)} />Proudly Serving Corona Since {SINCE}</li>
+                <li><Fragment set:html={greenCheck(22)} />{gr.avg}★ from {gr.total} Google reviews</li>
+                {customersServed && <li><Fragment set:html={greenCheck(22)} />{customersServed}+ Happy Customers</li>}
+              </Fragment>
+            ) : (
+              <Fragment>
+                <li><Fragment set:html={greenCheck(22)} />Serving Corona since {SINCE}</li>
+                {license && <li><Fragment set:html={greenCheck(22)} />Licensed plumbers · CA #{license}</li>}
+                {customersServed && <li><Fragment set:html={greenCheck(22)} />{customersServed}+ happy customers</li>}
+              </Fragment>
+            )}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Questions</span>
+        <h2>{isA ? "A few things you may be wondering" : "Before you claim"}</h2>
+      </div>
+      <div class="faq">
+        <details open><summary>Is it really ${PRICE}?</summary><p>Yes. For new customers, ${PRICE} clears one clogged drain{regular > 0 && ` (regular $${regular})`}: a kitchen sink, bathroom sink, tub, shower or toilet. The camera inspection is free, and we text you the video of your pipe.</p></details>
+        <details {...gAttrs}><summary>What if it clogs again?</summary><p>You're covered by our 30-day clog-free guarantee: {G.line.charAt(0).toLowerCase() + G.line.slice(1)} And if we don't fix it, you don't pay a dollar.</p></details>
+        <details><summary>What if it needs more?</summary><p>Some clogs come back because of roots, grease or buildup deep in your line. Your tech shows you what caused it and gives you the price before any extra work, like hydro jetting. Nothing extra happens without your OK.</p></details>
+        <details><summary>Do you serve my area?</summary><p>We serve <span data-city>Corona</span> and the neighboring areas, including {areaNames.join(", ")}. Put in your ZIP when you claim and you will know right away.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="guarantee g-big" {...gAttrs}>
+    <div class="wrap">
+      <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+        <circle cx="100" cy="100" r="96" fill={sealFill}/>
+        <circle cx="100" cy="100" r="86" fill="none" stroke={sealInk} stroke-width="2" stroke-dasharray="4 5"/>
+        <text font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="15" letter-spacing="3" fill={sealInk}><textPath href="#ring">CLOG-FREE · 100% GUARANTEED ·</textPath></text>
+        <text x="100" y="104" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="50" fill={sealInk}>30</text>
+        <text x="100" y="128" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="3" fill={sealInk}>DAYS</text>
+      </svg>
+      <h2>The 30-day <em>clog-free</em> guarantee</h2>
+      <p><strong>{G.line}</strong></p>
+      <p>{bobLine}.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">How it works</span>
+        <h2>Flowing again in three steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Claim your spot</h3><p>Answer 4 quick questions and your ${PRICE} price is locked in.</p></div>
+        <div class="step"><span class="n">2</span><h3>Pick your time</h3><p>We call or text you within minutes to pick a time that works for you.</p></div>
+        <div class="step"><span class="n">3</span><h3>Watch it drain</h3><p>A local tech clears your drain, tests the flow with you and texts you the camera video of your pipe.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="final-card">
+        <span class="kicker" style="margin:0">{promoLabel} · {urgency}</span>
+        <h2>Get your clogged drain cleared for ${PRICE}</h2>
+        <p class="final-sub">{foldLine}</p>
+        <a class="icbtn" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
+        <p class="or">Or {callVerb} <b class="num">{phone}</b></p>
+      </div>
+    </div>
+  </section>
+
+  {isA && <MetaReviewsWall />}
+  {isA && (
+    <section class="lp-last-cta">
+      <div class="wrap">
+        <p class="lp-last-line">Get your drain cleared for ${PRICE} this week</p>
+        <a class="icbtn" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
+        <a class="lp-last-call" href={`tel:${phoneRaw}`}>Call Us Now · {phone}</a>
+      </div>
+    </section>
+  )}
+
+  <div class="ic-terms">
+    <div class="wrap">
+      <p>One drain per visit. For new customers. {urgency}. Service area includes {areaNames.slice(0, 6).join(", ")} and more.</p>
+      {isA && showDyk && <p class="page-sources">{DID_YOU_KNOW_SOURCES}</p>}
+    </div>
+  </div>
+</div>
+
+{/* sticky bottom CTA bar, mobile (round 14): shows once the hero button is off screen; hidden
+    while the quiz modal is open (html.quiz-open) and, on B, while the inline quiz is in view */}
+<div class="mbar lp-mbar" data-mbar>
+  <a class="icbtn" href="#claim" data-open-quiz>{CTA}</a>
+  <a class="call" href={`tel:${phoneRaw}`} aria-label={`Call ${phone}`}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z" fill="currentColor"/></svg></a>
+</div>
+
+{!quizInline && <MetaLpRuntime />}
+
+<script is:inline>
+  (function () {
+    // the mobile sticky bar shows only after the hero button leaves the screen, and (B) never
+    // while the inline quiz is on screen, so it can't cover the quiz inputs
+    var mbar0 = document.querySelector("[data-mbar]");
+    // A (Santino 12-05): the bar shows as soon as the page is scrolled past 120px, on every width
+    // (it used to wait for the hero button to leave the screen); html.quiz-open still hides it
+    if (mbar0 && document.body.classList.contains("ic") && document.querySelector('.lp7 [data-hero]') && !document.querySelector("[data-quiz-overlay][data-inline]")) {
+      var sync = function () { mbar0.classList.toggle("away", window.scrollY <= 120); };
+      mbar0.classList.add("away"); sync();
+      window.addEventListener("scroll", sync, { passive: true });
+      return;
+    }
+    var mbar = mbar0, btn = document.querySelector("[data-hero] .hero-cta");
+    var quiz = document.querySelector("[data-quiz-overlay][data-inline]");
+    if (!mbar || !btn || !("IntersectionObserver" in window)) return;
+    var seen = new Map();
+    mbar.classList.add("away");
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen.set(e.target, e.isIntersecting); });
+      var any = false; seen.forEach(function (v) { if (v) any = true; });
+      mbar.classList.toggle("away", any);
+    }, { threshold: 0 });
+    io.observe(btn); if (quiz) io.observe(quiz);
+  })();
+</script>
+
+<style is:global>
+  /* round 7 (Santino 12-04): the calm hero + the shared below-fold parts, for .ic (A, C) and .icd (D) */
+  :is(.ic, .icd) .lp7 .hero h1.h1-a { text-transform: none; font-stretch: 90%; font-size: clamp(37px, 5.5vw, 68px); letter-spacing: -.01em; line-height: 1.04; }
+  :is(.ic, .icd) .lp7 .hero h1 .price { color: var(--accent-dark, var(--cta)); white-space: nowrap; }
+  .icd .lp7 .hero h1 .price { color: var(--cta); }
+  :is(.ic, .icd) .lp7 .reg-line { font-family: var(--f-display); font-size: clamp(19px, 2.2vw, 24px); font-weight: 700; color: var(--on-navy-muted); margin-top: -8px; }
+  :is(.ic, .icd) .lp7 .reg-line s { text-decoration-color: var(--alert); text-decoration-thickness: 3px; }
+  :is(.ic, .icd) .lp7 .fold-line { font-size: 17px; font-weight: 700; color: var(--on-navy); line-height: 1.35; text-wrap: balance; }
+  :is(.ic, .icd) .lp7 .hero-cta { width: 100%; max-width: 460px; padding-block: 18px; }
+  :is(.ic, .icd) .lp7 .hook { font-family: var(--f-display); font-size: 15px; font-weight: 800; font-variant: small-caps; text-transform: lowercase; letter-spacing: .08em; color: var(--accent-dark, #F87171); line-height: 1.2; }
+  .icd .lp7 .hook { color: var(--cta); }
+  :is(.ic, .icd) .lp7 .bonus { font-size: 15px; line-height: 1.35; color: var(--on-navy); background: rgba(255,255,255,.08); border: 1.5px dashed var(--accent-dark, #F87171); border-radius: 10px; padding: 9px 12px; max-width: 460px; }
+  .icd .lp7 .bonus { border-color: var(--cta); }
+  :is(.ic, .icd) .lp7 .bonus b { color: var(--accent-dark, #F87171); font-weight: 900; letter-spacing: .04em; }
+  .icd .lp7 .bonus b { color: var(--cta); }
+  :is(.ic, .icd) .lp7 .g-line { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 700; color: var(--on-navy); line-height: 1.3; }
+  :is(.ic, .icd) .lp7 .g-line svg { flex: none; color: #4ADE80; }
+  :is(.ic, .icd) .lp7 .lp-cd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  :is(.ic, .icd) .lp7 .lp-cd-label { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--on-navy-muted); }
+  :is(.ic, .icd) .lp7 .lp-cd-boxes { display: flex; gap: 5px; }
+  :is(.ic, .icd) .lp7 .lp-cd-boxes > span { display: grid; justify-items: center; min-width: 40px; padding: 4px 4px 3px; border-radius: 6px; background: rgba(255,255,255,.12); line-height: 1; }
+  :is(.ic, .icd) .lp7 .lp-cd-boxes b { font-family: var(--f-display); font-size: 18px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+  :is(.ic, .icd) .lp7 .lp-cd-boxes small { font-size: 9px; font-weight: 600; color: var(--on-navy-muted); margin-top: 2px; }
+  :is(.ic, .icd) .lp7 .avatar-line { display: block; font-size: .8em; font-stretch: 100%; line-height: 1.12; margin-bottom: 12px; color: #FFFFFF; }
+  .icd .lp7 .avatar-line { color: var(--cta); }
+  @media (max-width: 480px) { :is(.ic, .icd) .lp7 .avatar-line { font-size: 22px; font-stretch: 90%; letter-spacing: -.005em; } }
+  :is(.ic, .icd) .lp7 .scarcity { font-size: 14px; font-weight: 700; color: var(--on-navy); line-height: 1.35; max-width: 460px; margin-top: -2px; }
+  :is(.ic, .icd) .lp7 .scarcity .num { color: var(--accent-dark, #F87171); font-size: 16px; }
+  .icd .lp7 .scarcity .num { color: var(--cta); }
+  :is(.ic, .icd) .lp7 .about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: center; max-width: 980px; margin: 0 auto; }
+  :is(.ic, .icd) .lp7 .about-grid img { width: 100%; height: auto; border-radius: 12px; display: block; }
+  :is(.ic, .icd) .lp7 .about-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  :is(.ic, .icd) .lp7 .about-facts li { display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 17px; }
+  :is(.ic, .icd) .lp7 .about-copy p { color: var(--muted); margin-top: 14px; }
+  @media (max-width: 720px) { :is(.ic, .icd) .lp7 .about-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+  :is(.ic, .icd) .lp7 .dyk-icon { color: var(--alert); display: block; }
+  :is(.ic, .icd) .lp7 .dyk-stat { display: block; font-family: var(--f-display); font-weight: 900; font-size: 34px; line-height: 1; color: var(--ink); }
+  :is(.ic, .icd) .lp7 .dyk-fact { font-size: 15px; line-height: 1.4; color: var(--muted); }
+  :is(.ic, .icd) .lp7 .dyk-end { background: var(--navy); color: var(--on-navy); border-radius: 12px; padding: 16px 18px; max-width: 760px; margin-inline: auto; }
+  :is(.ic, .icd) .lp7 .dyk-end s { color: var(--on-navy-muted); text-decoration-color: var(--alert); text-decoration-thickness: 3px; }
+  :is(.ic, .icd) .lp7 .dyk-price { color: var(--accent-dark, #F87171); }
+  .icd .lp7 .dyk-price { color: var(--cta); }
+  /* A only (Santino 12-05): hand-drawn marker under "{City} Homeowners" (an SVG path stretched per
+     line fragment, so a wrapped line gets its own stroke; no layout shift), green headline $49
+     (#22C55E: the deal line's #15803D is under 3:1 on this dark hero, the brighter shade of the same
+     green is 6.4:1+), the last CTA after the reviews wall, the sticky bar on wide screens too */
+  .ic .lp7 .lp-marker {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath fill='%23EF4444' d='M1 15.4C24 10.6 50 7.6 78 6.2C108 4.8 134 5.4 158 7.6C176 9.2 189 11.6 199 14.6C186 14.4 172 13.2 156 12.6C132 11.8 108 11.6 80 12.4C54 13.2 28 14.6 1 15.4Z'/%3E%3C/svg%3E") left 100% / 100% .46em no-repeat;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    padding: 0 .06em .46em; margin: 0 -.06em;
+    animation: lp-marker-draw .6s ease-out .2s both;
+  }
+  @keyframes lp-marker-draw { from { background-size: 0% .46em; } to { background-size: 100% .46em; } }
+  @media (prefers-reduced-motion: reduce) { .ic .lp7 .lp-marker { animation: none; } }
+  .ic .lp7 .hero h1 .price { color: #22C55E; }
+  /* A: room for the marker between a wrapped callout's two lines */
+  body.ic .lp7 .avatar-line { line-height: 1.62; margin-bottom: 8px; }
+  /* A (Santino 12-05): headline ~+20% below 768px (35px -> 42px), balanced so no word sits alone */
+  @media (max-width: 767px) { body.ic .lp7 .hero h1.h1-a { font-size: 42px; line-height: 1.02; text-wrap: balance; } }
+  /* A: a soft attention pulse on the claim buttons (hero, last CTA, sticky bar): red glow ring +
+     scale 1 -> 1.03 every 2s; paused on hover/focus; off under reduced motion */
+  @keyframes lp-pulse {
+    0% { transform: scale(1); box-shadow: 0 4px 0 var(--cta-edge), 0 0 0 0 rgba(220,38,38,.55); }
+    35% { transform: scale(1.03); box-shadow: 0 4px 0 var(--cta-edge), 0 0 0 12px rgba(220,38,38,0); }
+    70%, 100% { transform: scale(1); box-shadow: 0 4px 0 var(--cta-edge), 0 0 0 0 rgba(220,38,38,0); }
+  }
+  body.ic .lp7 .hero-cta, body.ic .lp-last-cta .icbtn, body.ic .mbar.lp-mbar .icbtn { animation: lp-pulse 2s ease-out infinite; }
+  body.ic .lp7 .hero-cta:is(:hover, :focus-visible), body.ic .lp-last-cta .icbtn:is(:hover, :focus-visible), body.ic .mbar.lp-mbar .icbtn:is(:hover, :focus-visible) { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { body.ic .lp7 .hero-cta, body.ic .lp-last-cta .icbtn, body.ic .mbar.lp-mbar .icbtn { animation: none; } }
+  .ic .lp-last-cta { background: var(--navy); color: #fff; text-align: center; padding: 34px 0 38px; }
+  .ic .lp-last-cta .wrap { display: grid; justify-items: center; gap: 14px; }
+  .ic .lp-last-line { font-family: var(--f-display); font-weight: 900; font-size: clamp(24px, 6vw, 34px); line-height: 1.1; margin: 0; color: #fff; }
+  .ic .lp-last-cta .icbtn { width: min(100%, 460px); }
+  .ic .lp-last-call { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  @media (min-width: 721px) {
+    body.ic .mbar.lp-mbar { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; position: fixed; z-index: 45; left: 50%; bottom: 14px; width: min(560px, calc(100% - 32px)); transform: translateX(-50%); padding: 10px; border-radius: 14px; background: var(--navy); box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .25s ease; }
+    body.ic .mbar.lp-mbar.away { transform: translate(-50%, 160%); }
+    html.quiz-open body.ic .mbar.lp-mbar { display: none; }
+    body.ic .mbar.lp-mbar .call { display: grid; place-items: center; width: 54px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.3); color: #fff; }
+    body.ic .mbar.lp-mbar .icbtn { font-size: 18px; padding: 14px 12px; }
+    body.ic footer { padding-bottom: 100px; }
+  }
+  /* A only (body .ic): roomier hero, tighter holiday-deal section, green $49 + Save chip */
+  .ic .lp7 .avatar-line { margin-bottom: 20px; }
+  .ic .lp7 .hero-cta { margin-top: 14px; }
+  .ic .lp7 .dyk { padding-bottom: 28px; }
+  .ic .lp7 .deal { padding-top: 28px; }
+  .ic .lp7 .inv-now { color: #15803D; }
+  body.ic .lp7 .save-a { background: #15803D; color: #FFFFFF; }
+  .ic .lp7 .inv-fine { text-align: center; font-size: 13px; color: var(--muted); margin-top: 10px; }
+  body.ic .lp7 .inv-row-cam { grid-template-columns: 24px minmax(0,1fr) 84px; }
+  .ic .lp7 .inv-cam { width: 84px; height: 64px; object-fit: cover; border-radius: 8px; display: block; }
+  .ic .lp7 .page-sources { font-size: 11px; color: var(--muted); margin-top: 8px; }
+  :is(.ic, .icd) .lp7 .dyk-sources { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 14px; }
+  :is(.ic, .icd) .lp7 .inv-bonus { background: #FFF8E1; }
+  :is(.ic, .icd) .lp7 .g-big .seal { width: 190px; height: 190px; }
+  :is(.ic, .icd) .lp7 .dyk-list { list-style: none; margin: 0 auto; padding: 0; max-width: 760px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+  :is(.ic, .icd) .lp7 .dyk-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 6px; justify-items: start; }
+  :is(.ic, .icd) .lp7 .dyk-end { text-align: center; font-family: var(--f-display); font-weight: 900; font-size: 24px; margin-top: 24px; }
+  :is(.ic, .icd) .lp7 .ba-after-quiz { padding-block: 8px 0; }
+  :is(.ic, .icd) .lp7 .ba-after-quiz .lp-ba-note { color: var(--muted); }
+  :is(.ic, .icd) .lp7 .hero-rating { font-size: 15px; font-weight: 700; color: var(--on-navy); margin-top: -2px; }
+  /* sticky bottom CTA (round 14): big claim button + a small phone icon button */
+  @media (max-width: 720px) {
+    body:is(.ic, .icd) .mbar.lp-mbar { grid-template-columns: minmax(0,1fr) auto; }
+    body:is(.ic, .icd) .mbar.lp-mbar .call { width: 52px; padding: 0; color: #fff; }
+    body:is(.ic, .icd) .mbar.lp-mbar .icbtn { font-size: 17px; padding: 14px 10px; }
+    html.quiz-open body .mbar.lp-mbar { display: none; }
+    body:is(.ic, .icd) { padding-bottom: 0; }
+    body:is(.ic, .icd) footer { padding-bottom: 104px; }
+  }
+  :is(.ic, .icd) .lp7 .hero-rating .star { color: #F5A400; }
+  :is(.ic, .icd) .lp7 .offer .today { background: #E7F5EC; color: var(--ok); }
+  :is(.ic, .icd) .lp7 .sec-sub { color: var(--muted); font-size: 17px; margin-top: 10px; }
+  :is(.ic, .icd) .lp7 .inv-head { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 18px 20px; border-bottom: 1px solid var(--line); font-family: var(--f-display); flex-wrap: wrap; }
+  :is(.ic, .icd) .lp7 .inv-now { font-size: 54px; font-weight: 900; line-height: 1; }
+  :is(.ic, .icd) .lp7 .inv-was { font-size: 26px; font-weight: 700; color: var(--muted); text-decoration-color: var(--alert); text-decoration-thickness: 3px; }
+  :is(.ic, .icd) .lp7 .save-a { background: #FACC15; color: #111827; font-weight: 900; font-size: 20px; padding: 5px 11px; border-radius: 8px; transform: rotate(-4deg); }
+  :is(.ic, .icd) .lp7 .inv-row-2 { grid-template-columns: 24px minmax(0,1fr); }
+  :is(.ic, .icd) .lp7 .proof-item b [data-city] { display: inline; color: inherit; font-size: inherit; line-height: inherit; }
+  :is(.ic, .icd) .lp7 .proof-item span a { color: inherit; font-weight: 700; }
+  :is(.ic, .icd) .lp7 .guarantee p + p { margin-top: -6px; }
+  :is(.ic, .icd) .lp7 .tech-cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; max-width: 980px; margin: 0 auto; }
+  :is(.ic, .icd) .lp7 .tech-card { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; }
+  :is(.ic, .icd) .lp7 .tech-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+  :is(.ic, .icd) .lp7 .tech-card figcaption { padding: 18px 20px 20px; display: grid; gap: 6px; text-align: center; }
+  :is(.ic, .icd) .lp7 .tech-card b { font-family: var(--f-display); font-size: 21px; font-stretch: 88%; text-transform: uppercase; }
+  :is(.ic, .icd) .lp7 .tech-card span { color: var(--muted); font-size: 15px; }
+  :is(.ic, .icd) .lp7 .who .avatar { display: grid; color: var(--on-navy); font-size: 14px; }
+  :is(.ic, .icd) .lp7 .final-sub { color: var(--muted); font-weight: 600; margin-top: -8px; }
+  :is(.ic, .icd) .lp7 .ic-terms { color: var(--muted); font-size: 13px; text-align: center; padding-block: 0 26px; }
+  @media (max-width: 960px) {
+    :is(.ic, .icd) .lp7 .hero .wrap { padding-block: 24px 22px; }
+    :is(.ic, .icd) .lp7 .hero-copy { gap: 10px; }
+    :is(.ic, .icd) .lp7 .bonus { text-align: left; }
+    :is(.ic, .icd) .lp7 .reg-line { margin-top: -6px; }
+    :is(.ic, .icd) .lp7 .lp-ba { max-width: none; }
+    :is(.ic, .icd) .lp7 .hero-cta { justify-self: stretch; max-width: none; }
+  }
+  @media (max-width: 720px) {
+    :is(.ic, .icd) .lp7 .dyk-list { grid-template-columns: minmax(0,1fr); }
+    :is(.ic, .icd) .lp7 .dyk-end { font-size: 21px; }
+    :is(.ic, .icd) .lp7 .hook { font-size: 14px; }
+    :is(.ic, .icd) .lp7 .hero h1.h1-a { font-size: 35px; }
+    :is(.ic, .icd) .lp7 .lp-cd { gap: 8px; }
+    :is(.ic, .icd) .lp7 .fold-line { font-size: 16px; }
+    body:is(.ic, .icd) footer { padding-bottom: 96px; }
+  }
+</style>
+</MetaLpShell>

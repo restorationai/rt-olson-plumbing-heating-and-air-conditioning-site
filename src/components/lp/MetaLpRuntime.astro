@@ -1,0 +1,302 @@
+---
+/*
+ * MetaLpRuntime: what every version of the Meta $49 drain page runs (Santino 11-29,
+ * round 7 12-04):
+ *  - the 5-step quiz every CTA opens ([data-open-quiz]): problem, where, how soon,
+ *    ZIP -> "We serve {City}", name + phone + the consent line verbatim, then the
+ *    lead (window.metaLead), the thank-you screen + water heater add-on. An overlay
+ *    on A, C and D; INLINE on B (inline prop: the quiz sits right under B's
+ *    headline + button, and every CTA scrolls to it);
+ *  - the WEEKLY countdown (round 13): the red digit tiles [data-cdt] in the sticky bar count to this
+ *    Sunday 11:59:59 PM Pacific (DEAL_WEEK) and rolls to next Sunday each week;
+ *  - weekly spots: LIVE = /api/lp-claims?window=week, shown only with confirmed capacity;
+ *    the STAGING-ONLY demo counter is the bundled script below (src/lib/lpDemo.ts guard);
+ *  - the REAL claims count (/api/lp-claims), fetched only when a page carries a
+ *    [data-claimed-*] line or [data-spots*] counter. Spots show ONLY with Bob's
+ *    confirmed capacity, on every host (no staging placeholder, Santino 12-04).
+ * Kept outside the .icx wrapper so the Ironclad element styles never touch it.
+ */
+import { brand } from "~/lib/brand";
+import { META_LP, OFFER_FLAGS } from "~/data/meta-lp";
+import areas from "~/data/meta-lp-areas.json";
+import { Phone, X, ChevronLeft, ShieldCheck } from "@lucide/astro";
+
+interface Props { inline?: boolean }
+const { inline = false } = Astro.props;
+
+const { phone: META_PHONE, phoneRaw: META_PHONE_RAW, cta: CTA, price: PRICE } = META_LP;
+const RED = "#dc2626";
+const G = OFFER_FLAGS.guarantee;
+const gAttrs = G.confirmed ? {} : { "data-unconfirmed": "guarantee" };
+const gHide = G.confirmed ? "" : " hidden";
+const spots = OFFER_FLAGS.spots;
+const consent =
+  "By submitting, you agree that RT Olson Plumbing, Heating and Air Conditioning may call and text you at the number you gave about your request, including automated and AI calls and texts. Message frequency varies. Msg and data rates may apply. Reply STOP to opt out, HELP for help. See our ";
+const steps = [
+  { key: "problem", q: "What's going on with your drain?", a: ["Slow drain", "Fully clogged", "Backing up", "More than one drain"] },
+  { key: "where", q: "Where is it?", a: ["Kitchen", "Bathroom sink", "Tub or shower", "Toilet", "Not sure"] },
+  { key: "when", q: "How soon do you need it?", a: ["Today", "This week", "Just checking prices"] },
+];
+const answerBtn = "w-full text-left rounded-xl border-2 border-gray-200 bg-white px-4 py-4 text-lg font-bold text-gray-900 hover:border-red-500 focus:border-red-600 focus:outline-none flex items-center justify-between";
+const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px-4 py-3.5 text-lg text-gray-900 placeholder-gray-400 focus:border-gray-900 focus:outline-none";
+---
+
+  <div id="claim" data-quiz-overlay data-inline={inline ? "" : undefined}
+    class={inline ? "bg-gray-100 px-3 py-5 md:py-10 scroll-mt-[48px]" : "hidden fixed inset-0 z-[60] bg-gray-950/70 md:p-6 items-center justify-center"}
+    role={inline ? "region" : "dialog"} aria-modal={inline ? undefined : "true"} aria-label={CTA}>
+    <div class={inline ? "relative bg-white mx-auto w-full max-w-lg rounded-2xl shadow-lg p-5 pt-4 md:p-7" : "relative bg-white w-full h-full md:h-auto md:max-h-[92vh] md:max-w-lg md:rounded-2xl overflow-y-auto p-5 pt-4 md:p-7"} data-quiz>
+      <div class="flex items-center justify-between mb-2">
+        <button type="button" data-back class="invisible inline-flex items-center gap-0.5 text-gray-500 bg-transparent border-0 p-1 font-bold uppercase tracking-wide text-xs cursor-pointer"><ChevronLeft size={14} /> Back</button>
+        <span class="text-xs font-bold uppercase tracking-wide text-gray-500" data-step-label>Step 1 of 5</span>
+        <button type="button" data-close aria-label="Close" class={`bg-transparent border-0 p-1 text-gray-500 cursor-pointer${inline ? " invisible" : ""}`}><X size={24} /></button>
+      </div>
+      <div class="h-2.5 rounded-full bg-gray-200 overflow-hidden mb-5" data-progress-wrap><div data-bar class="h-full rounded-full transition-all duration-300" style={`width:20%;background:${RED}`}></div></div>
+
+      {steps.map((s, i) => (
+        <div data-step={i + 1} class={i === 0 ? "" : "hidden"}>
+          <h2 class="text-2xl font-black mt-0 mb-4 text-gray-900">{s.q}</h2>
+          <div class="grid gap-2.5">
+            {s.a.map((a) => (
+              <button type="button" class={answerBtn} data-answer={s.key} data-value={a}>{a}<span class="text-gray-400 text-xl" aria-hidden="true">›</span></button>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <div data-step="4" class="hidden">
+        <h2 class="text-2xl font-black mt-0 mb-1 text-gray-900">What's your ZIP code?</h2>
+        <p class="text-gray-600 mt-0 mb-4">So we can check that we serve your home.</p>
+        <form data-zip-form class="grid gap-3" novalidate>
+          <input type="text" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="92883" class={inputCls} aria-label="ZIP code" />
+          <div data-zip-result class="hidden"></div>
+          <button type="submit" data-zip-btn class="w-full rounded-lg px-6 py-4 text-lg font-black text-white" style={`background:${RED}`}>Check my ZIP</button>
+        </form>
+      </div>
+
+      <div data-step="5" class="hidden">
+        <div class="rounded-xl bg-green-50 border-2 border-green-400 px-4 py-3 mb-4 text-center">
+          <p class="m-0 text-2xl font-black text-green-800">✓ We serve <span data-served-town></span></p>
+        </div>
+        {G.on && (
+          <div {...gAttrs} class={`flex items-center gap-3 rounded-xl border-2 border-gray-200 px-4 py-3 mb-4${gHide}`}>
+            <ShieldCheck size={30} stroke-width={2.2} class="shrink-0 text-green-600" />
+            <div><p class="m-0 font-black leading-tight">{G.headline}</p><p class="m-0 text-sm text-gray-600">{G.line}</p></div>
+          </div>
+        )}
+        <h2 class="text-xl font-black mt-0 mb-3 text-gray-900">Where should we call or text you to pick your time?</h2>
+        <form data-lead-form class="grid gap-3" novalidate>
+          <label class="grid gap-1 text-sm font-bold text-gray-700">Your name
+            <input type="text" name="name" autocomplete="name" maxlength="120" placeholder="First and last name" class={inputCls} />
+          </label>
+          <label class="grid gap-1 text-sm font-bold text-gray-700">Your mobile number
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="(951) 555-0123" class={inputCls} />
+          </label>
+          <div class="absolute -left-[9999px] top-auto w-px h-px overflow-hidden" aria-hidden="true">
+            <label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <p class="text-[11px] leading-snug text-gray-500 m-0">{consent}<a href="/privacy/" class="underline text-gray-600">Privacy Policy</a>.</p>
+          <button type="submit" class="w-full rounded-lg px-6 py-4 text-lg font-black text-white shadow-lg disabled:opacity-60" style={`background:${RED}`}>{CTA}</button>
+          <p data-lead-status class="hidden m-0 rounded-md px-3 py-2 text-sm font-medium bg-red-50 text-red-700 border border-red-200" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div data-step="6" class="hidden">
+        <p class="text-2xl font-black text-gray-900 mt-0 mb-1" data-thanks-title>Your $49 drain cleaning is claimed!</p>
+        <p class="text-gray-700 mt-0 mb-3">Here is what happens next:</p>
+        <ol class="list-none p-0 m-0 mb-4 grid gap-2.5">
+          <li class="flex gap-3 items-start"><span class="w-7 h-7 shrink-0 rounded-full text-white font-black flex items-center justify-center text-sm" style={`background:${RED}`}>1</span><span>We call or text you within minutes to pick a time.</span></li>
+          <li class="flex gap-3 items-start"><span class="w-7 h-7 shrink-0 rounded-full text-white font-black flex items-center justify-center text-sm" style={`background:${RED}`}>2</span><span>A local RT Olson plumber clears your drain, tests the flow with you and texts you the camera video of your pipe.</span></li>
+          <li class="flex gap-3 items-start"><span class="w-7 h-7 shrink-0 rounded-full text-white font-black flex items-center justify-center text-sm" style={`background:${RED}`}>3</span><span>Your tech shows you what caused it. Any extra work is priced before it starts.</span></li>
+        </ol>
+        <div class="rounded-xl bg-amber-50 border-2 border-dashed border-amber-400 p-4 mb-4" data-addon>
+          <p class="font-black text-gray-900 mt-0 mb-2">Want us to also check your water heater while we're there?</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-addon-answer="yes" class="rounded-lg border-2 border-gray-900 bg-gray-900 text-white font-bold py-3 text-lg">Yes</button>
+            <button type="button" data-addon-answer="no" class="rounded-lg border-2 border-gray-300 bg-white text-gray-900 font-bold py-3 text-lg">No thanks</button>
+          </div>
+        </div>
+        <p class="text-gray-700 mt-0 mb-2 text-center">Want it sooner? Call us now:</p>
+        <a href={`tel:${META_PHONE_RAW}`} class="w-full inline-flex items-center justify-center gap-2 rounded-lg text-white font-bold text-lg px-6 py-4 no-underline" style={`background:${RED}`}><Phone size={20} stroke-width={2.5} /> Call {META_PHONE}</a>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ ZIPS: areas.zips, MAIN_PHONE: brand.phone, MAIN_PHONE_RAW: brand.phoneRaw, META_PHONE, CAPACITY: spots.capacity, CAPACITY_CONFIRMED: spots.capacityConfirmed && spots.capacity > 0, PRICE, OFFER_NOTE: `+ FREE camera inspection (video texted to the customer) + ${G.headline}` }}>
+    (function () {
+      var CITY = (document.querySelector('meta[name="lp-city"]') || {}).content || "Corona";
+      var STAGING = /\.pages\.dev$/.test(location.hostname) || location.hostname === "localhost";
+
+      function each(sel, fn) { document.querySelectorAll(sel).forEach(fn); }
+
+      // ---- the weekly countdown (round 12): to this Sunday 11:59:59 PM Pacific, then the next
+      function two(n) { return (n < 10 ? "0" : "") + n; }
+      function cd() {
+        var o = {};
+        new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" })
+          .formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+        var dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday);
+        var sod = (+o.hour) * 3600 + (+o.minute) * 60 + (+o.second);
+        var left = (dow === 0 ? 0 : (7 - dow) * 86400) + (86399 - sod);
+        var d = Math.floor(left / 86400), t = two(Math.floor(left % 86400 / 3600)) + ":" + two(Math.floor(left % 3600 / 60)) + ":" + two(left % 60);
+        var v = { d: two(Math.min(d, 99)), h: two(Math.floor(left % 86400 / 3600)), m: two(Math.floor(left % 3600 / 60)), s: two(left % 60) };
+        each("[data-cdt]", function (el) { var k = el.getAttribute("data-cdt"); el.textContent = v[k.charAt(0)].charAt(+k.charAt(1)); });
+        each("[data-cd-days]", function (el) { el.style.display = d > 0 ? "" : "none"; });
+      }
+      try { cd(); setInterval(cd, 1000); } catch (e) {}
+
+      // ---- real claims this month (count only); counters hide when it can't be read
+      function show(el) { el.classList.remove("hidden"); el.style.removeProperty("display"); }
+      function showClaims(n) {
+        if (typeof n !== "number" || n < 0) return;   // unreadable count: every counter stays hidden
+        if (n >= 1) {
+          each("[data-claimed-n]", function (el) { el.textContent = String(n); });
+          each("[data-claimed-noun]", function (el) { el.textContent = n === 1 ? "customer" : "customers"; });
+          each("[data-claimed-line]", show);
+        }
+        if (!CAPACITY_CONFIRMED) return;       // no confirmed capacity = no spots counter, on any host
+        if (document.documentElement.hasAttribute("data-demo-spots")) return;   // staging demo owns it
+        var left = CAPACITY - n;
+        if (left < 1) return;
+        each("[data-spots-left]", function (el) { el.textContent = String(left); });
+        each("[data-spots-bar]", function (el) { el.style.width = Math.max(4, left / CAPACITY * 100) + "%"; });
+        each("[data-spots]", show);
+        each("[data-spots-alt]", function (el) { el.style.display = "none"; });
+      }
+      var preview = STAGING ? Number(new URLSearchParams(location.search).get("preview_claims") || "") : 0;
+      // demo spots (staging only) own the counter when on; the live count never mixes in
+      var wantsClaims = !document.documentElement.hasAttribute("data-demo-spots") && document.querySelector("[data-claimed-line],[data-spots]");
+      if (!wantsClaims) {}
+      else if (preview > 0) showClaims(preview);       // staging design preview only, never on the real domain
+      else fetch("/api/lp-claims?window=week").then(function (r) { return r.json(); }).then(function (j) { showClaims(j && j.count); }).catch(function () {});
+
+      // ---- the quiz, opened in place from every CTA
+      var overlay = document.querySelector("[data-quiz-overlay]"), quiz = overlay.querySelector("[data-quiz]");
+      var INLINE = overlay.hasAttribute("data-inline");
+      var TOTAL = 5, step = 1, answers = {}, zip = "", town = "", done = false;
+      var bar = quiz.querySelector("[data-bar]"), label = quiz.querySelector("[data-step-label]");
+      var back = quiz.querySelector("[data-back]"), progress = quiz.querySelector("[data-progress-wrap]");
+      function go(n) {
+        step = n;
+        quiz.querySelectorAll("[data-step]").forEach(function (el) { el.classList.toggle("hidden", Number(el.getAttribute("data-step")) !== n); });
+        var end = n > TOTAL;
+        progress.classList.toggle("hidden", end); label.classList.toggle("invisible", end);
+        if (!end) { bar.style.width = (n / TOTAL * 100) + "%"; label.textContent = "Step " + n + " of " + TOTAL; }
+        back.classList.toggle("invisible", n === 1 || end);
+        quiz.scrollTop = 0;
+        if (INLINE && quiz.getBoundingClientRect().top < 0) quiz.scrollIntoView({ block: "start" });
+        var f = quiz.querySelector('[data-step="' + n + '"] input:not([tabindex])');
+        if (f && n >= 4) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 60);
+      }
+      function open(e) {
+        if (e) e.preventDefault();
+        if (INLINE) {                       // B: the quiz is already on the page, right under the hero
+          if (!done && step > TOTAL) go(1);
+          overlay.scrollIntoView({ behavior: "smooth", block: "start" });
+          var first = quiz.querySelector('[data-step="' + step + '"] button, [data-step="' + step + '"] input:not([tabindex])');
+          if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (x) {} }, 400);
+          return;
+        }
+        overlay.classList.remove("hidden"); overlay.classList.add("flex");
+        document.documentElement.style.overflow = "hidden";
+        document.documentElement.classList.add("quiz-open");   // the sticky bottom bar hides
+        if (!done && step > TOTAL) go(1);
+      }
+      function close() { if (INLINE) return; overlay.classList.remove("flex"); overlay.classList.add("hidden"); document.documentElement.style.overflow = ""; document.documentElement.classList.remove("quiz-open"); }
+      document.querySelectorAll("[data-open-quiz]").forEach(function (a) { a.addEventListener("click", open); });
+      quiz.querySelector("[data-close]").addEventListener("click", close);
+      overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+      quiz.querySelectorAll("[data-answer]").forEach(function (b) {
+        b.addEventListener("click", function () { answers[b.getAttribute("data-answer")] = b.getAttribute("data-value"); go(step + 1); });
+      });
+      back.addEventListener("click", function () { if (step > 1 && step <= TOTAL) go(step - 1); });
+
+      // step 4: ZIP against his real service area -> "We serve {City}"
+      var zf = quiz.querySelector("[data-zip-form]"), zr = quiz.querySelector("[data-zip-result]");
+      zf.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var z = String(zf.elements.namedItem("zip").value || "").replace(/\D/g, "").slice(0, 5);
+        zr.classList.remove("hidden");
+        if (z.length !== 5) {
+          zr.className = "rounded-md px-3 py-2 text-sm font-medium bg-red-50 text-red-700 border border-red-200";
+          zr.textContent = "Please enter your 5-digit ZIP code.";
+          return;
+        }
+        var towns = ZIPS[z];
+        if (towns && towns.length) {
+          zip = z; town = towns.indexOf(CITY) !== -1 ? CITY : towns[0];
+          quiz.querySelector("[data-served-town]").textContent = town;
+          zr.classList.add("hidden");
+          go(5);
+        } else {
+          zr.className = "rounded-md px-3 py-3 text-sm bg-gray-50 text-gray-800 border border-gray-300";
+          zr.innerHTML = "Sorry, " + z + " is outside the area we cover, so we can't offer the $49 visit there. " +
+            "If you think we might still reach you, call our main line at " +
+            '<a href="tel:' + MAIN_PHONE_RAW + '" class="font-bold">' + MAIN_PHONE + "</a>.";
+        }
+      });
+
+      // step 5: name + phone, then the lead
+      var lf = quiz.querySelector("[data-lead-form]"), ls = quiz.querySelector("[data-lead-status]");
+      var lbtn = lf.querySelector('button[type="submit"]'), LABEL = lbtn.textContent, submissionId = "";
+      function err(m) { ls.textContent = m; ls.classList.remove("hidden"); }
+      lf.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = String(lf.elements.namedItem("name").value || "").trim();
+        var phone = String(lf.elements.namedItem("phone").value || "").trim();
+        if (!name || phone.replace(/\D/g, "").length < 10) { err("Please add your name and a 10-digit phone number."); return; }
+        if (!window.metaLead) { err("Something went wrong. Please call " + META_PHONE + " and we will get you scheduled right away."); return; }
+        var d = window.metaLead.base();
+        d.name = name; d.phone = phone; d.city = zip; d.zip = zip;
+        d.company_website = String(lf.elements.namedItem("company_website").value || "");
+        d.quiz = "problem:" + (answers.problem || "") + "; where:" + (answers.where || "") + "; when:" + (answers.when || "") +
+          "; town:" + town + "; city_shown:" + CITY;
+        d.description = "Quiz answers\nWhat's going on? " + (answers.problem || "-") +
+          "\nWhere? " + (answers.where || "-") + "\nHow soon? " + (answers.when || "-") +
+          "\nZIP " + zip + " (" + town + ")" +
+          "\n\nOffer: $" + PRICE + " drain cleaning " + OFFER_NOTE + " (Meta ad page, variant " + d.variant + ", " + d.landing_page + ").";
+        d.offer = PRICE + "-drain";
+        lbtn.disabled = true; lbtn.textContent = "Sending...";
+        window.metaLead.send(d).then(function (res) {
+          if (!res) { err("Something went wrong. Please call " + META_PHONE + " and we will get you scheduled right away."); return; }
+          submissionId = res.submission_id || ""; done = true;
+          window.metaLead.lead(d.meta_event_id, PRICE);
+          quiz.querySelector("[data-thanks-title]").textContent = "You're all set, " + name.split(" ")[0] + "! Your $" + PRICE + " drain cleaning is claimed.";
+          go(6);
+        }).finally(function () { lbtn.disabled = false; lbtn.textContent = LABEL; });
+      });
+
+      // thank-you: the water heater add-on, saved on the lead
+      quiz.querySelectorAll("[data-addon-answer]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var ans = b.getAttribute("data-addon-answer"), box = quiz.querySelector("[data-addon]");
+          box.innerHTML = '<p class="font-bold text-gray-900 m-0">' +
+            (ans === "yes" ? "Got it. Your tech will check your water heater too." : "No problem. Your tech will focus on your drain.") + "</p>";
+          if (!submissionId) return;
+          fetch("/api/estimate", { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ addon_for: submissionId, addon_water_heater: ans }) }).catch(function () {});
+        });
+      });
+    })();
+  </script>
+
+  <script>
+    // !!! DEMO, STAGING ONLY, NEVER SHIP. Live uses /api/lp-claims?window=week. !!!
+    // Santino 12-05: a fake weekly "{left} of 25" for presenting to Bob. lpDemo.demoSpotsOn
+    // refuses every host but "staging.<project>.pages.dev" (production pages.dev and the
+    // client's domain included), whatever STAGING_DEMO.demoSpots says.
+    import { demoSpotsOn, demoStart } from "~/lib/lpDemo";
+    import { STAGING_DEMO, OFFER_FLAGS } from "~/data/meta-lp";
+    if (demoSpotsOn(location.hostname, STAGING_DEMO.demoSpots, location.search)) {
+      document.documentElement.setAttribute("data-demo-spots", "");
+      const limit = OFFER_FLAGS.spots.capacity;
+      let left = demoStart(limit, Math.random());
+      const paint = () => {
+        document.querySelectorAll<HTMLElement>("[data-spots-left]").forEach((el) => { el.textContent = String(left); });
+        document.querySelectorAll<HTMLElement>("[data-spots]").forEach((el) => { el.classList.remove("hidden"); el.style.removeProperty("display"); });
+      };
+      paint();
+      const tick = () => { if (left > 3) { left -= 1; paint(); setTimeout(tick, 45000 + Math.random() * 45000); } };
+      setTimeout(tick, 40000 + Math.random() * 30000);
+    }
+  </script>
