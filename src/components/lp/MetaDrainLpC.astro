@@ -36,8 +36,7 @@ import { META_LP, OFFER_FLAGS } from "~/data/meta-lp";
 import MetaLpShell from "~/components/lp/MetaLpShell.astro";
 import MetaLpRuntime from "~/components/lp/MetaLpRuntime.astro";
 import MetaBeforeAfter from "~/components/lp/MetaBeforeAfter.astro";
-import MetaTrustRow from "~/components/lp/MetaTrustRow.astro";
-import { DID_YOU_KNOW, DID_YOU_KNOW_SOURCES, BONUSES, STAGING_DEMO } from "~/data/meta-lp";
+import { DID_YOU_KNOW, DID_YOU_KNOW_SOURCES, BONUSES } from "~/data/meta-lp";
 import { combinedGoogleRating } from "~/lib/gbpCombined";
 
 interface Props {
@@ -116,10 +115,9 @@ const dykIcons: Record<string, string> = {
         <h1 class="h1-a"><span class="avatar-line"><span data-city-avatar>{avatarDefault}</span> Homeowners:</span> Get Your Drain Cleaned for Just <span class="price">${PRICE}</span></h1>
         {regular > 0 && <p class="reg-line" aria-label={`Regular price $${regular}`}>reg. <s>${regular}</s></p>}
         <a class="icbtn hero-cta" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
+        <p class="hero-rating" aria-label={`Rated ${gr.avg} out of 5 from ${gr.total} Google reviews`}>{gr.avg}<span class="star">★</span> from {gr.total} Google reviews</p>
         <p class="scarcity" data-spots style="display:none">{spotsPre}<span class="num" data-spots-left></span>{spotsPost}</p>
         {!quizInline && <MetaBeforeAfter />}
-        {!quizInline && <MetaTrustRow />}
-        {quizInline && <p class="hero-rating" aria-label={`Rated ${gr.avg} out of 5 from ${gr.total} Google reviews`}>{gr.avg}<span class="star">★</span> · {gr.total} Google reviews</p>}
       </div>
 
       <aside class="offer" aria-label="The $49 drain cleaning offer">
@@ -145,7 +143,7 @@ const dykIcons: Record<string, string> = {
 {quizInline && <MetaLpRuntime inline />}
 {quizInline && <Fragment set:html={`<div class="icdx lp7">`} />}
   {quizInline && (
-    <section class="block ba-after-quiz"><div class="wrap" style="display:grid;justify-items:center;gap:12px"><MetaBeforeAfter /><MetaTrustRow /></div></section>
+    <section class="block ba-after-quiz"><div class="wrap" style="display:grid;justify-items:center;gap:12px"><MetaBeforeAfter /></div></section>
   )}
 
   <section class="block dyk">
@@ -228,7 +226,6 @@ const dykIcons: Record<string, string> = {
             <li><Fragment set:html={greenCheck(22)} />Serving Corona since {SINCE}</li>
             {license && <li><Fragment set:html={greenCheck(22)} />Licensed plumbers · CA #{license}</li>}
             {customersServed && <li><Fragment set:html={greenCheck(22)} />{customersServed}+ happy customers</li>}
-            {!customersServed && STAGING_DEMO.customersServed && <li data-staging-only style="display:none"><Fragment set:html={greenCheck(22)} />{STAGING_DEMO.customersServed}+ happy customers</li>}
           </ul>
         </div>
       </div>
@@ -299,26 +296,36 @@ const dykIcons: Record<string, string> = {
   </div>
 </div>
 
-<div class="mbar" data-mbar>
-  <a class="call" href={`tel:${phoneRaw}`}>Call</a>
+{/* sticky bottom CTA bar, mobile (round 14): shows once the hero button is off screen; hidden
+    while the quiz modal is open (html.quiz-open) and, on B, while the inline quiz is in view */}
+<div class="mbar lp-mbar" data-mbar>
   <a class="icbtn" href="#claim" data-open-quiz>{CTA}</a>
+  <a class="call" href={`tel:${phoneRaw}`} aria-label={`Call ${phone}`}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z" fill="currentColor"/></svg></a>
 </div>
 
 {!quizInline && <MetaLpRuntime />}
 
 <script is:inline>
   (function () {
-    // the mobile sticky bar shows only after the hero (and its CTA) leaves the screen
-    var mbar = document.querySelector("[data-mbar]"), hero = document.querySelector("[data-hero]");
-    if (!mbar || !hero || !("IntersectionObserver" in window)) return;
+    // the mobile sticky bar shows only after the hero button leaves the screen, and (B) never
+    // while the inline quiz is on screen, so it can't cover the quiz inputs
+    var mbar = document.querySelector("[data-mbar]"), btn = document.querySelector("[data-hero] .hero-cta");
+    var quiz = document.querySelector("[data-quiz-overlay][data-inline]");
+    if (!mbar || !btn || !("IntersectionObserver" in window)) return;
+    var seen = new Map();
     mbar.classList.add("away");
-    new IntersectionObserver(function (e) { mbar.classList.toggle("away", e[0].isIntersecting); }, { threshold: 0.05 }).observe(hero);
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen.set(e.target, e.isIntersecting); });
+      var any = false; seen.forEach(function (v) { if (v) any = true; });
+      mbar.classList.toggle("away", any);
+    }, { threshold: 0 });
+    io.observe(btn); if (quiz) io.observe(quiz);
   })();
 </script>
 
 <style is:global>
   /* round 7 (Santino 12-04): the calm hero + the shared below-fold parts, for .ic (A, C) and .icd (D) */
-  :is(.ic, .icd) .lp7 .hero h1.h1-a { text-transform: none; font-stretch: 90%; font-size: clamp(34px, 5vw, 62px); letter-spacing: -.01em; line-height: 1.04; }
+  :is(.ic, .icd) .lp7 .hero h1.h1-a { text-transform: none; font-stretch: 90%; font-size: clamp(37px, 5.5vw, 68px); letter-spacing: -.01em; line-height: 1.04; }
   :is(.ic, .icd) .lp7 .hero h1 .price { color: var(--accent-dark, var(--cta)); white-space: nowrap; }
   .icd .lp7 .hero h1 .price { color: var(--cta); }
   :is(.ic, .icd) .lp7 .reg-line { font-family: var(--f-display); font-size: clamp(19px, 2.2vw, 24px); font-weight: 700; color: var(--on-navy-muted); margin-top: -8px; }
@@ -366,7 +373,16 @@ const dykIcons: Record<string, string> = {
   :is(.ic, .icd) .lp7 .dyk-end { text-align: center; font-family: var(--f-display); font-weight: 900; font-size: 24px; margin-top: 24px; }
   :is(.ic, .icd) .lp7 .ba-after-quiz { padding-block: 8px 0; }
   :is(.ic, .icd) .lp7 .ba-after-quiz .lp-ba-note { color: var(--muted); }
-  :is(.ic, .icd) .lp7 .hero-rating { font-size: 14px; font-weight: 700; color: var(--on-navy); margin-top: -4px; }
+  :is(.ic, .icd) .lp7 .hero-rating { font-size: 15px; font-weight: 700; color: var(--on-navy); margin-top: -2px; }
+  /* sticky bottom CTA (round 14): big claim button + a small phone icon button */
+  @media (max-width: 720px) {
+    body:is(.ic, .icd) .mbar.lp-mbar { grid-template-columns: minmax(0,1fr) auto; }
+    body:is(.ic, .icd) .mbar.lp-mbar .call { width: 52px; padding: 0; color: #fff; }
+    body:is(.ic, .icd) .mbar.lp-mbar .icbtn { font-size: 17px; padding: 14px 10px; }
+    html.quiz-open body .mbar.lp-mbar { display: none; }
+    body:is(.ic, .icd) { padding-bottom: 0; }
+    body:is(.ic, .icd) footer { padding-bottom: 104px; }
+  }
   :is(.ic, .icd) .lp7 .hero-rating .star { color: #F5A400; }
   :is(.ic, .icd) .lp7 .offer .today { background: #E7F5EC; color: var(--ok); }
   :is(.ic, .icd) .lp7 .sec-sub { color: var(--muted); font-size: 17px; margin-top: 10px; }
@@ -388,7 +404,7 @@ const dykIcons: Record<string, string> = {
   :is(.ic, .icd) .lp7 .final-sub { color: var(--muted); font-weight: 600; margin-top: -8px; }
   :is(.ic, .icd) .lp7 .ic-terms { color: var(--muted); font-size: 13px; text-align: center; padding-block: 0 26px; }
   @media (max-width: 960px) {
-    :is(.ic, .icd) .lp7 .hero .wrap { padding-block: 14px 22px; }
+    :is(.ic, .icd) .lp7 .hero .wrap { padding-block: 24px 22px; }
     :is(.ic, .icd) .lp7 .hero-copy { gap: 10px; }
     :is(.ic, .icd) .lp7 .bonus { text-align: left; }
     :is(.ic, .icd) .lp7 .reg-line { margin-top: -6px; }
@@ -399,7 +415,7 @@ const dykIcons: Record<string, string> = {
     :is(.ic, .icd) .lp7 .dyk-list { grid-template-columns: minmax(0,1fr); }
     :is(.ic, .icd) .lp7 .dyk-end { font-size: 21px; }
     :is(.ic, .icd) .lp7 .hook { font-size: 14px; }
-    :is(.ic, .icd) .lp7 .hero h1.h1-a { font-size: 32px; }
+    :is(.ic, .icd) .lp7 .hero h1.h1-a { font-size: 35px; }
     :is(.ic, .icd) .lp7 .lp-cd { gap: 8px; }
     :is(.ic, .icd) .lp7 .fold-line { font-size: 16px; }
     body:is(.ic, .icd) footer { padding-bottom: 96px; }

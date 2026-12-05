@@ -46,10 +46,9 @@ export const META_LP = {
   foldLine: "+ FREE camera inspection · 30-day clog-free guarantee",
   // the name beside the logo in the nav (Santino 11-29 round 6)
   navName: "RT Olson Plumbing, Heating and Air",
-  // Bob's REAL number of customers served, e.g. "20,000" (Santino suggested
-  // 20,000; Bob confirms on Monday's call). EMPTY = never shown: version A's
-  // desktop trust bar shows the Google rating instead. Never invent it.
-  customersServed: "",
+  // Bob's REAL number of customers served: 11,000+, CONFIRMED by Bob via Santino 12-05.
+  // Shown on every host (the top trust strip and About us). EMPTY = never shown.
+  customersServed: "11,000",
 };
 
 export const OFFER_FLAGS = {
@@ -142,10 +141,10 @@ export const GBP_COMBINED = {
 // tests/test_rt_olson_meta_lp.py proves a production host can never show them).
 //  - demoSpots: fake weekly "{left} of 25" that starts a little under 25 and ticks down
 //    slowly. Default OFF; on a staging host it also turns on with ?demo_spots=1.
-//  - customersServed: "11,000+ happy customers" in About us, staging host only.
-//    CONFIRM THE REAL NUMBER WITH BOB BEFORE LIVE (then set META_LP.customersServed).
+//  - customersServed: retired 12-05. Bob CONFIRMED 11,000+ (via Santino), so it moved to
+//    META_LP.customersServed and shows on every host. Leave this empty.
 // =====================================================================================
 export const STAGING_DEMO = {
   demoSpots: false,
-  customersServed: "11,000",
+  customersServed: "",
 };
