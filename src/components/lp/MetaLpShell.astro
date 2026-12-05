@@ -1,7 +1,8 @@
 ---
 /*
- * MetaLpShell: the frame of the Meta ads $49 drain page (MetaDrainLp, served at
- * /lp/49-drain-cleaning/ = A and /lp/49-drain-cleaning-quiz/ = B). Meta Ads lane, Santino 11-28/11-29.
+ * MetaLpShell: the frame of the Meta ads $49 drain pages (A /lp/49-drain-cleaning/,
+ * B /lp/49-drain-cleaning-quiz/, C -v2/, D -v3/). Meta Ads lane, Santino 11-28/11-29,
+ * round 7 12-04 (calm top: MetaTopBar, no countdown).
  *   - noindex,nofollow (the sitemap filter and llms.txt already leave /lp/ out)
  *   - Meta pixel base code (PageView) on these pages only; window.metaLead.lead()
  *     fires the Lead event after a successful submit
@@ -13,7 +14,6 @@
 import "~/styles/global.css";
 import "~/styles/ironclad.css";
 import MetaTopBar from "~/components/lp/MetaTopBar.astro";
-import MetaTopBarD from "~/components/lp/MetaTopBarD.astro";
 import { brand } from "~/lib/brand";
 import { META_LP } from "~/data/meta-lp";
 import { Phone } from "@lucide/astro";
@@ -26,8 +26,8 @@ interface Props {
   ctaHref: string;
   /** false = the page draws its own sticky mobile bar (version C, Ironclad style) */
   mbar?: boolean;
-  /** the top of the page: "default" (C, B), "hoka" (A's HokaLash stack, round 6) or
-   *  "ironclad" (D: the round-4 Ironclad banners restored, body .icd) */
+  /** the top of the page (MetaTopBar): "default" (C, B), "hoka" (A: desktop sale strip)
+   *  or "ironclad" (D: navy bar + desktop promo strip, body .icd) */
   stack?: "default" | "hoka" | "ironclad";
   preloadImage?: { src: string; srcset: string };
 }
@@ -101,8 +101,8 @@ const license = (brand.licenseNumbers || [])[0] || "";
   </head>
   <body class={`${stack === "ironclad" ? "icd" : "ic"} min-h-screen flex flex-col bg-white font-sans antialiased text-gray-900`} data-lp-path={path} data-lp-variant={variant}>
 
-    {/* Ironclad top (Santino 11-29): sticky countdown bar, promo strip, header row (not sticky) */}
-    {stack === "ironclad" ? <MetaTopBarD /> : <MetaTopBar stack={stack} />}
+    {/* calm top (round 7, Santino 12-04): mobile = logo + rating only, no countdown */}
+    <MetaTopBar stack={stack} />
 
     <main class="flex-1">
       <slot />

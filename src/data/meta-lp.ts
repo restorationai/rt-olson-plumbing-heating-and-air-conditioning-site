@@ -1,6 +1,6 @@
-// Meta ads $49 drain cleaning page (Meta Ads lane, Santino 11-28/11-29).
-// One page (MetaDrainLp) served at two URLs for a later split test:
-//   /lp/49-drain-cleaning/ (variant A) and /lp/49-drain-cleaning-quiz/ (variant B).
+// Meta ads $49 drain cleaning pages (Meta Ads lane, Santino 11-28/11-29; round 7
+// 12-04): A /lp/49-drain-cleaning/, B (quiz) /lp/49-drain-cleaning-quiz/,
+// C /lp/49-drain-cleaning-v2/, D /lp/49-drain-cleaning-v3/.
 
 export const META_LP = {
   // The Meta tracking line (rings Bob's ServiceTitan line). The ONLY number
@@ -10,7 +10,8 @@ export const META_LP = {
   phoneRaw: "+19512618890",
   // "BDA_RT0_Plumbing Pixel": PageView on these pages only, Lead on submit.
   pixelId: "1305893268143028",
-  cta: "Claim My $49 Drain Cleaning",
+  // round 7 (Santino 12-04): sentence case, the calm-fold button
+  cta: "Claim my $49 drain cleaning",
   price: 49,
   // founded_year 2014 (plan-input intake, brand.ts foundedYear)
   since: "2014",
@@ -18,10 +19,18 @@ export const META_LP = {
   // TEXTS is unconfirmed (it rings his ServiceTitan line); if it does not,
   // change this to "Call us now".
   headerCallLabel: "Call or text us now",
-  // the cream promo strip under the countdown (Ironclad, Santino 11-29). Empty
-  // = no strip. Black Friday has passed (11-29); Santino may switch it to
-  // "CYBER WEEK DEAL".
-  promoLabel: "BLACK FRIDAY DEAL",
+  // The promo label (round 7, Santino 12-04: was "BLACK FRIDAY DEAL"). The
+  // countdown is GONE on every variant; urgency is the words below, no timer.
+  promoLabel: "HOLIDAY DEAL",
+  urgency: "This week only",
+  // the reason for the deal (Santino 12-04, Bob agreed the offer on 12-01)
+  reason: "Holiday grease hardens in your pipes",
+  // the offer (Bob 12-01): one drain, new customers, + these two
+  freeCamera: "FREE camera inspection, with the video of your pipe texted to your phone",
+  // Bob's own line, word for word
+  bobLine: "If we don't fix it, you don't pay a dollar",
+  // the calm mobile fold's one line under the headline
+  foldLine: "+ FREE camera inspection · 30-day clog-free guarantee",
   // the name beside the logo in the nav (Santino 11-29 round 6)
   navName: "RT Olson Plumbing, Heating and Air",
   // Bob's REAL number of customers served, e.g. "20,000" (Santino suggested
@@ -31,17 +40,16 @@ export const META_LP = {
 };
 
 export const OFFER_FLAGS = {
-  // GUARANTEE (Santino 11-29: "a strong guarantee and a very sexy offer are
-  // really what convert"). It is Bob's promise, so the exact wording needs his
-  // OK on Monday's call: until confirmed is true it shows ONLY on staging
-  // previews; the edge middleware strips it from the live domain, and the live
-  // deploy is not made while confirmed is false.
+  // GUARANTEE: CONFIRMED by Bob (12-01 call; Santino 12-04 relayed by Meta
+  // Ads). The 30-day clog-free guarantee replaces "Drain Flowing or You Pay
+  // Nothing". confirmed = true, so it ships on every host. (Any future promise
+  // still waiting on Bob uses data-unconfirmed: staging only, removed live.)
   guarantee: {
     on: true,
-    confirmed: false,
-    headline: "Drain Flowing or You Pay Nothing",
-    line: "If your drain isn't flowing when we're done, we leave and you pay nothing.",
-    badge: "Drain flowing or you pay nothing",
+    confirmed: true,
+    headline: "30-day clog-free guarantee",
+    line: "If it clogs again within 30 days, we come back free.",
+    badge: "30-day clog-free guarantee",
   },
   // Bob's REAL regular price for one drain (Santino 11-29: "Regular $129").
   regularPrice: {
@@ -52,12 +60,13 @@ export const OFFER_FLAGS = {
   // yes on Monday's call. On = the line shows on version C's offer card/ticks.
   sameDay: { on: false, copy: "Same-day service, 7 days a week" },
   noTripFee: { on: false, copy: "No trip fee, no after-hours fee" },
-  // Monthly $49 spots counter. capacity = Bob's monthly capacity. 40 is a
-  // PLACEHOLDER: until capacityConfirmed is true the counter never shows on
-  // his real domain (staging previews show it with a "placeholder" label).
-  // "used" is never set here: it is the real count from /api/lp-claims.
+  // Monthly $49 spots counter: HIDDEN everywhere, staging included (Santino
+  // 12-04: capacity still unconfirmed, no placeholder number anywhere, no
+  // other fake scarcity). Set capacity to Bob's REAL monthly number and
+  // capacityConfirmed true to turn it on; "used" is the real count from
+  // /api/lp-claims, never set here.
   spots: {
-    capacity: 40,
+    capacity: 0,
     capacityConfirmed: false,
   },
 };

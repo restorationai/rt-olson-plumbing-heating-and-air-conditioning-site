@@ -1,19 +1,25 @@
 ---
 /*
- * MetaLpRuntime: what every version of the Meta $49 drain page runs (Santino 11-29):
- *  - the 5-step quiz overlay every CTA opens ([data-open-quiz]): problem, where,
- *    how soon, ZIP -> "We serve {City}", name + phone + the consent line verbatim,
- *    then the lead (window.metaLead), the thank-you screen + water heater add-on;
- *  - the weekly countdown (MetaTopBar's bar and any [data-wkt] timer);
- *  - the REAL claims count (/api/lp-claims): [data-claimed-*] lines, [data-spots*]
- *    counters (spots only with Bob's confirmed capacity; staging previews show the
- *    placeholder with its note).
+ * MetaLpRuntime: what every version of the Meta $49 drain page runs (Santino 11-29,
+ * round 7 12-04):
+ *  - the 5-step quiz every CTA opens ([data-open-quiz]): problem, where, how soon,
+ *    ZIP -> "We serve {City}", name + phone + the consent line verbatim, then the
+ *    lead (window.metaLead), the thank-you screen + water heater add-on. An overlay
+ *    on A, C and D; INLINE on B (inline prop: the quiz sits right under B's
+ *    headline + button, and every CTA scrolls to it);
+ *  - NO countdown (removed round 7: urgency is the words "This week only");
+ *  - the REAL claims count (/api/lp-claims), fetched only when a page carries a
+ *    [data-claimed-*] line or [data-spots*] counter. Spots show ONLY with Bob's
+ *    confirmed capacity, on every host (no staging placeholder, Santino 12-04).
  * Kept outside the .icx wrapper so the Ironclad element styles never touch it.
  */
 import { brand } from "~/lib/brand";
 import { META_LP, OFFER_FLAGS } from "~/data/meta-lp";
 import areas from "~/data/meta-lp-areas.json";
 import { Phone, X, ChevronLeft, ShieldCheck } from "@lucide/astro";
+
+interface Props { inline?: boolean }
+const { inline = false } = Astro.props;
 
 const { phone: META_PHONE, phoneRaw: META_PHONE_RAW, cta: CTA, price: PRICE } = META_LP;
 const RED = "#dc2626";
@@ -32,12 +38,14 @@ const answerBtn = "w-full text-left rounded-xl border-2 border-gray-200 bg-white
 const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px-4 py-3.5 text-lg text-gray-900 placeholder-gray-400 focus:border-gray-900 focus:outline-none";
 ---
 
-  <div id="claim" data-quiz-overlay class="hidden fixed inset-0 z-[60] bg-gray-950/70 md:p-6 items-center justify-center" role="dialog" aria-modal="true" aria-label={CTA}>
-    <div class="relative bg-white w-full h-full md:h-auto md:max-h-[92vh] md:max-w-lg md:rounded-2xl overflow-y-auto p-5 pt-4 md:p-7" data-quiz>
+  <div id="claim" data-quiz-overlay data-inline={inline ? "" : undefined}
+    class={inline ? "bg-gray-100 px-3 py-5 md:py-10 scroll-mt-2" : "hidden fixed inset-0 z-[60] bg-gray-950/70 md:p-6 items-center justify-center"}
+    role={inline ? "region" : "dialog"} aria-modal={inline ? undefined : "true"} aria-label={CTA}>
+    <div class={inline ? "relative bg-white mx-auto w-full max-w-lg rounded-2xl shadow-lg p-5 pt-4 md:p-7" : "relative bg-white w-full h-full md:h-auto md:max-h-[92vh] md:max-w-lg md:rounded-2xl overflow-y-auto p-5 pt-4 md:p-7"} data-quiz>
       <div class="flex items-center justify-between mb-2">
         <button type="button" data-back class="invisible inline-flex items-center gap-0.5 text-gray-500 bg-transparent border-0 p-1 font-bold uppercase tracking-wide text-xs cursor-pointer"><ChevronLeft size={14} /> Back</button>
         <span class="text-xs font-bold uppercase tracking-wide text-gray-500" data-step-label>Step 1 of 5</span>
-        <button type="button" data-close aria-label="Close" class="bg-transparent border-0 p-1 text-gray-500 cursor-pointer"><X size={24} /></button>
+        <button type="button" data-close aria-label="Close" class={`bg-transparent border-0 p-1 text-gray-500 cursor-pointer${inline ? " invisible" : ""}`}><X size={24} /></button>
       </div>
       <div class="h-2.5 rounded-full bg-gray-200 overflow-hidden mb-5" data-progress-wrap><div data-bar class="h-full rounded-full transition-all duration-300" style={`width:20%;background:${RED}`}></div></div>
 
@@ -94,7 +102,7 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
         <p class="text-gray-700 mt-0 mb-3">Here is what happens next:</p>
         <ol class="list-none p-0 m-0 mb-4 grid gap-2.5">
           <li class="flex gap-3 items-start"><span class="w-7 h-7 shrink-0 rounded-full text-white font-black flex items-center justify-center text-sm" style={`background:${RED}`}>1</span><span>We call or text you within minutes to pick a time.</span></li>
-          <li class="flex gap-3 items-start"><span class="w-7 h-7 shrink-0 rounded-full text-white font-black flex items-center justify-center text-sm" style={`background:${RED}`}>2</span><span>A local RT Olson plumber clears your drain and tests the flow with you.</span></li>
+          <li class="flex gap-3 items-start"><span class="w-7 h-7 shrink-0 rounded-full text-white font-black flex items-center justify-center text-sm" style={`background:${RED}`}>2</span><span>A local RT Olson plumber clears your drain, tests the flow with you and texts you the camera video of your pipe.</span></li>
           <li class="flex gap-3 items-start"><span class="w-7 h-7 shrink-0 rounded-full text-white font-black flex items-center justify-center text-sm" style={`background:${RED}`}>3</span><span>Your tech shows you what caused it. Any extra work is priced before it starts.</span></li>
         </ol>
         <div class="rounded-xl bg-amber-50 border-2 border-dashed border-amber-400 p-4 mb-4" data-addon>
@@ -110,38 +118,12 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
     </div>
   </div>
 
-  <script is:inline define:vars={{ ZIPS: areas.zips, MAIN_PHONE: brand.phone, MAIN_PHONE_RAW: brand.phoneRaw, META_PHONE, CAPACITY: spots.capacity, CAPACITY_CONFIRMED: spots.capacityConfirmed, PRICE }}>
+  <script is:inline define:vars={{ ZIPS: areas.zips, MAIN_PHONE: brand.phone, MAIN_PHONE_RAW: brand.phoneRaw, META_PHONE, CAPACITY: spots.capacity, CAPACITY_CONFIRMED: spots.capacityConfirmed && spots.capacity > 0, PRICE, OFFER_NOTE: `+ FREE camera inspection (video texted to the customer) + ${G.headline}` }}>
     (function () {
       var CITY = (document.querySelector('meta[name="lp-city"]') || {}).content || "Corona";
       var STAGING = /\.pages\.dev$/.test(location.hostname) || location.hostname === "localhost";
 
-      // ---- urgency: this week's deal ends Sunday 11:59pm Pacific, resets Monday.
-      // Fills the top bar's per-digit boxes ([data-wk]), any big timer ([data-wkt])
-      // and short text ([data-wk-text]); Days groups ([data-wk-days], [data-wkt-days])
-      // show only while more than 0 days are left.
-      function pt(d) {
-        var o = {};
-        new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" })
-          .formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
-        return o;
-      }
-      function two(n) { return (n < 10 ? "0" : "") + n; }
       function each(sel, fn) { document.querySelectorAll(sel).forEach(fn); }
-      function tick() {
-        var p = pt(new Date());
-        var dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday);
-        var sod = (+p.hour) * 3600 + (+p.minute) * 60 + (+p.second);
-        var left = (dow === 0 ? 0 : (7 - dow) * 86400) + (86399 - sod);
-        var d = Math.floor(left / 86400), h = two(Math.floor(left % 86400 / 3600)), m = two(Math.floor(left % 3600 / 60)), s = two(left % 60);
-        var v = { d: String(d), h0: h[0], h1: h[1], m0: m[0], m1: m[1], s0: s[0], s1: s[1] };
-        each("[data-wk]", function (el) { el.textContent = v[el.getAttribute("data-wk")]; });
-        var t = { d: String(d), h: h, m: m, s: s };
-        each("[data-wkt]", function (el) { el.textContent = t[el.getAttribute("data-wkt")]; });
-        each("[data-wk-days],[data-wkt-days]", function (el) { el.style.display = d > 0 ? "" : "none"; });
-        each("[data-wk-text]", function (el) { el.textContent = (d > 0 ? d + "d " : "") + h + ":" + m + ":" + s; });
-        each("[data-wk-bar]", function (el) { el.setAttribute("aria-label", "This week's $49 deal ends in " + (d ? d + " days " : "") + (+h) + " hours " + (+m) + " minutes"); });
-      }
-      try { tick(); setInterval(tick, 1000); } catch (e) {}
 
       // ---- real claims this month (count only); counters hide when it can't be read
       function show(el) { el.classList.remove("hidden"); el.style.removeProperty("display"); }
@@ -150,21 +132,23 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
         each("[data-claimed-n]", function (el) { el.textContent = String(n); });
         each("[data-claimed-noun]", function (el) { el.textContent = n === 1 ? "customer" : "customers"; });
         each("[data-claimed-line]", show);
-        if (!(CAPACITY_CONFIRMED || STAGING)) return;       // live never shows an unconfirmed total
+        if (!CAPACITY_CONFIRMED) return;       // no confirmed capacity = no spots counter, on any host
         var left = CAPACITY - n;
         if (left < 1) return;
         each("[data-spots-left]", function (el) { el.textContent = String(left); });
         each("[data-spots-bar]", function (el) { el.style.width = Math.max(4, left / CAPACITY * 100) + "%"; });
-        if (!CAPACITY_CONFIRMED) each("[data-spots-placeholder]", show);
         each("[data-spots]", show);
         each("[data-spots-alt]", function (el) { el.style.display = "none"; });
       }
       var preview = STAGING ? Number(new URLSearchParams(location.search).get("preview_claims") || "") : 0;
-      if (preview > 0) showClaims(preview);       // staging design preview only, never on the real domain
+      var wantsClaims = document.querySelector("[data-claimed-line],[data-spots]");
+      if (!wantsClaims) {}
+      else if (preview > 0) showClaims(preview);       // staging design preview only, never on the real domain
       else fetch("/api/lp-claims").then(function (r) { return r.json(); }).then(function (j) { showClaims(j && j.count); }).catch(function () {});
 
       // ---- the quiz, opened in place from every CTA
       var overlay = document.querySelector("[data-quiz-overlay]"), quiz = overlay.querySelector("[data-quiz]");
+      var INLINE = overlay.hasAttribute("data-inline");
       var TOTAL = 5, step = 1, answers = {}, zip = "", town = "", done = false;
       var bar = quiz.querySelector("[data-bar]"), label = quiz.querySelector("[data-step-label]");
       var back = quiz.querySelector("[data-back]"), progress = quiz.querySelector("[data-progress-wrap]");
@@ -176,16 +160,24 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
         if (!end) { bar.style.width = (n / TOTAL * 100) + "%"; label.textContent = "Step " + n + " of " + TOTAL; }
         back.classList.toggle("invisible", n === 1 || end);
         quiz.scrollTop = 0;
+        if (INLINE && quiz.getBoundingClientRect().top < 0) quiz.scrollIntoView({ block: "start" });
         var f = quiz.querySelector('[data-step="' + n + '"] input:not([tabindex])');
         if (f && n >= 4) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 60);
       }
       function open(e) {
         if (e) e.preventDefault();
+        if (INLINE) {                       // B: the quiz is already on the page, right under the hero
+          if (!done && step > TOTAL) go(1);
+          overlay.scrollIntoView({ behavior: "smooth", block: "start" });
+          var first = quiz.querySelector('[data-step="' + step + '"] button, [data-step="' + step + '"] input:not([tabindex])');
+          if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (x) {} }, 400);
+          return;
+        }
         overlay.classList.remove("hidden"); overlay.classList.add("flex");
         document.documentElement.style.overflow = "hidden";
         if (!done && step > TOTAL) go(1);
       }
-      function close() { overlay.classList.remove("flex"); overlay.classList.add("hidden"); document.documentElement.style.overflow = ""; }
+      function close() { if (INLINE) return; overlay.classList.remove("flex"); overlay.classList.add("hidden"); document.documentElement.style.overflow = ""; }
       document.querySelectorAll("[data-open-quiz]").forEach(function (a) { a.addEventListener("click", open); });
       quiz.querySelector("[data-close]").addEventListener("click", close);
       overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
@@ -238,7 +230,7 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
         d.description = "Quiz answers\nWhat's going on? " + (answers.problem || "-") +
           "\nWhere? " + (answers.where || "-") + "\nHow soon? " + (answers.when || "-") +
           "\nZIP " + zip + " (" + town + ")" +
-          "\n\nOffer: $" + PRICE + " drain cleaning (Meta ad page, variant " + d.variant + ", " + d.landing_page + ").";
+          "\n\nOffer: $" + PRICE + " drain cleaning " + OFFER_NOTE + " (Meta ad page, variant " + d.variant + ", " + d.landing_page + ").";
         d.offer = PRICE + "-drain";
         lbtn.disabled = true; lbtn.textContent = "Sending...";
         window.metaLead.send(d).then(function (res) {

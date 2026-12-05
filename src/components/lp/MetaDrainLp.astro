@@ -1,35 +1,27 @@
 ---
 /*
- * META ADS $49 DRAIN CLEANING PAGE, round-3 design (Santino 11-29). Now served only
- * at /lp/49-drain-cleaning-quiz/ (variant B); A and C use MetaDrainLpC (round 6). Frame: MetaLpShell (noindex, pixel,
- * Meta number only, no DniSwap, window.metaLead attribution + submit).
+ * META ADS $49 DRAIN CLEANING PAGE, VERSION B (the quiz), /lp/49-drain-cleaning-quiz/.
+ * Frame: MetaLpShell (noindex, pixel, Meta number only, no DniSwap, window.metaLead).
  *
- * No input form on the page: every CTA opens the 5-step quiz in place
- * (problem, where, how soon, ZIP -> "We serve {City}", name + phone + consent).
- * Thank-you screen: next steps, the water heater add-on, the call button.
- *
- * {City}: [data-city] elements + <meta name="lp-city"> are filled at the edge by
- * functions/lp/<path>/_middleware.ts (?city=, else Cloudflare's city, only from
- * his 45 service-area towns, else Corona). The static HTML says Corona.
- *
- * Urgency, real only: the weekly schedule countdown (Sunday 11:59pm PT, resets
- * Monday); the monthly spots counter shows only when Bob's capacity is
- * confirmed (OFFER_FLAGS.spots), using the REAL claim count from /api/lp-claims;
- * "N customers claimed theirs" uses the same count and hides at 0 or on error.
- * Guarantee ("Drain Flowing or You Pay Nothing", Santino 11-29): hero badge, next
- * to the price, and before the claim step; staging only until Bob confirms it.
- * No em dashes.
+ * Round 7 (Santino 12-04): the fold is JUST the headline (reg. $129 struck) and the
+ * button, under the slim logo + rating bar; the 5-step quiz starts right under them,
+ * INLINE (MetaLpRuntime inline), and every CTA on the page scrolls to it. Then the
+ * holiday deal (HOLIDAY DEAL · This week only, the reason, Save $80, what's included,
+ * the confirmed 30-day clog-free guarantee, Bob's line), the trust row ("since 2014"
+ * once), how it works, reviews, the free camera inspection, FAQ, final CTA.
+ * No countdown, no spots counter, no other scarcity. Thank-you + water heater add-on
+ * unchanged. {City}: [data-city] filled at the edge (lpEdge). No em dashes.
  */
 import { brand } from "~/lib/brand";
 import { META_LP, OFFER_FLAGS } from "~/data/meta-lp";
-import areas from "~/data/meta-lp-areas.json";
 import MetaLpShell from "~/components/lp/MetaLpShell.astro";
 import MetaLpRuntime from "~/components/lp/MetaLpRuntime.astro";
-import { Phone, Star, Check, MapPin, Users, Camera, Droplets, X, ChevronLeft, ShieldCheck } from "@lucide/astro";
+import { Phone, Star, Check, MapPin, Clock, Camera, Droplets, ShieldCheck, BadgeCheck } from "@lucide/astro";
 
 interface Props { variant: "A" | "B"; path: string }
 const { variant, path } = Astro.props;
-const { phone: META_PHONE, phoneRaw: META_PHONE_RAW, cta: CTA, price: PRICE, since: SINCE } = META_LP;
+const { phone: META_PHONE, phoneRaw: META_PHONE_RAW, cta: CTA, price: PRICE, since: SINCE,
+        promoLabel, urgency, reason, freeCamera, bobLine } = META_LP;
 const RED = "#dc2626";
 const regular = OFFER_FLAGS.regularPrice.on ? OFFER_FLAGS.regularPrice.amount : 0;
 const save = regular ? regular - PRICE : 0;
@@ -38,7 +30,7 @@ const G = OFFER_FLAGS.guarantee;
 // on *.pages.dev and removes it on the live domain (data-unconfirmed)
 const gAttrs = G.confirmed ? {} : { "data-unconfirmed": "guarantee" };
 const gHide = G.confirmed ? "" : " hidden";
-const spots = OFFER_FLAGS.spots;
+const license = (brand.licenseNumbers || [])[0] || "";
 const rating = brand.gbpRatingValue;
 const reviewCount = brand.gbpReviewCount;
 const reviews = brand.gbpReviews.filter((r) => r.rating === 5 && !/…$/.test(r.text)).slice(0, 3);
@@ -47,92 +39,70 @@ const img = (name: string) => ({
   srcset: `/images/lp/${name}-768w.webp 768w, /images/lp/${name}.webp 1200w`,
 });
 const hero = img("drain-crew-van");
-const sink = img("drain-kitchen-sink");
 const cam = img("drain-camera-inspection");
 const jet = img("drain-hydro-jetter");
-const consent =
-  "By submitting, you agree that RT Olson Plumbing, Heating and Air Conditioning may call and text you at the number you gave about your request, including automated and AI calls and texts. Message frequency varies. Msg and data rates may apply. Reply STOP to opt out, HELP for help. See our ";
-const steps = [
-  { key: "problem", q: "What's going on with your drain?", a: ["Slow drain", "Fully clogged", "Backing up", "More than one drain"] },
-  { key: "where", q: "Where is it?", a: ["Kitchen", "Bathroom sink", "Tub or shower", "Toilet", "Not sure"] },
-  { key: "when", q: "How soon do you need it?", a: ["Today", "This week", "Just checking prices"] },
-];
 const covers = [
-  "A licensed plumber clears your clogged drain: kitchen sink, bathroom sink, tub, shower or toilet.",
-  "You watch the water run before we leave, so you know it drains.",
-  "Your tech shows you what caused the clog, so you know how to keep it from coming back.",
-  "Got a second slow drain? Your tech can clear it for $29 on the same visit.",
+  { t: "One clogged drain cleared by a licensed plumber: kitchen sink, bathroom sink, tub, shower or toilet.", g: false },
+  { t: `${freeCamera}.`, g: false },
+  { t: `${G.headline}: ${G.line.charAt(0).toLowerCase()}${G.line.slice(1)}`, g: true },
+  { t: `${bobLine}.`, g: true },
+  { t: "Got a second slow drain? Your tech can clear it for $29 on the same visit.", g: false },
 ];
 const areaNames = ["Corona", "Norco", "Eastvale", "Riverside", "Temescal Valley", "Chino Hills", "Ontario", "Lake Elsinore", "Temecula", "Murrieta"];
 const btnPrimary = "w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg px-7 py-4 text-lg font-black text-white no-underline shadow-lg";
 const btnCall = "w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg px-7 py-4 text-lg font-bold no-underline bg-white text-gray-900 border-2 border-gray-900";
-const answerBtn = "w-full text-left rounded-xl border-2 border-gray-200 bg-white px-4 py-4 text-lg font-bold text-gray-900 hover:border-red-500 focus:border-red-600 focus:outline-none flex items-center justify-between";
-const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px-4 py-3.5 text-lg text-gray-900 placeholder-gray-400 focus:border-gray-900 focus:outline-none";
 ---
 
 <MetaLpShell
-  title="Get Your Drain Cleaned for Just $49 | RT Olson Plumbing"
-  description={`Get your drain cleaned for just $49. Local RT Olson plumbers serving the Corona area since ${SINCE}, ${rating} stars from ${reviewCount} customers. Call ${META_PHONE}.`}
-  path={path} variant={variant} ctaHref="#claim" preloadImage={hero}>
+  title="Your Clogged Drain Cleared for $49 | RT Olson Plumbing"
+  description={`Your clogged drain cleared for $49, plus a free camera inspection and a 30-day clog-free guarantee. Local RT Olson plumbers, ${rating} stars from ${reviewCount} Google reviews. Call ${META_PHONE}.`}
+  path={path} variant={variant} ctaHref="#claim" preloadImage={hero} mbar={false}>
 
-  <div class="text-white text-center text-sm md:text-base font-bold px-4 py-2.5" style={`background:${RED}`}>
-    <MapPin size={15} class="inline -mt-0.5 mr-1" />Serving <span data-city>Corona</span> and neighboring areas since {SINCE}
+  <div data-hero>
+    <section class="relative overflow-hidden text-white" id="top">
+      <div class="absolute inset-0 z-0">
+        <img src={hero.src} srcset={hero.srcset} sizes="100vw" alt="" aria-hidden="true" class="w-full h-full object-cover object-center" fetchpriority="high" />
+        <div class="absolute inset-0 bg-gray-950/80"></div>
+      </div>
+      <div class="relative z-10 mx-auto max-w-3xl px-4 pt-6 pb-6 md:py-12 text-center [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">
+        <h1 class="text-[2.1rem] leading-[1.06] md:text-6xl font-black text-white mt-0 mb-1">Your Clogged Drain Cleared for <span class="whitespace-nowrap">${PRICE}</span></h1>
+        {regular > 0 && <p class="text-xl md:text-2xl font-bold text-white/70 mt-0 mb-4" aria-label={`Regular price $${regular}`}>reg. <span class="line-through decoration-red-500 decoration-[3px]">${regular}</span></p>}
+        <a href="#claim" data-open-quiz class={`${btnPrimary} [text-shadow:none]`} style={`background:${RED}`}>{CTA}</a>
+      </div>
+    </section>
+
+    <MetaLpRuntime inline />
   </div>
 
-  <section class="relative overflow-hidden text-white" id="top">
-    <div class="absolute inset-0 z-0">
-      <img src={hero.src} srcset={hero.srcset} sizes="100vw" alt="" aria-hidden="true" class="w-full h-full object-cover object-center" fetchpriority="high" />
-      <div class="absolute inset-0 bg-gray-950/75"></div>
-    </div>
-    <div class="relative z-10 mx-auto max-w-3xl px-4 py-7 md:py-14 text-center [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">
-      {G.on && <p {...gAttrs} class={`inline-flex items-center gap-1.5 rounded-full bg-green-500/20 border border-green-400/60 text-green-200 text-sm font-bold px-3 py-1 mt-0 mb-3${gHide}`}><Check size={15} stroke-width={3} /> {G.badge}</p>}
-      <h1 class="text-[2.2rem] leading-[1.05] md:text-6xl font-black text-white mt-0 mb-4">Get Your Drain Cleaned for Just $49</h1>
-      <div class="flex items-center justify-center gap-3 md:gap-5 mb-4 [text-shadow:none]">
-        {regular > 0 && <span class="text-3xl md:text-5xl font-bold text-white/60 line-through decoration-red-500 decoration-4" aria-label={`Regular price $${regular}`}>${regular}</span>}
-        <span class="text-7xl md:text-8xl font-black text-white leading-none">${PRICE}</span>
+  <section class="bg-white py-10 md:py-16">
+    <div class="mx-auto max-w-3xl px-4 text-center">
+      <p class="m-0 mb-2 text-sm font-black uppercase tracking-widest" style={`color:${RED}`}>{promoLabel} · {urgency}</p>
+      <h2 class="text-2xl md:text-4xl font-black mt-0 mb-2">{reason}</h2>
+      <p class="text-gray-600 mt-0 mb-5">Get it cleared this week for ${PRICE}{regular > 0 && `, not $${regular}`}. One drain, for new customers.</p>
+      <div class="flex items-center justify-center gap-3 md:gap-5 mb-6">
+        {regular > 0 && <span class="text-3xl md:text-4xl font-bold text-gray-400 line-through decoration-red-500 decoration-4" aria-label={`Regular price $${regular}`}>${regular}</span>}
+        <span class="text-6xl md:text-7xl font-black text-gray-900 leading-none">${PRICE}</span>
         {save > 0 && <span class="rounded-lg bg-yellow-400 text-gray-900 font-black text-lg md:text-2xl px-3 py-1.5 rotate-[-4deg]">Save ${save}</span>}
       </div>
+      <ul class="list-none p-0 m-0 grid gap-3 mb-6 text-left max-w-xl mx-auto">
+        {covers.map((c) => <li {...(c.g ? gAttrs : {})} class={`flex gap-2.5 items-start${c.g ? gHide : ""}`}><Check size={20} stroke-width={3} class="shrink-0 mt-0.5" style={`color:${RED}`} /><span>{c.t}</span></li>)}
+      </ul>
       {G.on && (
-        <div {...gAttrs} class={`mx-auto max-w-md flex items-center gap-3 text-left rounded-xl bg-white text-gray-900 px-4 py-3 mb-5 [text-shadow:none]${gHide}`}>
+        <div {...gAttrs} class={`mx-auto max-w-xl flex items-center gap-3 text-left rounded-xl border-2 border-green-500 bg-green-50 px-4 py-3 mb-6${gHide}`}>
           <ShieldCheck size={36} stroke-width={2.2} class="shrink-0 text-green-600" />
-          <div><p class="m-0 font-black text-lg leading-tight">{G.headline}</p><p class="m-0 text-sm text-gray-700">{G.line}</p></div>
+          <div><p class="m-0 font-black text-lg leading-tight">{G.headline}</p><p class="m-0 text-sm text-gray-700">{G.line} {bobLine}.</p></div>
         </div>
       )}
-      <p class="text-lg md:text-xl text-white/95 leading-snug mt-0 mb-6 max-w-2xl mx-auto">A licensed local RT Olson plumber clears your drain, tests the flow and shows you what caused it.</p>
-      <div class="flex flex-col sm:flex-row gap-3 justify-center mb-5 [text-shadow:none]">
-        <a href="#claim" data-open-quiz class={btnPrimary} style={`background:${RED}`}>{CTA}</a>
-        <a href={`tel:${META_PHONE_RAW}`} class={btnCall}><Phone size={19} stroke-width={2.5} /> Call {META_PHONE}</a>
-      </div>
-
-      <div class="mx-auto max-w-md grid gap-2 text-left [text-shadow:none]">
-        <div data-spots class="hidden rounded-lg bg-white/10 border border-white/20 px-4 py-3">
-          <p class="m-0 mb-2 font-bold text-white">Only <span data-spots-left></span> of {spots.capacity} $49 spots left this month</p>
-          <div class="h-2.5 rounded-full bg-white/20 overflow-hidden"><div data-spots-bar class="h-full rounded-full bg-yellow-400" style="width:100%"></div></div>
-          <p data-spots-placeholder class="hidden m-0 mt-1.5 text-[11px] text-white/60">Staging preview only: {spots.capacity} is a placeholder until Bob confirms his monthly capacity. Hidden on the live site until then.</p>
-        </div>
-        <p data-claimed-line class="hidden m-0 text-center text-sm text-white/90"><Users size={15} class="inline -mt-0.5 mr-1" /><span data-claimed-n></span> <span data-city>Corona</span>-area <span data-claimed-noun>customers</span> claimed theirs this month</p>
-      </div>
+      <a href="#claim" data-open-quiz class={btnPrimary} style={`background:${RED}`}>{CTA}</a>
     </div>
   </section>
 
-  <section class="bg-gray-50 border-b border-gray-200">
-    <div class="mx-auto max-w-5xl px-4 py-5 grid grid-cols-3 gap-3 text-center">
-      <div class="flex flex-col items-center gap-1"><MapPin size={24} style={`color:${RED}`} /><span class="font-bold text-sm md:text-base leading-tight">Serving <span data-city>Corona</span> since {SINCE}</span></div>
-      <div class="flex flex-col items-center gap-1"><Star size={24} style={`color:${RED}`} /><span class="font-bold text-sm md:text-base leading-tight">{reviewCount} happy customers, {rating} stars</span></div>
-      <div class="flex flex-col items-center gap-1"><Users size={24} style={`color:${RED}`} /><span class="font-bold text-sm md:text-base leading-tight">Local <span data-city>Corona</span> plumbers</span></div>
-    </div>
-  </section>
-
-  <section class="bg-white py-10 md:py-16">
-    <div class="mx-auto max-w-5xl px-4 grid gap-7 md:grid-cols-2 md:items-center">
-      <img src={sink.src} srcset={sink.srcset} sizes="(min-width: 768px) 480px, 100vw" alt="RT Olson plumber clearing a kitchen sink drain" class="w-full rounded-xl object-cover aspect-[3/2]" loading="lazy" />
-      <div>
-        <h2 class="text-2xl md:text-3xl font-black mt-0 mb-4">What your $49 covers</h2>
-        <ul class="list-none p-0 m-0 grid gap-3 mb-6">
-          {covers.map((c) => <li class="flex gap-2.5 items-start"><Check size={20} stroke-width={3} class="shrink-0 mt-0.5" style={`color:${RED}`} /><span>{c}</span></li>)}
-        </ul>
-        <a href="#claim" data-open-quiz class={btnPrimary} style={`background:${RED}`}>{CTA}</a>
-      </div>
+  <section class="bg-gray-50 border-y border-gray-200">
+    <div class="mx-auto max-w-5xl px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+      <div class="flex flex-col items-center gap-1"><Star size={24} style={`color:${RED}`} /><span class="font-bold text-sm md:text-base leading-tight">{rating} stars from {reviewCount} Google reviews</span></div>
+      <div class="flex flex-col items-center gap-1"><MapPin size={24} style={`color:${RED}`} /><span class="font-bold text-sm md:text-base leading-tight">Serving <span data-city>Corona</span> and neighboring areas since {SINCE}</span></div>
+      <div class="flex flex-col items-center gap-1"><Clock size={24} style={`color:${RED}`} /><span class="font-bold text-sm md:text-base leading-tight">Available 24/7</span></div>
+      {license && <div class="flex flex-col items-center gap-1"><BadgeCheck size={24} style={`color:${RED}`} /><span class="font-bold text-sm md:text-base leading-tight">Licensed plumbers, CA Lic. #{license}</span></div>}
     </div>
   </section>
 
@@ -142,7 +112,7 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
       <ol class="list-none p-0 m-0 grid gap-4 md:grid-cols-3 text-left mb-7">
         <li class="bg-white rounded-xl p-5"><div class="w-9 h-9 rounded-full text-white font-black flex items-center justify-center mb-3" style={`background:${RED}`}>1</div><h3 class="text-lg font-black mt-0 mb-1">Claim your $49 cleaning</h3><p class="text-gray-600 m-0">Answer 4 quick questions. It takes about 30 seconds.</p></li>
         <li class="bg-white rounded-xl p-5"><div class="w-9 h-9 rounded-full text-white font-black flex items-center justify-center mb-3" style={`background:${RED}`}>2</div><h3 class="text-lg font-black mt-0 mb-1">Pick your time</h3><p class="text-gray-600 m-0">We call or text you within minutes to pick a time that works for you.</p></li>
-        <li class="bg-white rounded-xl p-5"><div class="w-9 h-9 rounded-full text-white font-black flex items-center justify-center mb-3" style={`background:${RED}`}>3</div><h3 class="text-lg font-black mt-0 mb-1">Your drain flows again</h3><p class="text-gray-600 m-0">A local tech clears your drain and tests it with you before leaving.</p></li>
+        <li class="bg-white rounded-xl p-5"><div class="w-9 h-9 rounded-full text-white font-black flex items-center justify-center mb-3" style={`background:${RED}`}>3</div><h3 class="text-lg font-black mt-0 mb-1">Your drain flows again</h3><p class="text-gray-600 m-0">A local tech clears your drain, tests it with you and texts you the camera video of your pipe.</p></li>
       </ol>
       <a href="#claim" data-open-quiz class={btnPrimary} style={`background:${RED}`}>{CTA}</a>
     </div>
@@ -169,12 +139,12 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
 
   <section class="bg-gray-100 py-10 md:py-16">
     <div class="mx-auto max-w-5xl px-4 text-center">
-      <h2 class="text-2xl md:text-3xl font-black mt-0 mb-2">Clog keeps coming back? Ask your tech.</h2>
-      <p class="text-gray-600 max-w-2xl mx-auto mt-0 mb-7">If roots, grease or buildup sit deep in your line, a snake only buys you time. Your tech can show you two ways to fix it for good.</p>
+      <h2 class="text-2xl md:text-3xl font-black mt-0 mb-2">Your camera inspection is free</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto mt-0 mb-7">See exactly what is inside your pipe. And if grease, scale or roots sit deep in your line, your tech can show you how to fix it for good.</p>
       <div class="grid gap-5 md:grid-cols-2 text-left mb-7">
         <div class="bg-white rounded-xl overflow-hidden shadow-sm">
           <img src={cam.src} srcset={cam.srcset} sizes="(min-width: 768px) 480px, 100vw" alt="RT Olson tech running a sewer camera inspection at a cleanout" class="w-full aspect-[3/2] object-cover" loading="lazy" />
-          <div class="p-5"><h3 class="flex items-center gap-2 text-lg font-black mt-0 mb-1.5"><Camera size={20} style={`color:${RED}`} /> Camera inspection</h3><p class="text-gray-600 m-0">See inside your line and find out exactly what is causing your clog. Ask your tech.</p></div>
+          <div class="p-5"><h3 class="flex items-center gap-2 text-lg font-black mt-0 mb-1.5"><Camera size={20} style={`color:${RED}`} /> FREE camera inspection</h3><p class="text-gray-600 m-0">Your tech runs a camera down your line and we text the video of your pipe to your phone, so you see exactly what caused the clog.</p></div>
         </div>
         <div class="bg-white rounded-xl overflow-hidden shadow-sm">
           <img src={jet.src} srcset={jet.srcset} sizes="(min-width: 768px) 480px, 100vw" alt="RT Olson hydro jetting machine set up at a home" class="w-full aspect-[3/2] object-cover" loading="lazy" />
@@ -191,11 +161,15 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
       <div class="grid gap-3 mb-7">
         <details class="rounded-lg border border-gray-200 p-4" open>
           <summary class="font-black text-lg cursor-pointer">Is it really $49?</summary>
-          <p class="text-gray-700 mt-2 mb-0">Yes. You pay $49 to have one clogged drain cleared: a kitchen sink, bathroom sink, tub, shower or toilet, with a flow test before we leave.</p>
+          <p class="text-gray-700 mt-2 mb-0">Yes. For new customers, $49 clears one clogged drain{regular > 0 && ` (regular $${regular})`}: a kitchen sink, bathroom sink, tub, shower or toilet. The camera inspection is free, and we text you the video of your pipe.</p>
+        </details>
+        <details {...gAttrs} class={`rounded-lg border border-gray-200 p-4${gHide}`}>
+          <summary class="font-black text-lg cursor-pointer">What if it clogs again?</summary>
+          <p class="text-gray-700 mt-2 mb-0">You're covered by our 30-day clog-free guarantee: {G.line.charAt(0).toLowerCase() + G.line.slice(1)} And if we don't fix it, you don't pay a dollar.</p>
         </details>
         <details class="rounded-lg border border-gray-200 p-4">
           <summary class="font-black text-lg cursor-pointer">What if it needs more?</summary>
-          <p class="text-gray-700 mt-2 mb-0">Some clogs come back because of roots, grease or buildup deep in your line. Your tech shows you what caused it and gives you the price before any extra work, like a camera inspection or hydro jetting. Nothing extra happens without your OK.</p>
+          <p class="text-gray-700 mt-2 mb-0">Some clogs come back because of roots, grease or buildup deep in your line. Your tech shows you what caused it and gives you the price before any extra work, like hydro jetting. Nothing extra happens without your OK.</p>
         </details>
         <details class="rounded-lg border border-gray-200 p-4">
           <summary class="font-black text-lg cursor-pointer">Do you serve my area?</summary>
@@ -208,7 +182,8 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
 
   <section class="bg-gray-900 text-white py-10 md:py-14">
     <div class="mx-auto max-w-3xl px-4 text-center">
-      <h2 class="text-2xl md:text-3xl font-black text-white mt-0 mb-2">Get your drain flowing again for $49</h2>
+      <p class="m-0 mb-2 text-sm font-black uppercase tracking-widest text-red-400">{promoLabel} · {urgency}</p>
+      <h2 class="text-2xl md:text-3xl font-black text-white mt-0 mb-2">Get your clogged drain cleared for $49</h2>
       <p class="text-white/80 mt-0 mb-6">Claim yours in 30 seconds, or call and we will set it up for you.</p>
       <div class="flex flex-col sm:flex-row gap-3 justify-center">
         <a href="#claim" data-open-quiz class={btnPrimary} style={`background:${RED}`}>{CTA}</a>
@@ -217,5 +192,21 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
     </div>
   </section>
 
-  <MetaLpRuntime />
+  <div class="mbar" data-mbar>
+    <a class="call" href={`tel:${META_PHONE_RAW}`}>Call</a>
+    <a class="icbtn" href="#claim" data-open-quiz>{CTA}</a>
+  </div>
+
+  <script is:inline>
+    (function () {
+      // the mobile sticky bar shows only once the headline, button and quiz are off screen
+      var mbar = document.querySelector("[data-mbar]"), hero = document.querySelector("[data-hero]");
+      if (!mbar || !hero || !("IntersectionObserver" in window)) return;
+      mbar.classList.add("away");
+      new IntersectionObserver(function (e) { mbar.classList.toggle("away", e[0].isIntersecting); }, { threshold: 0 }).observe(hero);
+    })();
+  </script>
+  <style is:global>
+    @media (max-width: 720px) { body.ic footer { padding-bottom: 96px; } }
+  </style>
 </MetaLpShell>
