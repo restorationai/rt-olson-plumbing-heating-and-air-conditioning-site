@@ -1,10 +1,16 @@
 ---
 /*
- * META ADS $49 DRAIN PAGE, VERSIONS A, C AND D (one body, three looks):
- *   C = /lp/49-drain-cleaning-v2/  the Ironclad port in RT Olson's black/white/red (ironclad.css, .ic)
- *   A = /lp/49-drain-cleaning/     C's page under the HokaLash top (desktop sale strip)
- *   D = /lp/49-drain-cleaning-v3/  the round-4 Ironclad navy/yellow look (ironclad-d.css, .icd;
- *                                  the page file imports that stylesheet)
+ * META ADS $49 DRAIN PAGE, ONE BODY FOR EVERY LIVE VARIANT (round 9, Santino 12-05; built
+ * against Ads/meta/landing-page-checklist.md):
+ *   D = /lp/49-drain-cleaning-v3/     THE BASE: navy/yellow (ironclad-d.css, .icd)
+ *   A = /lp/49-drain-cleaning/        D's exact layout in RT Olson red/black/white (ironclad.css, .ic)
+ *   B = /lp/49-drain-cleaning-quiz/   D's page with the 5-step quiz inline under the hero button
+ *   C (/lp/49-drain-cleaning-v2/)     RETIRED: 301 to A at the edge (functions/lp/49-drain-cleaning-v2)
+ * Round 9 mobile fold, top to bottom: bar "Holiday Deal · ends Dec 31", nav (logo + Call now),
+ * the hook, the headline (reg. $129 struck), the BONUS badge, the guarantee line, the REAL
+ * countdown to META_LP.dealEndsAt (hidden once it passes, never resets), the button +
+ * "Takes 30 seconds · no payment now", the before/after strip ("Example photos"), the reviews
+ * line. No photo behind the hero text. Then "Did you know?" (fact bank facts only, sources shown).
  *
  * Round 7 (Santino 12-04, Bob agreed the offer on his 12-01 call):
  *  - HOLIDAY DEAL, urgency = the words "This week only". NO countdown anywhere.
@@ -30,17 +36,21 @@ import { META_LP, OFFER_FLAGS } from "~/data/meta-lp";
 import MetaLpShell from "~/components/lp/MetaLpShell.astro";
 import MetaLpRuntime from "~/components/lp/MetaLpRuntime.astro";
 import MetaBeforeAfter from "~/components/lp/MetaBeforeAfter.astro";
+import { DID_YOU_KNOW } from "~/data/meta-lp";
 
 interface Props {
   path: string;
-  /** "C" = the Ironclad port; "A" = C under the HokaLash top; "D" = the navy/yellow Ironclad look */
-  variant?: "A" | "C" | "D";
+  /** "D" = the navy/yellow base; "A" = D in RT Olson red/black/white; "B" = D + the quiz inline */
+  variant?: "A" | "B" | "D";
 }
-const { path, variant = "C" } = Astro.props;
-const stack = variant === "A" ? "hoka" : variant === "D" ? "ironclad" : "default";
-const isD = variant === "D";
+const { path, variant = "D" } = Astro.props;
+const isD = variant !== "A";          // D and B share the navy/yellow look
+const stack = isD ? "ironclad" : "default";
+const quizInline = variant === "B";
 const { phone, phoneRaw, cta: CTA, price: PRICE, since: SINCE, headerCallLabel,
-        promoLabel, urgency, reason, freeCamera, bobLine, foldLine, heroPhoto } = META_LP;
+        promoLabel, urgency, freeCamera, bobLine, hook, bonus, guaranteeLine, dealEndsAt, foldLine } = META_LP;
+// the real countdown renders only while the end date is ahead (the runtime hides it the moment it passes)
+const dealLive = Date.parse(dealEndsAt) > Date.now();
 const callVerb = /text/i.test(headerCallLabel) ? "call or text" : "call";
 const regular = OFFER_FLAGS.regularPrice.on ? OFFER_FLAGS.regularPrice.amount : 0;
 const save = regular ? regular - PRICE : 0;
@@ -57,7 +67,6 @@ const img = (name: string) => ({
   src: `/images/lp/${name}.webp`,
   srcset: `/images/lp/${name}-768w.webp 768w, /images/lp/${name}.webp 1200w`,
 });
-const heroImg = img(heroPhoto);
 const cam = img("drain-camera-inspection");
 const jet = img("drain-hydro-jetter");
 // what's included (below the fold)
@@ -77,21 +86,32 @@ const ctaSmall = "Takes 30 seconds · no payment now";
 ---
 
 <MetaLpShell
-  title="Your Clogged Drain Cleared for $49 | RT Olson Plumbing"
-  description={`Your clogged drain cleared for $49, not $${regular}, plus a free camera inspection and a 30-day clog-free guarantee. Local RT Olson plumbers, ${rating} stars from ${reviewCount} Google reviews. Call ${phone}.`}
-  path={path} variant={variant} ctaHref="#claim" mbar={false} stack={stack} preloadImage={heroImg}>
+  title="Get Your Drain Cleaned for Just $49 | RT Olson Plumbing"
+  description={`Get your drain cleaned for just $49, not $${regular}, plus a free camera inspection and a 30-day clog-free guarantee. Local RT Olson plumbers, ${rating} stars from ${reviewCount} Google reviews. Call ${phone}.`}
+  path={path} variant={variant} ctaHref="#claim" mbar={false} stack={stack}>
 
 <div class={`${isD ? "icdx" : "icx"} lp7`} id="top">
   <section class="hero" data-hero>
-    <img class="hero-photo" src={heroImg.src} srcset={heroImg.srcset} sizes="100vw" alt="" aria-hidden="true" fetchpriority="high" />
-    <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-copy">
-        <h1 class="h1-a">Your Clogged Drain Cleared for <span class="price">${PRICE}</span></h1>
+        <p class="hook">{hook}</p>
+        <h1 class="h1-a">Get Your Drain Cleaned for Just <span class="price">${PRICE}</span></h1>
         {regular > 0 && <p class="reg-line" aria-label={`Regular price $${regular}`}>reg. <s>${regular}</s></p>}
-        <p class="fold-line">{foldLine}</p>
-        <MetaBeforeAfter />
+        <p class="bonus"><b>BONUS:</b> {bonus}</p>
+        <p class="g-line" {...gAttrs}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="currentColor"/></svg>{guaranteeLine}</p>
+        {dealLive && (
+          <div class="lp-cd" data-cd role="timer" aria-label={`Holiday deal ends ${META_LP.dealEndsLabel}`}>
+            <span class="lp-cd-label">Holiday deal ends in</span>
+            <span class="lp-cd-boxes" aria-hidden="true">
+              <span><b data-cd-v="d">0</b><small>Days</small></span>
+              <span><b data-cd-v="h">00</b><small>Hrs</small></span>
+              <span><b data-cd-v="m">00</b><small>Min</small></span>
+              <span><b data-cd-v="s">00</b><small>Sec</small></span>
+            </span>
+          </div>
+        )}
         <a class="icbtn hero-cta" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
+        {!quizInline && <MetaBeforeAfter />}
         <p class="hero-rating" aria-label={`Rated ${rating} out of 5 from ${reviewCount} Google reviews`}>{rating}<span class="star">★</span> · {reviewCount} reviews</p>
       </div>
 
@@ -112,12 +132,39 @@ const ctaSmall = "Takes 30 seconds · no payment now";
     </div>
   </section>
 
+{quizInline && (
+  <Fragment set:html={"</div>"} />
+)}
+{quizInline && <MetaLpRuntime inline />}
+{quizInline && <Fragment set:html={`<div class="icdx lp7">`} />}
+  {quizInline && (
+    <section class="block ba-after-quiz"><div class="wrap" style="display:grid;justify-items:center"><MetaBeforeAfter /></div></section>
+  )}
+
+  <section class="block dyk">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Did you know?</span>
+        <h2>A small clog can turn into a big bill</h2>
+      </div>
+      <ul class="dyk-list">
+        {DID_YOU_KNOW.map((f) => (
+          <li><b>{f.fact}</b><small>Source: {f.source}</small></li>
+        ))}
+      </ul>
+      <p class="dyk-end">A ${PRICE} cleaning now beats a backup later.</p>
+      <div class="cta-stack">
+        <a class="icbtn" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
+      </div>
+    </div>
+  </section>
+
   <section class="block deal">
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">{promoLabel} · {urgency}</span>
-        <h2>{reason}</h2>
-        <p class="sec-sub">Get it cleared this week for ${PRICE}{regular > 0 && `, not $${regular}`}. One drain, for new customers.</p>
+        <h2>Everything you get for ${PRICE}</h2>
+        <p class="sec-sub">Get it cleared before {META_LP.dealEndsLabel} for ${PRICE}{regular > 0 && `, not $${regular}`}. One drain, for new customers.</p>
       </div>
       <div class="invoice">
         <div class="inv-head">
@@ -224,11 +271,6 @@ const ctaSmall = "Takes 30 seconds · no payment now";
         <div class="sign"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20c0-3 2-3 2-6s-2-3-2-6M14 20c0-3 2-3 2-6s-2-3-2-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Sewer smell from a sink</b></div>
         <div class="sign"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>On your 2nd bottle of drain gel</b></div>
       </div>
-      <div class="cost-compare">
-        <div class="cost bad"><span>Water damage cleanup after a backup can cost</span><span class="amt num">$2,700+</span></div>
-        <div class="vs">vs</div>
-        <div class="cost good"><span>RT Olson drain cleaning</span><span class="amt num">${PRICE}</span></div>
-      </div>
     </div>
   </section>
 
@@ -285,7 +327,7 @@ const ctaSmall = "Takes 30 seconds · no payment now";
   <a class="icbtn" href="#claim" data-open-quiz>{CTA}</a>
 </div>
 
-<MetaLpRuntime />
+{!quizInline && <MetaLpRuntime />}
 
 <script is:inline>
   (function () {
@@ -306,12 +348,27 @@ const ctaSmall = "Takes 30 seconds · no payment now";
   :is(.ic, .icd) .lp7 .reg-line s { text-decoration-color: var(--alert); text-decoration-thickness: 3px; }
   :is(.ic, .icd) .lp7 .fold-line { font-size: 17px; font-weight: 700; color: var(--on-navy); line-height: 1.35; text-wrap: balance; }
   :is(.ic, .icd) .lp7 .hero-cta { width: 100%; max-width: 460px; padding-block: 18px; }
-  :is(.ic, .icd) .lp7 .hero { position: relative; overflow: hidden; }
-  :is(.ic, .icd) .lp7 .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; z-index: 0; }
-  :is(.ic, .icd) .lp7 .hero-shade { position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(3,7,18,.58), rgba(3,7,18,.74)); }
-  .icd .lp7 .hero-shade { background: linear-gradient(180deg, rgba(11,42,74,.66), rgba(11,42,74,.8)); }
-  :is(.ic, .icd) .lp7 .hero .wrap { position: relative; z-index: 1; }
-  :is(.ic, .icd) .lp7 .hero h1, :is(.ic, .icd) .lp7 .fold-line { text-shadow: 0 1px 10px rgba(0,0,0,.4); }
+  :is(.ic, .icd) .lp7 .hook { font-family: var(--f-display); font-size: 15px; font-weight: 800; font-variant: small-caps; text-transform: lowercase; letter-spacing: .08em; color: var(--accent-dark, #F87171); line-height: 1.2; }
+  .icd .lp7 .hook { color: var(--cta); }
+  :is(.ic, .icd) .lp7 .bonus { font-size: 15px; line-height: 1.35; color: var(--on-navy); background: rgba(255,255,255,.08); border: 1.5px dashed var(--accent-dark, #F87171); border-radius: 10px; padding: 9px 12px; max-width: 460px; }
+  .icd .lp7 .bonus { border-color: var(--cta); }
+  :is(.ic, .icd) .lp7 .bonus b { color: var(--accent-dark, #F87171); font-weight: 900; letter-spacing: .04em; }
+  .icd .lp7 .bonus b { color: var(--cta); }
+  :is(.ic, .icd) .lp7 .g-line { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 700; color: var(--on-navy); line-height: 1.3; }
+  :is(.ic, .icd) .lp7 .g-line svg { flex: none; color: #4ADE80; }
+  :is(.ic, .icd) .lp7 .lp-cd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  :is(.ic, .icd) .lp7 .lp-cd-label { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--on-navy-muted); }
+  :is(.ic, .icd) .lp7 .lp-cd-boxes { display: flex; gap: 5px; }
+  :is(.ic, .icd) .lp7 .lp-cd-boxes > span { display: grid; justify-items: center; min-width: 40px; padding: 4px 4px 3px; border-radius: 6px; background: rgba(255,255,255,.12); line-height: 1; }
+  :is(.ic, .icd) .lp7 .lp-cd-boxes b { font-family: var(--f-display); font-size: 18px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+  :is(.ic, .icd) .lp7 .lp-cd-boxes small { font-size: 9px; font-weight: 600; color: var(--on-navy-muted); margin-top: 2px; }
+  :is(.ic, .icd) .lp7 .dyk-list { list-style: none; margin: 0 auto; padding: 0; max-width: 760px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+  :is(.ic, .icd) .lp7 .dyk-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 6px; }
+  :is(.ic, .icd) .lp7 .dyk-list b { font-size: 16.5px; line-height: 1.35; }
+  :is(.ic, .icd) .lp7 .dyk-list small { font-size: 11.5px; color: var(--muted); }
+  :is(.ic, .icd) .lp7 .dyk-end { text-align: center; font-family: var(--f-display); font-weight: 900; font-size: 24px; margin-top: 24px; }
+  :is(.ic, .icd) .lp7 .ba-after-quiz { padding-block: 8px 0; }
+  :is(.ic, .icd) .lp7 .ba-after-quiz .lp-ba-note { color: var(--muted); }
   :is(.ic, .icd) .lp7 .hero-rating { font-size: 14px; font-weight: 700; color: var(--on-navy); margin-top: -4px; }
   :is(.ic, .icd) .lp7 .hero-rating .star { color: #F5A400; }
   :is(.ic, .icd) .lp7 .offer .today { background: #E7F5EC; color: var(--ok); }
@@ -334,14 +391,19 @@ const ctaSmall = "Takes 30 seconds · no payment now";
   :is(.ic, .icd) .lp7 .final-sub { color: var(--muted); font-weight: 600; margin-top: -8px; }
   :is(.ic, .icd) .lp7 .ic-terms { color: var(--muted); font-size: 13px; text-align: center; padding-block: 0 26px; }
   @media (max-width: 960px) {
-    :is(.ic, .icd) .lp7 .hero .wrap { padding-block: 16px 22px; }
-    :is(.ic, .icd) .lp7 .hero-copy { gap: 11px; }
+    :is(.ic, .icd) .lp7 .hero .wrap { padding-block: 14px 22px; }
+    :is(.ic, .icd) .lp7 .hero-copy { gap: 10px; }
+    :is(.ic, .icd) .lp7 .bonus { text-align: left; }
     :is(.ic, .icd) .lp7 .reg-line { margin-top: -6px; }
     :is(.ic, .icd) .lp7 .lp-ba { max-width: none; }
     :is(.ic, .icd) .lp7 .hero-cta { justify-self: stretch; max-width: none; }
   }
   @media (max-width: 720px) {
-    :is(.ic, .icd) .lp7 .tech-cards { grid-template-columns: minmax(0,1fr); }
+    :is(.ic, .icd) .lp7 .dyk-list { grid-template-columns: minmax(0,1fr); }
+    :is(.ic, .icd) .lp7 .dyk-end { font-size: 21px; }
+    :is(.ic, .icd) .lp7 .hook { font-size: 14px; }
+    :is(.ic, .icd) .lp7 .hero h1.h1-a { font-size: 32px; }
+    :is(.ic, .icd) .lp7 .lp-cd { gap: 8px; }
     :is(.ic, .icd) .lp7 .fold-line { font-size: 16px; }
     body:is(.ic, .icd) footer { padding-bottom: 96px; }
   }

@@ -7,7 +7,8 @@
  *    lead (window.metaLead), the thank-you screen + water heater add-on. An overlay
  *    on A, C and D; INLINE on B (inline prop: the quiz sits right under B's
  *    headline + button, and every CTA scrolls to it);
- *  - NO countdown (removed round 7: urgency is the words "This week only");
+ *  - the REAL countdown (round 9): [data-cd] counts to META_LP.dealEndsAt; once it passes,
+ *    every [data-cd] and [data-deal-end] HIDES (never resets);
  *  - the REAL claims count (/api/lp-claims), fetched only when a page carries a
  *    [data-claimed-*] line or [data-spots*] counter. Spots show ONLY with Bob's
  *    confirmed capacity, on every host (no staging placeholder, Santino 12-04).
@@ -118,12 +119,27 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
     </div>
   </div>
 
-  <script is:inline define:vars={{ ZIPS: areas.zips, MAIN_PHONE: brand.phone, MAIN_PHONE_RAW: brand.phoneRaw, META_PHONE, CAPACITY: spots.capacity, CAPACITY_CONFIRMED: spots.capacityConfirmed && spots.capacity > 0, PRICE, OFFER_NOTE: `+ FREE camera inspection (video texted to the customer) + ${G.headline}` }}>
+  <script is:inline define:vars={{ ZIPS: areas.zips, MAIN_PHONE: brand.phone, MAIN_PHONE_RAW: brand.phoneRaw, META_PHONE, CAPACITY: spots.capacity, CAPACITY_CONFIRMED: spots.capacityConfirmed && spots.capacity > 0, PRICE, DEAL_END: META_LP.dealEndsAt, OFFER_NOTE: `+ FREE camera inspection (video texted to the customer) + ${G.headline}` }}>
     (function () {
       var CITY = (document.querySelector('meta[name="lp-city"]') || {}).content || "Corona";
       var STAGING = /\.pages\.dev$/.test(location.hostname) || location.hostname === "localhost";
 
       function each(sel, fn) { document.querySelectorAll(sel).forEach(fn); }
+
+      // ---- the real deal countdown (round 9): to one fixed end date; gone once it passes
+      var END = Date.parse(DEAL_END), cdTimer = 0;
+      function two(n) { return (n < 10 ? "0" : "") + n; }
+      function cd() {
+        var left = Math.floor((END - Date.now()) / 1000);
+        if (!(left > 0)) {
+          each("[data-cd],[data-deal-end]", function (el) { el.style.display = "none"; });
+          if (cdTimer) clearInterval(cdTimer);
+          return;
+        }
+        var v = { d: String(Math.floor(left / 86400)), h: two(Math.floor(left % 86400 / 3600)), m: two(Math.floor(left % 3600 / 60)), s: two(left % 60) };
+        each("[data-cd-v]", function (el) { el.textContent = v[el.getAttribute("data-cd-v")]; });
+      }
+      try { cd(); cdTimer = setInterval(cd, 1000); } catch (e) {}
 
       // ---- real claims this month (count only); counters hide when it can't be read
       function show(el) { el.classList.remove("hidden"); el.style.removeProperty("display"); }

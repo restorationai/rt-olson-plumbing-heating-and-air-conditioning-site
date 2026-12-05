@@ -2,6 +2,12 @@
 // 12-04): A /lp/49-drain-cleaning/, B (quiz) /lp/49-drain-cleaning-quiz/,
 // C /lp/49-drain-cleaning-v2/, D /lp/49-drain-cleaning-v3/.
 
+// THE DEAL'S END (round 9, Santino 12-05): one value. Bob confirms the date on his
+// 12-05 10 AM call. The countdown counts to it and HIDES once it passes (never resets);
+// the bar's "ends Dec 31" hides with it. Change both lines together.
+const DEAL_ENDS_AT = "2026-12-31T23:59:00-08:00";   // 11:59 PM Pacific
+const DEAL_ENDS_LABEL = "Dec 31";
+
 export const META_LP = {
   // The Meta tracking line (rings Bob's ServiceTitan line). The ONLY number
   // these pages show; the main NAP number never appears (the quiz's
@@ -22,19 +28,20 @@ export const META_LP = {
   // The promo label (round 7, Santino 12-04: was "BLACK FRIDAY DEAL"). The
   // countdown is GONE on every variant; urgency is the words below, no timer.
   promoLabel: "HOLIDAY DEAL",
-  urgency: "This week only",
+  dealEndsAt: DEAL_ENDS_AT,
+  dealEndsLabel: DEAL_ENDS_LABEL,
+  // round 9: the real end date replaces "This week only"
+  urgency: `Ends ${DEAL_ENDS_LABEL}`,
+  // round 9 mobile fold (Santino 12-05; Ads/meta/landing-page-checklist.md)
+  hook: "Holiday grease hardens in your pipes",
+  bonus: "See inside your pipe. Your camera inspection is free (the video is texted to you)",
+  guaranteeLine: "30-day clog-free guarantee · If we don't fix it, you don't pay",
   // the reason for the deal (Santino 12-04, Bob agreed the offer on 12-01)
   reason: "Holiday grease hardens in your pipes",
   // the offer (Bob 12-01): one drain, new customers, + these two
   freeCamera: "FREE camera inspection, with the video of your pipe texted to your phone",
   // Bob's own line, word for word
   bobLine: "If we don't fix it, you don't pay a dollar",
-  // round 8 (Santino 12-05): the slim announcement bar on every variant, one line
-  announce: "$49 drain cleaning",
-  // the hero's darkened background photo: Bob's REAL photos (photo manifest, GBP).
-  // A, C, D = his tech clearing a kitchen sink; B keeps the crew + van photo.
-  heroPhoto: "drain-kitchen-sink",
-  heroPhotoB: "drain-crew-van",
   // the calm mobile fold's one line under the headline
   foldLine: "+ FREE camera inspection · 30-day clog-free guarantee",
   // the name beside the logo in the nav (Santino 11-29 round 6)
@@ -90,3 +97,12 @@ export const BEFORE_AFTER = {
   before: { src: "/images/lp/drain-before-sink.webp", alt: "Before: a clogged sink full of standing water", label: "Before", pos: "center" },
   after: { src: "/images/lp/drain-after-sink.webp", alt: "After: the same sink, clear and draining", label: "After", pos: "center" },
 };
+
+// "Did you know?" (round 9): ONLY verified facts from the fact bank,
+// Ads/meta/video-scripts/README.md, worded as the bank says, with its source label.
+export const DID_YOU_KNOW = [
+  { fact: "Every year about 1 in 60 insured homes files a water damage or freezing claim.", source: "Insurance Information Institute, 2018-2022" },
+  { fact: "The average water damage or freezing claim is about $14,000.", source: "Insurance Information Institute, 2018-2022" },
+  { fact: "Standard home insurance does not cover sewer backups unless you add it.", source: "Bankrate; NerdWallet" },
+  { fact: "Grease poured down the drain cools and hardens in the pipe and builds into blockages.", source: "EPA pretreatment fact sheet" },
+];
