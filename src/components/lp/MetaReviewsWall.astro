@@ -1,0 +1,75 @@
+---
+/*
+ * MetaReviewsWall: the reviews wall at the bottom of version A (Santino 12-05), in the style of the
+ * Loox / Judge.me wall on hokalash.com: rating header, a masonry grid of white cards (2 columns on
+ * phones, 3 on desktop), the first 10 shown, "Show more reviews" reveals 10 more per click.
+ *
+ * REAL REVIEWS ONLY. Source: Supabase marketing_gbp_reviews (synced from Google Business Profile,
+ * source gbp-v4) for RT Olson (CO-1786206263495, both profiles), pulled 2026-12-05 into
+ * src/data/rt-olson-google-reviews.json: 5-star reviews with 60+ characters of text, drain /
+ * clog / sewer jobs first, then plumbing, newest first within each. Wording is verbatim (only
+ * leading/trailing whitespace trimmed); the reviewer shows as first name + last initial with
+ * Google's date. The header numbers are the live combined Google rating (gbpCombined).
+ */
+import data from "~/data/rt-olson-google-reviews.json";
+import { combinedGoogleRating } from "~/lib/gbpCombined";
+const gr = await combinedGoogleRating();
+const reviews = data.reviews;
+const PAGE = 10;
+const gLogo = `<svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
+---
+<section class="rw" id="reviews" aria-labelledby="rw-title">
+  <div class="rw-in">
+    <div class="rw-head">
+      <div class="rw-stars" aria-hidden="true">★★★★★</div>
+      <h2 id="rw-title" class="rw-title"><span class="rw-avg">{gr.avg}</span> <span class="rw-count">{gr.total} Google reviews</span></h2>
+      <p class="rw-src"><Fragment set:html={gLogo} /> Reviews from Google</p>
+    </div>
+    <div class="rw-grid" data-rw-grid>
+      {reviews.map((r, i) => (
+        <figure class="rw-card" data-rw-card hidden={i >= PAGE ? true : undefined}>
+          <figcaption class="rw-meta"><b>{r.name}</b><time datetime={r.iso}>{r.date}</time></figcaption>
+          <div class="rw-cstars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote class="rw-text">{r.text}</blockquote>
+        </figure>
+      ))}
+    </div>
+    {reviews.length > PAGE && <div class="rw-more-wrap"><button type="button" class="rw-more" data-rw-more>Show more reviews</button></div>}
+  </div>
+</section>
+
+<script is:inline define:vars={{ PAGE }}>
+  (function () {
+    var btn = document.querySelector("[data-rw-more]");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var hidden = document.querySelectorAll("[data-rw-card][hidden]");
+      for (var i = 0; i < hidden.length && i < PAGE; i++) hidden[i].removeAttribute("hidden");
+      if (hidden.length <= PAGE) btn.parentNode.removeChild(btn);
+    });
+  })();
+</script>
+
+<style is:global>
+  .rw { background: #F7F7F8; padding: 48px 0 40px; font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif; color: #111827; }
+  .rw-in { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
+  .rw-head { text-align: center; margin-bottom: 22px; }
+  .rw-stars { color: #F5A400; font-size: 24px; letter-spacing: 3px; line-height: 1; }
+  .rw-title { margin: 8px 0 6px; font-size: 22px; font-weight: 800; letter-spacing: 0; text-transform: none; font-family: inherit; color: #111827; }
+  .rw-avg { font-size: 26px; }
+  .rw-count { font-weight: 600; color: #374151; }
+  .rw-src { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; color: #6B7280; }
+  .rw-grid { column-count: 2; column-gap: 12px; }
+  .rw-card { break-inside: avoid; margin: 0 0 12px; background: #fff; border: 1px solid #ECECEF; border-radius: 10px; box-shadow: 0 1px 3px rgba(17,24,39,.06); padding: 14px 14px 16px; display: block; }
+  .rw-card[hidden] { display: none; }
+  .rw-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; }
+  .rw-meta b { font-weight: 700; color: #111827; overflow-wrap: anywhere; }
+  .rw-meta time { color: #9CA3AF; font-size: 11.5px; white-space: nowrap; }
+  .rw-cstars { color: #F5A400; font-size: 14px; letter-spacing: 1px; margin: 6px 0 8px; }
+  .rw-text { margin: 0; font-size: 14px; line-height: 1.5; color: #374151; white-space: pre-line; overflow-wrap: anywhere; quotes: none; }
+  .rw-more-wrap { text-align: center; margin-top: 10px; }
+  .rw-more { appearance: none; background: #fff; color: #111827; border: 1.5px solid #111827; border-radius: 8px; padding: 12px 22px; font: 700 15px/1 "Public Sans", system-ui, sans-serif; cursor: pointer; }
+  .rw-more:hover { background: #111827; color: #fff; }
+  @media (max-width: 400px) { .rw-grid { column-gap: 8px; } .rw-card { padding: 12px 11px 14px; margin-bottom: 8px; } .rw-text { font-size: 13.5px; } .rw-meta { flex-direction: column; gap: 2px; } }
+  @media (min-width: 768px) { .rw-grid { column-count: 3; column-gap: 16px; } .rw-card { margin-bottom: 16px; padding: 18px; } .rw-title { font-size: 26px; } .rw-avg { font-size: 30px; } }
+</style>

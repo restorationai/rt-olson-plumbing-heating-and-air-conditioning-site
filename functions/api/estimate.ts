@@ -28,6 +28,10 @@
 // Brand identity (client email, phone, domain) is imported from the site's own
 // brand.ts so this file is identical across client sites.
 import { brand } from "../../src/lib/brand";
+import { META_LP } from "../../src/data/meta-lp";
+import { buildAttribution, clean } from "../../src/lib/leadAttribution";
+// the starter's submit-time lead screen (Santino 12-05), ported into this fork
+import { isMetaLpLead, screenSubmission, stampNotifyStatus, storeSubmission } from "../_shared/form-screen";
 
 type Env = {
   SENDGRID_API_KEY?: string;
@@ -50,6 +54,19 @@ const LEAD_WEBHOOKS = [
   "https://services.leadconnectorhq.com/hooks/PpMavzbSje8KveUcTI97/webhook-trigger/4a0ca9ca-0499-4784-a4c6-ba0503d9b801",
 ];
 const MIN_RENDER_MS = 3000;
+// the add-on path's test check (the lead path keeps its own inline x-rankai-test block, which
+// tests/test_estimate_notify_status.py locates by its exact text, so only one copy of it exists)
+const isTestRequest = (r: Request) => r.headers.get("x-rankai-test") === "1";
+// Pages with their own tracking line (Meta Ads lane 11-29): the confirmation
+// text and auto-reply email point a lead from these pages at that number,
+// never the main NAP number, so the callback call stays attributed.
+const PAGE_PHONES: Record<string, string> = {
+  "/lp/49-drain-cleaning/": META_LP.phone,        // Meta LP A
+  "/lp/49-drain-cleaning-quiz/": META_LP.phone,   // Meta LP B (quiz)
+  "/lp/49-drain-cleaning-v2/": META_LP.phone,     // Meta LP C (Ironclad port)
+  "/lp/49-drain-cleaning-v3/": META_LP.phone,     // Meta LP D (round-4 C restored)
+  "/lp/49-drain-cleaning-e/": META_LP.phone,      // Meta LP E (ChatGPT design, Santino 12-05)
+};
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -57,8 +74,6 @@ const json = (body: unknown, status = 200) =>
     headers: { "Content-Type": "application/json" },
   });
 
-const clean = (v: unknown, max: number) =>
-  String(v ?? "").replace(/\s+/g, " ").trim().slice(0, max);
 
 // The client's own switch for this alert (Santino 12-02, the app's Alerts and
 // notifications section): integration_settings.call_alerts.website_lead. Only
@@ -174,7 +189,7 @@ async function sendLeadAutoReply(env: Env, lead: Record<string, string>): Promis
   if (!env.SENDGRID_API_KEY) return "skipped:no-key";
   const to = (lead.email || "").trim();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return "skipped:no-email";
-  const phone = (brand.phone || "").trim();
+  const phone = (lead.callback_phone || brand.phone || "").trim();
   const lines = [
     `Hi ${(lead.name || "").split(" ")[0] || "there"},`,
     "",
@@ -309,6 +324,14 @@ async function sendSms(env: Env, lead: Record<string, string>): Promise<string> 
   return `error:${lastErr || "unknown"}`;
 }
 
+function prospectSmsBody(lead: Record<string, string>): string {
+  const displayPhone = (lead.callback_phone || brand.phone || brand.phoneRaw || "").trim();
+  return `${brand.shortName || brand.displayName}: got your request. ` +
+    `We're on it and will call you shortly.` +
+    (displayPhone ? ` For emergencies call us now: ${displayPhone}.` : "") +
+    ` Reply STOP to opt out.`;
+}
+
 async function sendProspectSms(env: Env, lead: Record<string, string>): Promise<string> {
   // C9 (Bob/RT Olson): one transactional confirmation to the LEAD, only
   // when they checked the consent box on the form. Points them at the
@@ -319,13 +342,7 @@ async function sendProspectSms(env: Env, lead: Record<string, string>): Promise<
   if (!lead.phone) return "skipped:no-phone";
   const sender = await resolveSmsSender(env);
   if ("skip" in sender) return sender.skip;
-  const displayPhone = (brand.phone || brand.phoneRaw || "").trim();
-  const body =
-    `${brand.shortName || brand.displayName}: got your request — ` +
-    `we're on it and will call you shortly.` +
-    (displayPhone ? ` For emergencies call us now: ${displayPhone}.` : "") +
-    ` Reply STOP to opt out.`;
-  const r = await twilioSend(sender, lead.phone, body);
+  const r = await twilioSend(sender, lead.phone, prospectSmsBody(lead));
   return r.ok ? "sent" : `error:${r.err}`;
 }
 
@@ -402,12 +419,59 @@ async function insertContact(env: Env, lead: Record<string, string>): Promise<st
   return `error:${r.status}:${errText}`;
 }
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUntil }) => {
   let data: Record<string, unknown>;
   try {
     data = (await request.json()) as Record<string, unknown>;
   } catch {
     return json({ ok: false, error: "invalid-json" }, 400);
+  }
+
+  // THANK-YOU ADD-ON (Meta LP B, Santino 11-29): "Want us to also check your
+  // water heater while we're there?" arrives AFTER the lead, keyed by the
+  // submission id the first response returned. It only ever appends that one
+  // answer, once, to an /lp/ lead under two hours old for this company. A
+  // "yes" is emailed to the office (it is work for the visit); x-rankai-test
+  // saves it without the email.
+  if (data.addon_for !== undefined) {
+    const id = clean(data.addon_for, 40);
+    const ans = data.addon_water_heater === "yes" ? "yes" : data.addon_water_heater === "no" ? "no" : "";
+    if (!/^[0-9a-f-]{36}$/.test(id) || !ans || !env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
+      return json({ ok: false, error: "bad-addon" }, 400);
+    }
+    const rows = (await sbGet(env, `marketing_form_submissions?id=eq.${id}` +
+      `&select=id,company_id,created_at,name,phone,city,description,attribution&limit=1`)) as
+      Record<string, string>[] | null;
+    const row = rows?.[0];
+    const attr = row?.attribution || "";
+    if (!row || (env.COMPANY_ID && row.company_id !== env.COMPANY_ID) || !/landing=\/lp\//.test(attr)
+        || /addon_water_heater=/.test(attr) || Date.now() - Date.parse(row.created_at) > 2 * 3600e3) {
+      return json({ ok: false, error: "addon-not-allowed" }, 400);
+    }
+    const u = await fetch(`${env.SUPABASE_URL}/rest/v1/marketing_form_submissions?id=eq.${id}`, {
+      method: "PATCH",
+      headers: {
+        apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+        "Content-Type": "application/json", Prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        description: `${row.description || ""}\nAdd-on, also check the water heater: ${ans.toUpperCase()}`.slice(0, 4000),
+        attribution: `${attr} | addon_water_heater=${ans}`,
+      }),
+    });
+    let mail = "skipped:no";
+    if (ans === "yes") {
+      if (isTestRequest(request)) mail = "skipped:test";
+      else {
+        const to = await resolveRecipient(env).catch(() => (brand.email || "").trim());
+        mail = await sendEmail(env, {
+          name: row.name, phone: row.phone, city: row.city, email: "",
+          lead_source: "meta_ads", attribution: "",
+          description: `ADD-ON for the lead above: they also want the water heater checked while the tech is there.\n\n${row.description || ""}`,
+        }, to).catch((e) => `error:${String(e).slice(0, 120)}`);
+      }
+    }
+    return json({ ok: u.ok, addon: ans, email: mail }, u.ok ? 200 : 502);
   }
 
   // Spam gates — bots get a quiet success so they don't adapt.
@@ -425,70 +489,129 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     // classification the DNI number swap uses, so leads attribute like calls.
     lead_source: clean(data.lead_source, 40) || "default",
     sms_consent: data.sms_consent === "yes" ? "yes" : "",
-    attribution: [
-      data.utm_source && `utm_source=${clean(data.utm_source, 80)}`,
-      data.utm_medium && `utm_medium=${clean(data.utm_medium, 80)}`,
-      data.utm_campaign && `utm_campaign=${clean(data.utm_campaign, 120)}`,
-      // D17 (2026-09-16): real click-id values, not just "present" — the
-      // id is what ties a lead (and any later offline conversion upload)
-      // back to the exact ad click.
-      data.gclid && `gclid=${clean(data.gclid, 120)}`,
-      data.msclkid && `msclkid=${clean(data.msclkid, 120)}`,
-      data.fbclid && `fbclid=${clean(data.fbclid, 120)}`,
-      data.referrer && `ref=${clean(data.referrer, 200)}`,
-      data.landing_page && `landing=${clean(data.landing_page, 200)}`,
-    ].filter(Boolean).join(" | "),
+    callback_phone: PAGE_PHONES[clean(data.landing_page, 200)] || "",
+    // + the browser User-Agent (ua=, for the Meta CAPI job); never the IP
+    attribution: buildAttribution(data, request.headers.get("User-Agent")),
   };
   if (!lead.name || !lead.phone || !lead.city) {
     return json({ ok: false, error: "missing-required-fields" }, 400);
   }
 
-  const alertOn = await websiteLeadAlertOn(env);
-  const toEmail = await resolveRecipient(env).catch(() => (brand.email || "").trim());
-
-  const [email, sms, db, prospectSms, autoReply, webhook] = await Promise.all([
-    alertOn ? sendEmail(env, lead, toEmail).catch((e) => `error:${String(e).slice(0, 200)}`)
-      : Promise.resolve("skipped:alert-off"),
-    alertOn ? sendSms(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`)
-      : Promise.resolve("skipped:alert-off"),
-    insertContact(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
-    sendProspectSms(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
-    sendLeadAutoReply(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
-    postWebhooks(lead).catch((e) => `error:${String(e).slice(0, 200)}`),
-  ]);
-
-  // EVERY submission is its own event row (Santino 2026-09-10), now
-  // carrying notify_status (2026-09-15: the RT Olson "did the client get
-  // the email?" hunt becomes a glance at the card).
-  if (env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) {
-    await fetch(`${env.SUPABASE_URL}/rest/v1/marketing_form_submissions`, {
-      method: "POST",
-      headers: {
-        apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-        Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
-        "Content-Type": "application/json", Prefer: "return=minimal",
-      },
-      body: JSON.stringify({
-        company_id: env.COMPANY_ID || null,
-        name: lead.name, phone: lead.phone, city: lead.city,
-        email: lead.email || null, description: lead.description || null,
-        lead_source: lead.lead_source, attribution: lead.attribution || null,
-        notify_status: { email: { status: email, to: toEmail },
-                         sms: { status: sms },
-                         prospect_sms: { status: prospectSms,
-                                         consent: lead.sms_consent === "yes" },
-                         auto_reply: { status: autoReply },
-                         webhook: { status: webhook } },
-      }),
-    }).catch(() => null);
+  // TEST MODE (11-29, Meta LP end-to-end check): a request carrying the
+  // header x-rankai-test: 1 is parsed and stored like a real lead, but emails,
+  // texts, the Nonstop webhook and the CRM contact are all skipped, and the
+  // stored row is returned so the tester can delete it. Browsers never send
+  // this header from the form, so a real lead can never land here.
+  if (request.headers.get("x-rankai-test") === "1") {
+    let row: unknown = null;
+    if (env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) {
+      const r = await fetch(`${env.SUPABASE_URL}/rest/v1/marketing_form_submissions`, {
+        method: "POST",
+        headers: {
+          apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+          Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+          "Content-Type": "application/json", Prefer: "return=representation",
+        },
+        body: JSON.stringify({
+          company_id: env.COMPANY_ID || null,
+          name: lead.name, phone: lead.phone, city: lead.city,
+          email: lead.email || null, description: lead.description || null,
+          lead_source: lead.lead_source, attribution: lead.attribution || null,
+          notify_status: { test: true, email: { status: "skipped:test" },
+                           sms: { status: "skipped:test" },
+                           prospect_sms: { status: "skipped:test", consent: lead.sms_consent === "yes" },
+                           auto_reply: { status: "skipped:test" },
+                           webhook: { status: "skipped:test" } },
+        }),
+      }).catch(() => null);
+      row = r && r.ok ? ((await r.json()) as unknown[])[0] : `error:${r ? r.status : "fetch"}`;
+    }
+    return json({ ok: true, test: true, lead, row,
+                  submission_id: row && typeof row === "object" ? (row as { id?: string }).id : "",
+                  prospect_sms_preview: lead.sms_consent === "yes" ? prospectSmsBody(lead) : null });
   }
 
-  // Email is the primary delivery channel; SMS + DB are best-effort extras.
-  // A client who switched lead alerts off still gets a clean 200.
-  const ok = email === "sent" || email === "skipped:alert-off";
-  const body: Record<string, unknown> = { ok, email, sms, db, prospect_sms: prospectSms, auto_reply: autoReply, webhook };
-  // Diagnostic only: expose the resolved recipient on explicit TEST submissions
-  // so re-tests can verify routing. Never included on real leads.
-  if (lead.description.includes("TEST")) body.to = toEmail;
-  return json(body, ok ? 200 : 502);
+  // EVERY submission is its own event row (Santino 2026-09-10), stored FIRST (12-05, the starter's
+  // lead screen ported into this fork) so the screen can key its verdict on the row id; the outcome
+  // of each send is merged onto it as notify_status afterwards (stampNotifyStatus keeps any key
+  // another writer added, e.g. the Conversions API sync's capi stamp). The row id goes back to the
+  // page (the Meta LP thank-you add-on question).
+  const row = {
+    company_id: env.COMPANY_ID || null,
+    name: lead.name, phone: lead.phone, city: lead.city,
+    email: lead.email || null, description: lead.description || null,
+    lead_source: lead.lead_source, attribution: lead.attribution || null,
+  };
+  const rowId = await storeSubmission(env, row);
+
+  const deliver = async (): Promise<{ ok: boolean; body: Record<string, unknown> }> => {
+    const alertOn = await websiteLeadAlertOn(env);
+    const toEmail = await resolveRecipient(env).catch(() => (brand.email || "").trim());
+
+    // LEAD SCREEN (Santino 12-05): a vendor pitch, job seeker, lead broker or test the screen
+    // clearly calls "not" alerts nobody (client email + text, customer reply + text, the Nonstop
+    // webhook). Timeout / error / "lead" = alert exactly as before: a real lead is never dropped.
+    const screen = await screenSubmission(rowId);
+    const held = screen === "not";
+    const HELD = "skipped:screen-not";
+
+    const [email, sms, db, prospectSms, autoReply, webhook] = await Promise.all([
+      held ? Promise.resolve(HELD)
+        : alertOn ? sendEmail(env, lead, toEmail).catch((e) => `error:${String(e).slice(0, 200)}`)
+        : Promise.resolve("skipped:alert-off"),
+      held ? Promise.resolve(HELD)
+        : alertOn ? sendSms(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`)
+        : Promise.resolve("skipped:alert-off"),
+      insertContact(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
+      held ? Promise.resolve(HELD) : sendProspectSms(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
+      held ? Promise.resolve(HELD) : sendLeadAutoReply(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
+      held ? Promise.resolve(HELD) : postWebhooks(lead).catch((e) => `error:${String(e).slice(0, 200)}`),
+    ]);
+
+    // notify_status (2026-09-15: the RT Olson "did the client get the email?" hunt becomes a
+    // glance at the card) + the screen verdict
+    const ns: Record<string, unknown> = {
+      screen,
+      email: { status: email, to: toEmail },
+      sms: { status: sms },
+      prospect_sms: { status: prospectSms, consent: lead.sms_consent === "yes" },
+      auto_reply: { status: autoReply },
+      webhook: { status: webhook },
+    };
+    if (isMetaLpLead(lead.attribution)) ns.meta_lp = true;
+    if (rowId) {
+      await stampNotifyStatus(env, rowId, ns);
+    } else if (env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) {
+      // the first insert failed: one more try with the full row
+      await fetch(`${env.SUPABASE_URL}/rest/v1/marketing_form_submissions`, {
+        method: "POST",
+        headers: {
+          apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+          Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+          "Content-Type": "application/json", Prefer: "return=minimal",
+        },
+        body: JSON.stringify({ ...row, notify_status: ns }),
+      }).catch(() => null);
+    }
+
+    // Email is the primary delivery channel; SMS + DB are best-effort extras. A client who switched
+    // lead alerts off, or a screened-out pitch, still gets a clean 200 (pitches learn nothing).
+    const ok = email === "sent" || email === "skipped:alert-off" || email === HELD;
+    const body: Record<string, unknown> = { ok, email, sms, db, prospect_sms: prospectSms, auto_reply: autoReply, webhook };
+    if (rowId) body.submission_id = rowId;
+    // Diagnostic only: expose the resolved recipient on explicit TEST submissions
+    // so re-tests can verify routing. Never included on real leads.
+    if (lead.description.includes("TEST")) body.to = toEmail;
+    return { ok, body };
+  };
+
+  // THE VISITOR NEVER WAITS ON THE SCREEN (12-05): once the row is stored the lead is safe, so the
+  // browser gets its success (thank-you screen, pixel Lead, the add-on's row id) at once and the
+  // screen + alerts finish in waitUntil. A row we could NOT store keeps the synchronous path.
+  if (rowId && typeof waitUntil === "function") {
+    waitUntil(deliver().catch(() => null));
+    return json({ ok: true, queued: true, submission_id: rowId });
+  }
+  const res = await deliver();
+  return json(res.body, res.ok ? 200 : 502);
 };

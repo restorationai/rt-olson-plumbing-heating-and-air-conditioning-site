@@ -1,0 +1,48 @@
+---
+/*
+ * MetaLpShellBare: the frame of a Meta $49 drain page that brings its OWN design (variant E, the
+ * ChatGPT page, Santino 12-05). Same tracking and lead helper as MetaLpShell (MetaLpTracking,
+ * MetaLpLeadScript), noindex, canonical; but NO site stylesheet (global.css would restyle the
+ * page), no MetaTopBar, no shell footer or call bar. The page draws everything else.
+ */
+import { brand } from "~/lib/brand";
+import MetaLpTracking from "~/components/lp/MetaLpTracking.astro";
+import MetaLpLeadScript from "~/components/lp/MetaLpLeadScript.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  variant: "E";
+  fontsHref?: string;
+  preloadImage?: { src: string; srcset: string };
+}
+const { title, description, path, variant, fontsHref = "", preloadImage } = Astro.props;
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="color-scheme" content="light" />
+    <meta name="lp-city" content="Corona" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={`${brand.canonicalUrl}${path}`} />
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" />
+    {fontsHref && (
+      <Fragment>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href={fontsHref} />
+      </Fragment>
+    )}
+    {preloadImage && <link rel="preload" as="image" href={preloadImage.src} imagesrcset={preloadImage.srcset} imagesizes="100vw" />}
+    <MetaLpTracking />
+  </head>
+  <body class="lp-bare" data-lp-path={path} data-lp-variant={variant}>
+    <slot />
+    <MetaLpLeadScript />
+  </body>
+</html>
