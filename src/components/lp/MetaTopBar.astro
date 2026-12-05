@@ -19,6 +19,9 @@ import { brand } from "~/lib/brand";
 import { META_LP, OFFER_FLAGS } from "~/data/meta-lp";
 interface Props { stack?: "default" | "hoka" | "ironclad" }
 const { stack = "default" } = Astro.props;
+// A (red, stack "default") only, Santino 12-05: logo LEFT, "Call now · Available 24/7"
+// (two lines on phones). D and B keep the round-14 nav: centered logo, "Call now · 24/7".
+const isA = stack === "default";
 const { phoneRaw, promoLabel, price } = META_LP;
 const regular = OFFER_FLAGS.regularPrice.on ? OFFER_FLAGS.regularPrice.amount : 0;
 const tiles = (u: string) => [0, 1].map((i) => `<b data-cdt="${u}${i}">0</b>`).join("");
@@ -48,11 +51,13 @@ const icons = {
     <span><b>{promoLabel}</b> | Get Your Drains Cleaned for <span style="white-space:nowrap">Just {regular > 0 && <Fragment><s>${regular}</s>{" "}</Fragment>}${price}!</span></span>
 </div>
 
-<header class="lp-nav">
+<header class={`lp-nav${isA ? " lp-nav-left" : ""}`}>
   <div class="lp-nav-in">
-    <span aria-hidden="true"></span>
+    {!isA && <span aria-hidden="true"></span>}
     <a href="/" aria-label={`${brand.displayName} home`} class="lp-brand"><img src={brand.logoUrl} alt="" class="lp-logo" loading="eager" /></a>
-    <a class="lp-callnow" href={`tel:${phoneRaw}`}><Fragment set:html={phoneSvg} />Call now · 24/7</a>
+    <a class="lp-callnow" href={`tel:${phoneRaw}`}><Fragment set:html={phoneSvg} />{isA
+      ? <span class="lp-cn-txt"><b>Call now</b><span class="lp-cn-sep"> · </span><small>Available 24/7</small></span>
+      : "Call now · 24/7"}</a>
   </div>
 </header>
 
@@ -83,6 +88,13 @@ const icons = {
   .lp-logo { height: 44px; width: auto; }
   .lp-callnow { justify-self: end; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; text-decoration: none; font-weight: 800; font-size: 13px; line-height: 1; padding: 8px 10px; border-radius: 8px; background: #D7262E; color: #fff; font-family: "Public Sans", system-ui, sans-serif; }
   .lp-callnow:hover { background: #B91C1C; color: #fff; }
+  /* phones: two lines inside the compact button; desktop: one line (Santino 12-05) */
+  .lp-cn-txt { display: grid; line-height: 1.1; text-align: left; }
+  .lp-cn-txt b { font-weight: 800; font-size: 13px; }
+  .lp-cn-txt small { font-weight: 600; font-size: 10px; opacity: .95; }
+  .lp-cn-sep { display: none; }
+  .lp-nav-left .lp-nav-in { grid-template-columns: auto 1fr; }
+  .lp-nav-left .lp-brand { justify-self: start; }
   .lp-truststrip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 9px 12px; color: #fff; font-family: "Public Sans", system-ui, sans-serif; }
   .lp-top-ironclad.lp-truststrip { background: #0B2A4A; }
   .lp-top-default.lp-truststrip, .lp-top-hoka.lp-truststrip { background: #1F2937; }
@@ -102,6 +114,9 @@ const icons = {
     .lp-offerbar { font-size: 15px; }
     .lp-logo { height: 54px; }
     .lp-callnow { font-size: 15px; padding: 10px 14px; }
+    .lp-cn-txt { display: inline; }
+    .lp-cn-txt b, .lp-cn-txt small { font-size: 15px; font-weight: 800; }
+    .lp-cn-sep { display: inline; }
     .lp-truststrip { max-width: none; justify-content: center; grid-template-columns: auto auto; gap: 60px; }
   }
 </style>
