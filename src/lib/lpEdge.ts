@@ -5,7 +5,9 @@
 //  2. Unconfirmed promises ([data-unconfirmed], e.g. the guarantee until Bob
 //     OKs its wording): revealed on *.pages.dev previews, REMOVED from the HTML
 //     on his real domain. They ship hidden, so without this step they never show.
-import { pickCity } from "./lpCity.ts";
+//  3. The avatar headline ([data-city-avatar], round 10): ONLY a valid ?city= town
+//     replaces the default ("Corona & Inland Empire"); no visitor geo here.
+import { pickCity, serviceTown } from "./lpCity.ts";
 
 export const isPreviewHost = (host: string) => /\.pages\.dev$/.test(host) || host === "localhost";
 
@@ -17,9 +19,12 @@ export const lpEdge: PagesFunction = async ({ request, next }) => {
   let city = "Corona";
   try { city = pickCity(url.searchParams.get("city"), (request as any).cf); } catch { /* keep Corona */ }
   const preview = isPreviewHost(url.hostname);
+  let avatar = "";
+  try { avatar = serviceTown(url.searchParams.get("city")); } catch { /* keep the default */ }
   const out = new HTMLRewriter()
     .on("[data-city]", { element(e) { e.setInnerContent(city); } })
     .on('meta[name="lp-city"]', { element(e) { e.setAttribute("content", city); } })
+    .on("[data-city-avatar]", { element(e) { if (avatar) e.setInnerContent(avatar); } })
     .on("[data-unconfirmed]", {
       element(e) {
         if (!preview) { e.remove(); return; }

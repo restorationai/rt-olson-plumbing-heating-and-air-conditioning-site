@@ -36,7 +36,9 @@ import { META_LP, OFFER_FLAGS } from "~/data/meta-lp";
 import MetaLpShell from "~/components/lp/MetaLpShell.astro";
 import MetaLpRuntime from "~/components/lp/MetaLpRuntime.astro";
 import MetaBeforeAfter from "~/components/lp/MetaBeforeAfter.astro";
-import { DID_YOU_KNOW } from "~/data/meta-lp";
+import MetaTrustRow from "~/components/lp/MetaTrustRow.astro";
+import { DID_YOU_KNOW, DID_YOU_KNOW_SOURCES, BONUSES } from "~/data/meta-lp";
+import { combinedGoogleRating } from "~/lib/gbpCombined";
 
 interface Props {
   path: string;
@@ -48,7 +50,9 @@ const isD = variant !== "A";          // D and B share the navy/yellow look
 const stack = isD ? "ironclad" : "default";
 const quizInline = variant === "B";
 const { phone, phoneRaw, cta: CTA, price: PRICE, since: SINCE, headerCallLabel,
-        promoLabel, urgency, freeCamera, bobLine, hook, bonus, guaranteeLine, dealEndsAt, foldLine } = META_LP;
+        promoLabel, urgency, freeCamera, bobLine, hook, bonus, guaranteeLine, dealEndsAt, foldLine, avatarDefault } = META_LP;
+// combined Google rating across his profiles (round 10), read at build time
+const gr = await combinedGoogleRating();
 // the real countdown renders only while the end date is ahead (the runtime hides it the moment it passes)
 const dealLive = Date.parse(dealEndsAt) > Date.now();
 const callVerb = /text/i.test(headerCallLabel) ? "call or text" : "call";
@@ -72,7 +76,8 @@ const jet = img("drain-hydro-jetter");
 // what's included (below the fold)
 const included = [
   { t: "One clogged drain cleared by a licensed plumber: kitchen sink, bathroom sink, tub, shower or toilet", g: false },
-  { t: freeCamera, g: false },
+  { t: BONUSES.camera, g: false, bonus: true },
+  ...(BONUSES.bonus2.on ? [{ t: BONUSES.bonus2.text, g: false, bonus: true }] : []),
   { t: `${G.headline}: ${G.line.charAt(0).toLowerCase()}${G.line.slice(1)}`, g: true },
   { t: `${bobLine}.`, g: true },
   { t: "You watch the water run before we leave, so you know it drains", g: false },
@@ -83,6 +88,14 @@ const sealFill = isD ? "#FFC233" : "#DC2626";
 const sealInk = isD ? "#0B2A4A" : "#FFFFFF";
 const greenCheck = (size: number) => `<svg class="check" width="${size}" height="${size}" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="var(--ok)"/><path d="m6 10.3 2.6 2.6L14.2 7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ctaSmall = "Takes 30 seconds · no payment now";
+const goldStar = `<svg class="check" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.1 6.7.85-4.9 4.65 1.25 6.6L12 17.2l-6 3.2 1.25-6.6L2.35 9.15l6.7-.85L12 2.2Z" fill="#F5B301" stroke="#B7860B" stroke-width="1"/></svg>`;
+const ic = (d: string) => `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const dykIcons: Record<string, string> = {
+  "house-drop": ic(`<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M12 11.5c-1.6 2.2-2.6 3.6-2.6 4.8a2.6 2.6 0 0 0 5.2 0c0-1.2-1-2.6-2.6-4.8Z"/>`),
+  money: ic(`<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>`),
+  "shield-x": ic(`<path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10v-6L12 2.5Z"/><path d="m9.3 9.3 5.4 5.4M14.7 9.3l-5.4 5.4"/>`),
+  pipe: ic(`<path d="M3 8h8a3 3 0 0 1 3 3v10"/><path d="M3 13h5a1 1 0 0 1 1 1v7"/><path d="M2.5 6.5v8M8 21h7.5"/><path d="M17.5 4.5c-1 1.4-1.6 2.3-1.6 3.1a1.6 1.6 0 0 0 3.2 0c0-.8-.6-1.7-1.6-3.1Z"/>`),
+};
 ---
 
 <MetaLpShell
@@ -95,7 +108,7 @@ const ctaSmall = "Takes 30 seconds · no payment now";
     <div class="wrap">
       <div class="hero-copy">
         <p class="hook">{hook}</p>
-        <h1 class="h1-a">Get Your Drain Cleaned for Just <span class="price">${PRICE}</span></h1>
+        <h1 class="h1-a"><span class="avatar-line"><span data-city-avatar>{avatarDefault}</span> Homeowners:</span> Get Your Drain Cleaned for Just <span class="price">${PRICE}</span></h1>
         {regular > 0 && <p class="reg-line" aria-label={`Regular price $${regular}`}>reg. <s>${regular}</s></p>}
         <p class="bonus"><b>BONUS:</b> {bonus}</p>
         <p class="g-line" {...gAttrs}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="currentColor"/></svg>{guaranteeLine}</p>
@@ -112,7 +125,8 @@ const ctaSmall = "Takes 30 seconds · no payment now";
         )}
         <a class="icbtn hero-cta" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
         {!quizInline && <MetaBeforeAfter />}
-        <p class="hero-rating" aria-label={`Rated ${rating} out of 5 from ${reviewCount} Google reviews`}>{rating}<span class="star">★</span> · {reviewCount} reviews</p>
+        {!quizInline && <MetaTrustRow />}
+        {quizInline && <p class="hero-rating" aria-label={`Rated ${gr.avg} out of 5 from ${gr.total} Google reviews`}>{gr.avg}<span class="star">★</span> · {gr.total} Google reviews</p>}
       </div>
 
       <aside class="offer" aria-label="The $49 drain cleaning offer">
@@ -138,7 +152,7 @@ const ctaSmall = "Takes 30 seconds · no payment now";
 {quizInline && <MetaLpRuntime inline />}
 {quizInline && <Fragment set:html={`<div class="icdx lp7">`} />}
   {quizInline && (
-    <section class="block ba-after-quiz"><div class="wrap" style="display:grid;justify-items:center"><MetaBeforeAfter /></div></section>
+    <section class="block ba-after-quiz"><div class="wrap" style="display:grid;justify-items:center;gap:12px"><MetaBeforeAfter /><MetaTrustRow /></div></section>
   )}
 
   <section class="block dyk">
@@ -149,13 +163,14 @@ const ctaSmall = "Takes 30 seconds · no payment now";
       </div>
       <ul class="dyk-list">
         {DID_YOU_KNOW.map((f) => (
-          <li><b>{f.fact}</b><small>Source: {f.source}</small></li>
+          <li><span class="dyk-icon" aria-hidden="true"><Fragment set:html={dykIcons[f.icon]} /></span><span class="dyk-stat">{f.stat}</span><span class="dyk-fact">{f.fact}</span></li>
         ))}
       </ul>
-      <p class="dyk-end">A ${PRICE} cleaning now beats a backup later.</p>
+      <p class="dyk-end">{regular > 0 && <Fragment><s>${regular}</s>{" "}</Fragment>}<span class="dyk-price">${PRICE}</span> cleaning now beats a backup later</p>
       <div class="cta-stack">
         <a class="icbtn" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
       </div>
+      <p class="dyk-sources">{DID_YOU_KNOW_SOURCES}</p>
     </div>
   </section>
 
@@ -173,7 +188,7 @@ const ctaSmall = "Takes 30 seconds · no payment now";
           {save > 0 && <span class="save-a">Save ${save}</span>}
         </div>
         {included.map((c) => (
-          <div class="inv-row inv-row-2" {...(c.g ? gAttrs : {})}><Fragment set:html={greenCheck(22)} /><b>{c.t}</b></div>
+          <div class={`inv-row inv-row-2${c.bonus ? " inv-bonus" : ""}`} {...(c.g ? gAttrs : {})}><Fragment set:html={c.bonus ? goldStar : greenCheck(22)} /><b>{c.t}</b></div>
         ))}
         {extras.map((x) => <div class="inv-row inv-row-2"><Fragment set:html={greenCheck(22)} /><b>{x}</b></div>)}
         <div class="inv-total">
@@ -181,42 +196,9 @@ const ctaSmall = "Takes 30 seconds · no payment now";
           <span class="t2 num">Yours: ${PRICE}</span>
         </div>
       </div>
-      <div class="why">
-        <h3>Why so cheap?</h3>
-        <p>One good ${PRICE} visit is how we earn a customer for years. It costs us less than a billboard, and you get a licensed local plumber at your door.</p>
-      </div>
       <div class="cta-stack">
         <a class="icbtn" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
       </div>
-    </div>
-  </section>
-
-  <div class="proof">
-    <div class="wrap">
-      <div class="proof-item"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8L12 2.5Z" fill="#F5A400"/></svg><b>Rated {rating} out of 5</b><span>From <span class="hl num">{reviewCount}</span> Google reviews</span></div>
-      <div class="proof-item"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v10h13V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9.5 14.5 1.8 1.8 3.4-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Serving <span data-city>Corona</span> and neighboring areas since {SINCE}</b><span>Local RT Olson plumbers</span></div>
-      <div class="proof-item"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Available 24/7</b><span>{callVerb.charAt(0).toUpperCase() + callVerb.slice(1)} <a href={`tel:${phoneRaw}`} class="num">{phone}</a></span></div>
-      {license ? (
-        <div class="proof-item"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.4 2.4 4.6-4.8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><b>Licensed plumbers</b><span>CA Lic. #{license}</span></div>
-      ) : (
-        <div class="proof-item"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5 11.5 4.5h8v8l-8 8-8-8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="15.5" cy="8.5" r="1.6" fill="currentColor"/></svg><b>${PRICE}. No surprises.</b><span>Any extra work is priced before it starts</span></div>
-      )}
-    </div>
-  </div>
-
-  <section class="guarantee" {...gAttrs}>
-    <div class="wrap">
-      <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
-        <defs><path id="ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
-        <circle cx="100" cy="100" r="96" fill={sealFill}/>
-        <circle cx="100" cy="100" r="86" fill="none" stroke={sealInk} stroke-width="2" stroke-dasharray="4 5"/>
-        <text font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="15" letter-spacing="3" fill={sealInk}><textPath href="#ring">CLOG-FREE · 100% GUARANTEED ·</textPath></text>
-        <text x="100" y="104" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="50" fill={sealInk}>30</text>
-        <text x="100" y="128" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="3" fill={sealInk}>DAYS</text>
-      </svg>
-      <h2>The 30-day <em>clog-free</em> guarantee</h2>
-      <p><strong>{G.line}</strong></p>
-      <p>{bobLine}.</p>
     </div>
   </section>
 
@@ -224,7 +206,7 @@ const ctaSmall = "Takes 30 seconds · no payment now";
     <section class="block alt">
       <div class="wrap">
         <div class="sec-head">
-          <span class="kicker"><span class="stars">★★★★★</span> Rated {rating} out of 5 · {reviewCount} Google reviews</span>
+          <span class="kicker"><span class="stars">★★★★★</span> {gr.avg} out of 5 · {gr.total} Google reviews</span>
           <h2>Hear it from real RT Olson customers</h2>
         </div>
         <div class="reviews">
@@ -240,37 +222,34 @@ const ctaSmall = "Takes 30 seconds · no payment now";
     </section>
   )}
 
-  <section class="block">
+  <section class="block alt">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">See inside your pipe</span>
-        <h2>Your camera inspection is free</h2>
+        <span class="kicker">Questions</span>
+        <h2>Before you claim</h2>
       </div>
-      <div class="tech-cards">
-        <figure class="tech-card">
-          <img src={cam.src} srcset={cam.srcset} sizes="(min-width: 768px) 520px, 100vw" alt="RT Olson tech running a sewer camera inspection at a cleanout" loading="lazy" />
-          <figcaption><b>FREE camera inspection</b><span>Your tech runs a camera down your line and we text the video of your pipe to your phone, so you see exactly what caused the clog.</span></figcaption>
-        </figure>
-        <figure class="tech-card">
-          <img src={jet.src} srcset={jet.srcset} sizes="(min-width: 768px) 520px, 100vw" alt="RT Olson hydro jetting machine set up at a home" loading="lazy" />
-          <figcaption><b>Hydro jetting</b><span>Grease, scale or roots deep in the line? High-pressure water scours your pipe walls so your line stays clear longer. Ask your tech.</span></figcaption>
-        </figure>
+      <div class="faq">
+        <details open><summary>Is it really ${PRICE}?</summary><p>Yes. For new customers, ${PRICE} clears one clogged drain{regular > 0 && ` (regular $${regular})`}: a kitchen sink, bathroom sink, tub, shower or toilet. The camera inspection is free, and we text you the video of your pipe.</p></details>
+        <details {...gAttrs}><summary>What if it clogs again?</summary><p>You're covered by our 30-day clog-free guarantee: {G.line.charAt(0).toLowerCase() + G.line.slice(1)} And if we don't fix it, you don't pay a dollar.</p></details>
+        <details><summary>What if it needs more?</summary><p>Some clogs come back because of roots, grease or buildup deep in your line. Your tech shows you what caused it and gives you the price before any extra work, like hydro jetting. Nothing extra happens without your OK.</p></details>
+        <details><summary>Do you serve my area?</summary><p>We serve <span data-city>Corona</span> and the neighboring areas, including {areaNames.join(", ")}. Put in your ZIP when you claim and you will know right away.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="block alt">
+  <section class="guarantee g-big" {...gAttrs}>
     <div class="wrap">
-      <div class="sec-head">
-        <span class="kicker">Don't wait on these</span>
-        <h2>A slow drain is a backup waiting to happen</h2>
-      </div>
-      <div class="signs">
-        <div class="sign"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3.5 5-6 8.2-6 11.5a6 6 0 0 0 12 0C18 11.2 15.5 8 12 3Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Standing water in the shower</b></div>
-        <div class="sign"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c2-3 4-3 6 0s4 3 6 0 4-3 4-3M4 17c2-3 4-3 6 0s4 3 6 0 4-3 4-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Gurgling toilets</b></div>
-        <div class="sign"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20c0-3 2-3 2-6s-2-3-2-6M14 20c0-3 2-3 2-6s-2-3-2-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Sewer smell from a sink</b></div>
-        <div class="sign"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>On your 2nd bottle of drain gel</b></div>
-      </div>
+      <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+        <circle cx="100" cy="100" r="96" fill={sealFill}/>
+        <circle cx="100" cy="100" r="86" fill="none" stroke={sealInk} stroke-width="2" stroke-dasharray="4 5"/>
+        <text font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="15" letter-spacing="3" fill={sealInk}><textPath href="#ring">CLOG-FREE · 100% GUARANTEED ·</textPath></text>
+        <text x="100" y="104" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="50" fill={sealInk}>30</text>
+        <text x="100" y="128" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="3" fill={sealInk}>DAYS</text>
+      </svg>
+      <h2>The 30-day <em>clog-free</em> guarantee</h2>
+      <p><strong>{G.line}</strong></p>
+      <p>{bobLine}.</p>
     </div>
   </section>
 
@@ -284,21 +263,6 @@ const ctaSmall = "Takes 30 seconds · no payment now";
         <div class="step"><span class="n">1</span><h3>Claim your spot</h3><p>Answer 4 quick questions and your ${PRICE} price is locked in.</p></div>
         <div class="step"><span class="n">2</span><h3>Pick your time</h3><p>We call or text you within minutes to pick a time that works for you.</p></div>
         <div class="step"><span class="n">3</span><h3>Watch it drain</h3><p>A local tech clears your drain, tests the flow with you and texts you the camera video of your pipe.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block alt">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="kicker">Questions</span>
-        <h2>Before you claim</h2>
-      </div>
-      <div class="faq">
-        <details open><summary>Is it really ${PRICE}?</summary><p>Yes. For new customers, ${PRICE} clears one clogged drain{regular > 0 && ` (regular $${regular})`}: a kitchen sink, bathroom sink, tub, shower or toilet. The camera inspection is free, and we text you the video of your pipe.</p></details>
-        <details {...gAttrs}><summary>What if it clogs again?</summary><p>You're covered by our 30-day clog-free guarantee: {G.line.charAt(0).toLowerCase() + G.line.slice(1)} And if we don't fix it, you don't pay a dollar.</p></details>
-        <details><summary>What if it needs more?</summary><p>Some clogs come back because of roots, grease or buildup deep in your line. Your tech shows you what caused it and gives you the price before any extra work, like hydro jetting. Nothing extra happens without your OK.</p></details>
-        <details><summary>Do you serve my area?</summary><p>We serve <span data-city>Corona</span> and the neighboring areas, including {areaNames.join(", ")}. Put in your ZIP when you claim and you will know right away.</p></details>
       </div>
     </div>
   </section>
@@ -362,10 +326,20 @@ const ctaSmall = "Takes 30 seconds · no payment now";
   :is(.ic, .icd) .lp7 .lp-cd-boxes > span { display: grid; justify-items: center; min-width: 40px; padding: 4px 4px 3px; border-radius: 6px; background: rgba(255,255,255,.12); line-height: 1; }
   :is(.ic, .icd) .lp7 .lp-cd-boxes b { font-family: var(--f-display); font-size: 18px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
   :is(.ic, .icd) .lp7 .lp-cd-boxes small { font-size: 9px; font-weight: 600; color: var(--on-navy-muted); margin-top: 2px; }
+  :is(.ic, .icd) .lp7 .avatar-line { display: block; font-size: .62em; font-stretch: 100%; line-height: 1.15; margin-bottom: 4px; color: var(--on-navy); }
+  @media (max-width: 480px) { :is(.ic, .icd) .lp7 .avatar-line { font-size: 17px; font-stretch: 88%; letter-spacing: -.005em; } }
+  :is(.ic, .icd) .lp7 .dyk-icon { color: var(--alert); display: block; }
+  :is(.ic, .icd) .lp7 .dyk-stat { display: block; font-family: var(--f-display); font-weight: 900; font-size: 34px; line-height: 1; color: var(--ink); }
+  :is(.ic, .icd) .lp7 .dyk-fact { font-size: 15px; line-height: 1.4; color: var(--muted); }
+  :is(.ic, .icd) .lp7 .dyk-end { background: var(--navy); color: var(--on-navy); border-radius: 12px; padding: 16px 18px; max-width: 760px; margin-inline: auto; }
+  :is(.ic, .icd) .lp7 .dyk-end s { color: var(--on-navy-muted); text-decoration-color: var(--alert); text-decoration-thickness: 3px; }
+  :is(.ic, .icd) .lp7 .dyk-price { color: var(--accent-dark, #F87171); }
+  .icd .lp7 .dyk-price { color: var(--cta); }
+  :is(.ic, .icd) .lp7 .dyk-sources { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 14px; }
+  :is(.ic, .icd) .lp7 .inv-bonus { background: #FFF8E1; }
+  :is(.ic, .icd) .lp7 .g-big .seal { width: 190px; height: 190px; }
   :is(.ic, .icd) .lp7 .dyk-list { list-style: none; margin: 0 auto; padding: 0; max-width: 760px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
-  :is(.ic, .icd) .lp7 .dyk-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 6px; }
-  :is(.ic, .icd) .lp7 .dyk-list b { font-size: 16.5px; line-height: 1.35; }
-  :is(.ic, .icd) .lp7 .dyk-list small { font-size: 11.5px; color: var(--muted); }
+  :is(.ic, .icd) .lp7 .dyk-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 6px; justify-items: start; }
   :is(.ic, .icd) .lp7 .dyk-end { text-align: center; font-family: var(--f-display); font-weight: 900; font-size: 24px; margin-top: 24px; }
   :is(.ic, .icd) .lp7 .ba-after-quiz { padding-block: 8px 0; }
   :is(.ic, .icd) .lp7 .ba-after-quiz .lp-ba-note { color: var(--muted); }

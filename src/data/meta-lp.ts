@@ -34,6 +34,9 @@ export const META_LP = {
   urgency: `Ends ${DEAL_ENDS_LABEL}`,
   // round 9 mobile fold (Santino 12-05; Ads/meta/landing-page-checklist.md)
   hook: "Holiday grease hardens in your pipes",
+  // round 10 avatar headline: "{City} Homeowners: ..." from ?city= (the 45-town allow-list,
+  // src/lib/lpCity.ts serviceTown); no or invalid param = this default
+  avatarDefault: "Corona & Inland Empire",
   bonus: "See inside your pipe. Your camera inspection is free (the video is texted to you)",
   guaranteeLine: "30-day clog-free guarantee · If we don't fix it, you don't pay",
   // the reason for the deal (Santino 12-04, Bob agreed the offer on 12-01)
@@ -100,9 +103,29 @@ export const BEFORE_AFTER = {
 
 // "Did you know?" (round 9): ONLY verified facts from the fact bank,
 // Ads/meta/video-scripts/README.md, worded as the bank says, with its source label.
+// Round 10: each fact gets an icon + a big stat; ONE footnote names the sources.
 export const DID_YOU_KNOW = [
-  { fact: "Every year about 1 in 60 insured homes files a water damage or freezing claim.", source: "Insurance Information Institute, 2018-2022" },
-  { fact: "The average water damage or freezing claim is about $14,000.", source: "Insurance Information Institute, 2018-2022" },
-  { fact: "Standard home insurance does not cover sewer backups unless you add it.", source: "Bankrate; NerdWallet" },
-  { fact: "Grease poured down the drain cools and hardens in the pipe and builds into blockages.", source: "EPA pretreatment fact sheet" },
+  { icon: "house-drop", stat: "1 in 60", fact: "Every year about 1 in 60 insured homes files a water damage or freezing claim.", source: "Insurance Information Institute, 2018-2022" },
+  { icon: "money", stat: "$14,000", fact: "The average water damage or freezing claim is about $14,000.", source: "Insurance Information Institute, 2018-2022" },
+  { icon: "shield-x", stat: "Not covered", fact: "Standard home insurance does not cover sewer backups unless you add it.", source: "Bankrate; NerdWallet" },
+  { icon: "pipe", stat: "Hardens", fact: "Grease poured down the drain cools and hardens in the pipe and builds into blockages.", source: "EPA pretreatment fact sheet" },
 ];
+export const DID_YOU_KNOW_SOURCES = "Sources: Insurance Information Institute (2018-2022), Bankrate, NerdWallet, EPA";
+
+// The offer stack's BONUS lines (round 10, gold star). The camera bonus is Bob's (12-01).
+// bonus2 waits for Bob's yes on his 12-05 call: on: true shows it.
+export const BONUSES = {
+  camera: "BONUS: FREE camera inspection, video of your pipe texted to your phone",
+  bonus2: { on: false, text: "BONUS: $150 off hydro jetting if your line needs it" },
+};
+
+// Combined Google rating across his two profiles (round 10). Read live from
+// marketing_gbp_profiles at BUILD time (src/lib/gbpCombined.ts); this snapshot is the
+// fallback when the build has no Supabase env or the read fails (12-05 values).
+export const GBP_COMBINED = {
+  companyId: "CO-1786206263495",
+  fallback: [
+    { place: "Corona", rating: 4.9, count: 628 },
+    { place: "Anaheim", rating: 5.0, count: 51 },
+  ],
+};
