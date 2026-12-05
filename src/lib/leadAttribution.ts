@@ -5,8 +5,11 @@
 export const clean = (v: unknown, max: number) =>
   String(v ?? "").replace(/\s+/g, " ").trim().slice(0, max);
 
-export function buildAttribution(data: Record<string, unknown>): string {
+export function buildAttribution(data: Record<string, unknown>, userAgent?: string | null): string {
   const variant = clean(data.variant, 8).toUpperCase();
+  // the browser User-Agent (Meta Ads 12-05: the CAPI job sends it as client_user_agent). Any "|"
+  // inside it becomes "/" so it can never break the " | " k=v split. No IP is ever stored.
+  const ua = clean(userAgent, 250).replace(/\|/g, "/");
   return [
     data.utm_source && `utm_source=${clean(data.utm_source, 80)}`,
     data.utm_medium && `utm_medium=${clean(data.utm_medium, 80)}`,
@@ -26,10 +29,11 @@ export function buildAttribution(data: Record<string, unknown>): string {
     data.fbc && `fbc=${clean(data.fbc, 200)}`,
     data.meta_event_id && `meta_event_id=${clean(data.meta_event_id, 60)}`,
     data.offer && `offer=${clean(data.offer, 60)}`,
-    // split test (Santino 11-29): only A, B, C or D is ever recorded
+    // split test (Santino 11-29; E added 12-05): only A, B, C, D or E is ever recorded
     (variant === "A" || variant === "B" || variant === "C" || variant === "D" || variant === "E") && `variant=${variant}`,
     data.quiz && `quiz=${clean(data.quiz, 250)}`,
     data.referrer && `ref=${clean(data.referrer, 200)}`,
     data.landing_page && `landing=${clean(data.landing_page, 200)}`,
+    ua && `ua=${ua}`,
   ].filter(Boolean).join(" | ");
 }

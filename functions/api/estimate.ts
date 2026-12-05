@@ -485,7 +485,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     lead_source: clean(data.lead_source, 40) || "default",
     sms_consent: data.sms_consent === "yes" ? "yes" : "",
     callback_phone: PAGE_PHONES[clean(data.landing_page, 200)] || "",
-    attribution: buildAttribution(data),
+    // + the browser User-Agent (ua=, for the Meta CAPI job); never the IP
+    attribution: buildAttribution(data, request.headers.get("User-Agent")),
   };
   if (!lead.name || !lead.phone || !lead.city) {
     return json({ ok: false, error: "missing-required-fields" }, 400);
