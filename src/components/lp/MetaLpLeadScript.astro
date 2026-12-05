@@ -1,0 +1,60 @@
+---
+/*
+ * MetaLpLeadScript: window.metaLead, the one attribution + submit helper of the Meta $49 drain
+ * pages (reads <body data-lp-path data-lp-variant>). Shared by MetaLpShell and MetaLpShellBare.
+ */
+---
+<script>
+  // window.metaLead: the one attribution + submit helper of these pages.
+  // Bundled (not inline) so its URL logic is the tested src/lib/metaLpParams.
+  import { pickVariant, adParams, isMetaVisit, fbcValue } from "~/lib/metaLpParams";
+  const body = document.body;
+  const path = body.dataset.lpPath || location.pathname;
+  const pv = body.dataset.lpVariant;
+  const pageVariant = pv === "B" || pv === "C" || pv === "D" || pv === "E" ? pv : "A";
+  const q = new URLSearchParams(location.search);
+  const renderedAt = Date.now();
+  // click ids at landing, saved in the same store the site uses
+  try {
+    const saved = JSON.parse(localStorage.getItem("rankai_src") || "null") || {};
+    if (q.get("fbclid")) { saved.ids = { ...(saved.ids || {}), fbclid: (q.get("fbclid") || "").slice(0, 120) }; saved.t = Date.now(); }
+    if (isMetaVisit(q)) { saved.s = "meta_ads"; saved.t = Date.now(); }
+    localStorage.setItem("rankai_src", JSON.stringify(saved));
+  } catch {}
+  const cookie = (n: string) => {
+    const m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  };
+  (window as any).metaLead = {
+    base(): Record<string, string> {
+      const d: Record<string, string> = {
+        landing_page: path, variant: pickVariant(q.get("v"), pageVariant), lead_source: "meta_ads",
+        // the consent line above the claim button covers calls and texts about the request
+        sms_consent: "yes", company_website: "", fets: String(renderedAt),
+        meta_event_id: "lead-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+      };
+      try {
+        const s = JSON.parse(localStorage.getItem("rankai_src") || "null");
+        if (!(s && s.s === "meta_ads") && !isMetaVisit(q)) d.lead_source = (s && s.s) || "default";
+        if (s && s.ids && s.ids.fbclid) d.fbclid = s.ids.fbclid;
+      } catch {}
+      Object.assign(d, adParams(q));
+      const fbp = cookie("_fbp"), fbc = fbcValue(cookie("_fbc"), d.fbclid);
+      if (fbp) d.fbp = fbp;
+      if (fbc) d.fbc = fbc;
+      if (document.referrer) d.referrer = document.referrer;
+      return d;
+    },
+    send(data: Record<string, string>): Promise<any> {
+      return fetch("/api/estimate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+        .then((r) => r.json().catch(() => ({})).then((j: any) => (r.ok && j.ok !== false ? j : null)))
+        .catch(() => null);
+    },
+    // Lead event, deduped later against Conversions API by the event id
+    lead(eventId: string, value: number) {
+      const w = window as any;
+      try { if (w.fbq) w.fbq("track", "Lead", { content_name: "49 Drain Cleaning", value, currency: "USD" }, { eventID: eventId }); } catch {}
+      try { if (w.gtag) w.gtag("event", "generate_lead", { transport_type: "beacon" }); } catch {}
+    },
+  };
+</script>

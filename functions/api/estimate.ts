@@ -60,6 +60,7 @@ const PAGE_PHONES: Record<string, string> = {
   "/lp/49-drain-cleaning-quiz/": META_LP.phone,   // Meta LP B (quiz)
   "/lp/49-drain-cleaning-v2/": META_LP.phone,     // Meta LP C (Ironclad port)
   "/lp/49-drain-cleaning-v3/": META_LP.phone,     // Meta LP D (round-4 C restored)
+  "/lp/49-drain-cleaning-e/": META_LP.phone,      // Meta LP E (ChatGPT design, Santino 12-05)
 };
 
 const json = (body: unknown, status = 200) =>

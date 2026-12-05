@@ -14,6 +14,8 @@
 import "~/styles/global.css";
 import "~/styles/ironclad.css";
 import MetaTopBar from "~/components/lp/MetaTopBar.astro";
+import MetaLpTracking from "~/components/lp/MetaLpTracking.astro";
+import MetaLpLeadScript from "~/components/lp/MetaLpLeadScript.astro";
 import { brand } from "~/lib/brand";
 import { META_LP } from "~/data/meta-lp";
 import { Phone } from "@lucide/astro";
@@ -22,7 +24,7 @@ interface Props {
   title: string;
   description: string;
   path: string;
-  variant: "A" | "B" | "C" | "D";
+  variant: "A" | "B" | "C" | "D" | "E";
   ctaHref: string;
   /** false = the page draws its own sticky mobile bar (version C, Ironclad style) */
   mbar?: boolean;
@@ -32,10 +34,8 @@ interface Props {
   preloadImage?: { src: string; srcset: string };
 }
 const { title, description, path, variant, ctaHref, preloadImage, mbar = true, stack = "default" } = Astro.props;
-const { phone, phoneRaw, pixelId, cta } = META_LP;
+const { phone, phoneRaw, cta } = META_LP;
 const RED = "#dc2626";
-const ga4 = (brand as any).ga4MeasurementId || "";
-const clarity = (brand as any).clarityProjectId || "";
 const license = (brand.licenseNumbers || [])[0] || "";
 ---
 
@@ -61,43 +61,7 @@ const license = (brand.licenseNumbers || [])[0] || "";
     )}
     {preloadImage && <link rel="preload" as="image" href={preloadImage.src} imagesrcset={preloadImage.srcset} imagesizes="100vw" />}
 
-    <script is:inline define:vars={{ pixelId }}>
-      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-      document,'script','https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', pixelId);
-      fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`} /></noscript>
-
-    {ga4 && (
-      <Fragment>
-        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>
-        <script is:inline define:vars={{ ga4 }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){ dataLayer.push(arguments); }
-          window.gtag = gtag;
-          gtag('js', new Date());
-          gtag('config', ga4);
-          document.addEventListener('click', function (e) {
-            var a = e.target && e.target.closest && e.target.closest('a[href^="tel:"]');
-            if (a) gtag('event', 'click_to_call', { transport_type: 'beacon', phone_number: (a.getAttribute('href') || '').replace('tel:', '') });
-          }, true);
-        </script>
-      </Fragment>
-    )}
-    {clarity && (
-      <script is:inline define:vars={{ clarity }}>
-        (function(c,l,a,r,i,t,y){
-          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", clarity);
-      </script>
-    )}
-
+    <MetaLpTracking />
   </head>
   <body class={`${stack === "ironclad" ? "icd" : "ic"} min-h-screen flex flex-col bg-white font-sans antialiased text-gray-900`} data-lp-path={path} data-lp-variant={variant}>
 
@@ -130,59 +94,6 @@ const license = (brand.licenseNumbers || [])[0] || "";
       <a href={ctaHref} data-cta data-open-quiz class="inline-flex items-center justify-center font-bold px-2 py-3 rounded-md no-underline text-[13px] whitespace-nowrap bg-gray-900 text-white">{cta}</a>
     </div>}
 
-    <script>
-      // window.metaLead: the one attribution + submit helper of these pages.
-      // Bundled (not inline) so its URL logic is the tested src/lib/metaLpParams.
-      import { pickVariant, adParams, isMetaVisit, fbcValue } from "~/lib/metaLpParams";
-      const body = document.body;
-      const path = body.dataset.lpPath || location.pathname;
-      const pv = body.dataset.lpVariant;
-      const pageVariant = pv === "B" || pv === "C" || pv === "D" ? pv : "A";
-      const q = new URLSearchParams(location.search);
-      const renderedAt = Date.now();
-      // click ids at landing, saved in the same store the site uses
-      try {
-        const saved = JSON.parse(localStorage.getItem("rankai_src") || "null") || {};
-        if (q.get("fbclid")) { saved.ids = { ...(saved.ids || {}), fbclid: (q.get("fbclid") || "").slice(0, 120) }; saved.t = Date.now(); }
-        if (isMetaVisit(q)) { saved.s = "meta_ads"; saved.t = Date.now(); }
-        localStorage.setItem("rankai_src", JSON.stringify(saved));
-      } catch {}
-      const cookie = (n: string) => {
-        const m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)"));
-        return m ? decodeURIComponent(m[1]) : "";
-      };
-      (window as any).metaLead = {
-        base(): Record<string, string> {
-          const d: Record<string, string> = {
-            landing_page: path, variant: pickVariant(q.get("v"), pageVariant), lead_source: "meta_ads",
-            // the consent line above the claim button covers calls and texts about the request
-            sms_consent: "yes", company_website: "", fets: String(renderedAt),
-            meta_event_id: "lead-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
-          };
-          try {
-            const s = JSON.parse(localStorage.getItem("rankai_src") || "null");
-            if (!(s && s.s === "meta_ads") && !isMetaVisit(q)) d.lead_source = (s && s.s) || "default";
-            if (s && s.ids && s.ids.fbclid) d.fbclid = s.ids.fbclid;
-          } catch {}
-          Object.assign(d, adParams(q));
-          const fbp = cookie("_fbp"), fbc = fbcValue(cookie("_fbc"), d.fbclid);
-          if (fbp) d.fbp = fbp;
-          if (fbc) d.fbc = fbc;
-          if (document.referrer) d.referrer = document.referrer;
-          return d;
-        },
-        send(data: Record<string, string>): Promise<any> {
-          return fetch("/api/estimate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
-            .then((r) => r.json().catch(() => ({})).then((j: any) => (r.ok && j.ok !== false ? j : null)))
-            .catch(() => null);
-        },
-        // Lead event, deduped later against Conversions API by the event id
-        lead(eventId: string, value: number) {
-          const w = window as any;
-          try { if (w.fbq) w.fbq("track", "Lead", { content_name: "49 Drain Cleaning", value, currency: "USD" }, { eventID: eventId }); } catch {}
-          try { if (w.gtag) w.gtag("event", "generate_lead", { transport_type: "beacon" }); } catch {}
-        },
-      };
-    </script>
+    <MetaLpLeadScript />
   </body>
 </html>
