@@ -92,6 +92,18 @@ const sealFill = isD ? "#FFC233" : "#DC2626";
 const sealInk = isD ? "#0B2A4A" : "#FFFFFF";
 const greenCheck = (size: number) => `<svg class="check" width="${size}" height="${size}" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="var(--ok)"/><path d="m6 10.3 2.6 2.6L14.2 7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ctaSmall = "Takes 30 seconds · no payment now";
+// A's guarantee seal (Santino 12-05): scalloped rosette edge, red ring with the words on a path,
+// navy center, gold accents. Wording stays "30-day clog-free guarantee".
+const rosette = (() => {
+  const cx = 120, cy = 112, n = 28, rIn = 100, rOut = 110;
+  let d = "";
+  for (let i = 0; i < n; i++) {
+    const a0 = (i / n) * Math.PI * 2, a1 = ((i + 0.5) / n) * Math.PI * 2, a2 = ((i + 1) / n) * Math.PI * 2;
+    const p = (a: number, r: number) => `${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`;
+    d += (i === 0 ? `M${p(a0, rIn)}` : "") + `Q${p(a1, rOut + 6)} ${p(a2, rIn)}`;
+  }
+  return d + "Z";
+})();
 // round 12 weekly scarcity line under the button: always in the HTML but HIDDEN; the live
 // path shows it only with confirmed capacity (real weekly count), the staging demo only on
 // the staging host (lpDemo). Nothing shows it by default.
@@ -182,7 +194,7 @@ const dykIcons: Record<string, string> = {
         <span class="kicker">{promoLabel} · {urgency}</span>
         <h2>Everything you get for ${PRICE}</h2>
         {isA
-          ? <p class="sec-sub">Get it cleared for ${PRICE}{regular > 0 && `, not $${regular}`}, this week only.</p>
+          ? <p class="sec-sub">Get it cleared for ${PRICE}{regular > 0 && `, not $${regular}`}, <span class="lp-marker lp-marker-sm">this week only</span>.</p>
           : <p class="sec-sub">Get it cleared this week for ${PRICE}{regular > 0 && `, not $${regular}`}. One drain, for new customers.</p>}
       </div>
       <div class="invoice">
@@ -192,7 +204,7 @@ const dykIcons: Record<string, string> = {
           {save > 0 && <span class="save-a">Save ${save}</span>}
         </div>
         {included.map((c) => (
-          <div class={`inv-row inv-row-2${c.bonus ? " inv-bonus" : ""}${isA && c.cam ? " inv-row-cam" : ""}`} {...(c.g ? gAttrs : {})}><Fragment set:html={c.bonus ? goldStar : greenCheck(22)} /><b>{c.t}</b>{isA && c.cam && <img class="inv-cam" src={cam.srcset.split(" ")[0]} alt="RT Olson tech running a camera inspection at a cleanout" width="768" height="512" loading="lazy" />}</div>
+          <div class={`inv-row inv-row-2${c.bonus ? " inv-bonus" : ""}${isA && c.cam ? " inv-row-cam" : ""}`} {...(c.g ? gAttrs : {})}><Fragment set:html={c.bonus ? goldStar : greenCheck(22)} /><b>{c.t}</b>{isA && c.cam && <img class="inv-cam" src="/images/lp/drain-camera-screen.webp" alt="RT Olson's inspection camera screen showing the inside of a drain pipe" width="420" height="340" loading="lazy" />}</div>
         ))}
         {extras.map((x) => <div class="inv-row inv-row-2"><Fragment set:html={greenCheck(22)} /><b>{x}</b></div>)}
         <div class="inv-total">
@@ -273,14 +285,31 @@ const dykIcons: Record<string, string> = {
 
   <section class="guarantee g-big" {...gAttrs}>
     <div class="wrap">
-      <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
-        <defs><path id="ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
-        <circle cx="100" cy="100" r="96" fill={sealFill}/>
-        <circle cx="100" cy="100" r="86" fill="none" stroke={sealInk} stroke-width="2" stroke-dasharray="4 5"/>
-        <text font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="15" letter-spacing="3" fill={sealInk}><textPath href="#ring">CLOG-FREE · 100% GUARANTEED ·</textPath></text>
-        <text x="100" y="104" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="50" fill={sealInk}>30</text>
-        <text x="100" y="128" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="3" fill={sealInk}>DAYS</text>
-      </svg>
+      {isA ? (
+        <svg class="seal seal-a" viewBox="0 0 240 262" aria-hidden="true">
+          <defs>
+            <path id="seal-ring-a" d="M120,112 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" />
+          </defs>
+          <path d="M84 196 L60 258 L78 248 L90 262 L110 204 Z" fill="#B91C1C" />
+          <path d="M156 196 L180 258 L162 248 L150 262 L130 204 Z" fill="#B91C1C" />
+          <path d={rosette} fill="#DC2626" />
+          <circle cx="120" cy="112" r="96" fill="none" stroke="#F5B800" stroke-width="2.5" />
+          <circle cx="120" cy="112" r="66" fill="#111827" stroke="#F5B800" stroke-width="3" />
+          <text font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="13.5" letter-spacing="2.2" fill="#FFFFFF"><textPath href="#seal-ring-a" startOffset="0">CLOG-FREE GUARANTEE ★ CLOG-FREE GUARANTEE ★</textPath></text>
+          <path d="M108 74 l8 8 l16 -17" fill="none" stroke="#F5B800" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="120" y="124" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="31" letter-spacing="-.3" fill="#FFFFFF">30-DAY</text>
+          <text x="120" y="146" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="11.5" letter-spacing="2.4" fill="#F5B800">★ ★ ★</text>
+        </svg>
+      ) : (
+        <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+          <circle cx="100" cy="100" r="96" fill={sealFill}/>
+          <circle cx="100" cy="100" r="86" fill="none" stroke={sealInk} stroke-width="2" stroke-dasharray="4 5"/>
+          <text font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="15" letter-spacing="3" fill={sealInk}><textPath href="#ring">CLOG-FREE · 100% GUARANTEED ·</textPath></text>
+          <text x="100" y="104" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="50" fill={sealInk}>30</text>
+          <text x="100" y="128" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="3" fill={sealInk}>DAYS</text>
+        </svg>
+      )}
       <h2>The 30-day <em>clog-free</em> guarantee</h2>
       <p><strong>{G.line}</strong></p>
       <p>{bobLine}.</p>
@@ -434,9 +463,22 @@ const dykIcons: Record<string, string> = {
     35% { transform: scale(1.03); box-shadow: 0 4px 0 var(--cta-edge), 0 0 0 12px rgba(220,38,38,0); }
     70%, 100% { transform: scale(1); box-shadow: 0 4px 0 var(--cta-edge), 0 0 0 0 rgba(220,38,38,0); }
   }
-  body.ic .lp7 .hero-cta, body.ic .lp-last-cta .icbtn, body.ic .mbar.lp-mbar .icbtn { animation: lp-pulse 2s ease-out infinite; }
-  body.ic .lp7 .hero-cta:is(:hover, :focus-visible), body.ic .lp-last-cta .icbtn:is(:hover, :focus-visible), body.ic .mbar.lp-mbar .icbtn:is(:hover, :focus-visible) { animation-play-state: paused; }
-  @media (prefers-reduced-motion: reduce) { body.ic .lp7 .hero-cta, body.ic .lp-last-cta .icbtn, body.ic .mbar.lp-mbar .icbtn { animation: none; } }
+  /* every claim/CTA button on A (all .icbtn, the quiz's submit and ZIP buttons; not the header
+     Call Us Now), staggered so two on screen never throb in sync */
+  @keyframes lp-pulse-flat {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220,38,38,.55); }
+    35% { transform: scale(1.03); box-shadow: 0 0 0 12px rgba(220,38,38,0); }
+    70%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+  }
+  body.ic .icbtn { animation: lp-pulse 2s ease-out infinite; }
+  body.ic .lp7 .cta-stack .icbtn { animation-delay: .5s; }
+  body.ic .lp7 .final-card .icbtn { animation-delay: 1s; }
+  body.ic .lp-last-cta .icbtn { animation-delay: .25s; }
+  body.ic .mbar.lp-mbar .icbtn { animation-delay: .75s; }
+  body.ic [data-lead-form] button[type="submit"], body.ic [data-zip-btn] { animation: lp-pulse-flat 2s ease-out infinite; }
+  body.ic [data-zip-btn] { animation-delay: .4s; }
+  body.ic .icbtn:is(:hover, :focus-visible), body.ic [data-lead-form] button[type="submit"]:is(:hover, :focus-visible), body.ic [data-zip-btn]:is(:hover, :focus-visible) { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { body.ic .icbtn, body.ic [data-lead-form] button[type="submit"], body.ic [data-zip-btn] { animation: none; } }
   .ic .lp-last-cta { background: var(--navy); color: #fff; text-align: center; padding: 34px 0 38px; }
   .ic .lp-last-cta .wrap { display: grid; justify-items: center; gap: 14px; }
   .ic .lp-last-line { font-family: var(--f-display); font-weight: 900; font-size: clamp(24px, 6vw, 34px); line-height: 1.1; margin: 0; color: #fff; }
@@ -464,6 +506,8 @@ const dykIcons: Record<string, string> = {
   :is(.ic, .icd) .lp7 .dyk-sources { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 14px; }
   :is(.ic, .icd) .lp7 .inv-bonus { background: #FFF8E1; }
   :is(.ic, .icd) .lp7 .g-big .seal { width: 190px; height: 190px; }
+  .ic .lp7 .g-big .seal-a { width: 210px; height: 229px; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
+  .ic .lp7 .lp-marker-sm { color: var(--ink); font-weight: 700; }
   :is(.ic, .icd) .lp7 .dyk-list { list-style: none; margin: 0 auto; padding: 0; max-width: 760px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
   :is(.ic, .icd) .lp7 .dyk-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 6px; justify-items: start; }
   :is(.ic, .icd) .lp7 .dyk-end { text-align: center; font-family: var(--f-display); font-weight: 900; font-size: 24px; margin-top: 24px; }
