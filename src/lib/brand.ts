@@ -5,6 +5,11 @@
 export const brand = {
   slug: "rt-olson-plumbing-heating-and-air-conditioning",
   displayName: "RT Olson Plumbing, Heating and Air Conditioning",
+  // THE BUSINESS NAME every name block prints (Santino 2026-12-06,
+  // scripts/site_name_match.py): Google's public name for the main profile,
+  // or the full new name once the rename switched the site. Read through
+  // src/lib/siteName.ts googleNameOr(). Empty = each block's older field.
+  googleName: "RT Olson Plumbing, Heating and Air Conditioning",
   shortName: "RT Olson Plumbing, Heating and Air Conditioning",
   legalName: "RT Olson Plumbing, Heating and Air Conditioning",
   domain: "rtolsonplumbing.com",

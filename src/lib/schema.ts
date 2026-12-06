@@ -4,6 +4,7 @@
 // the runtime view that Astro renders.
 
 import { brand, entityId } from "./brand";
+import { googleNameOr } from "./siteName";
 
 export type PageSchemaContext = {
   archetype: string;
@@ -83,7 +84,7 @@ function localBusiness(ctx: PageSchemaContext) {
     "@context": "https://schema.org",
     "@type": isCityService && IS_247 ? ["LocalBusiness", "EmergencyService"] : "LocalBusiness",
     "@id": entityId,
-    name: brand.displayName,
+    name: googleNameOr(brand.displayName),
     legalName: brand.legalName,
     alternateName: brand.shortName,
     url: brand.canonicalUrl,
@@ -150,7 +151,7 @@ function organization() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${brand.canonicalUrl}/#organization`,
-    name: brand.legalName,
+    name: googleNameOr(brand.legalName),
     alternateName: brand.shortName,
     url: brand.canonicalUrl,
     logo: { "@type": "ImageObject", url: brand.logoUrl },
@@ -210,7 +211,7 @@ function blogPosting(ctx: PageSchemaContext) {
   // `author`, from companies.account_owner_name) when we have one, else the
   // business. The publisher is the LocalBusiness entity itself (same @id as
   // the site-wide LocalBusiness node), not an anonymous Organization.
-  const bizName = brand.dbaName || brand.displayName;
+  const bizName = googleNameOr(brand.dbaName || brand.displayName);
   const author = ctx.author_name
     ? {
         "@type": "Person",
@@ -270,7 +271,7 @@ function videoObject(ctx: PageSchemaContext) {
     ...(ctx.video_transcript ? { transcript: ctx.video_transcript } : {}),
     publisher: {
       "@type": "Organization",
-      name: brand.displayName,
+      name: googleNameOr(brand.displayName),
       logo: { "@type": "ImageObject", url: brand.logoUrl },
     },
   };

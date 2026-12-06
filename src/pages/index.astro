@@ -20,6 +20,7 @@ import VideoTestimonials from "~/components/ui/VideoTestimonials.astro";
 import ProudlyServing from "~/components/ui/ProudlyServing.astro";
 import ReviewsSection from "~/components/ui/ReviewsSection.astro";
 import { brand } from "~/lib/brand";
+import { googleNameOr } from "~/lib/siteName";
 import homepageServices from "~/data/homepage-services.json";
 import { workPairs } from "~/data/work";
 
@@ -81,7 +82,7 @@ const faqItems = homeFaq();
 
   <VideoTestimonials />
 
-  <AboutSection imageSrc="/images/founders.webp" imageAlt={`${brand.displayName} technicians in front of a branded service van`}>
+  <AboutSection imageSrc="/images/founders.webp" imageAlt={`${googleNameOr(brand.displayName)} technicians in front of a branded service van`}>
     <p>
       {/* Vertical copy — never hardcode a trade phrase here (industry-bleed
           audit 2026-07-31: this paragraph shipped All Pro's plumbing identity

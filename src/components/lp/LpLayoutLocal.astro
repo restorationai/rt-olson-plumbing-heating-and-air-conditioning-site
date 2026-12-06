@@ -10,6 +10,7 @@
  */
 import "~/styles/global.css";
 import { brand } from "~/lib/brand";
+import { googleNameOr } from "~/lib/siteName";
 import Analytics from "~/components/Analytics.astro";
 import DniSwap from "~/components/DniSwap.astro";
 import { Phone, Star, Check, Quote } from "@lucide/astro";
@@ -82,7 +83,7 @@ const displayPhoneRaw = (brand as any).adsTrackingPhoneRaw ?? brand.phoneRaw;
       <div class="container-wide flex items-center justify-between">
         <a href="/" aria-label={brand.displayName} class="no-underline flex items-center max-w-[55%] md:max-w-none">
           {brand.logoUrl ? (
-            <img src={brand.logoUrl} alt={brand.displayName} class="h-9 md:h-11 w-auto shrink-0" loading="eager" />
+            <img src={brand.logoUrl} alt={googleNameOr(brand.displayName)} class="h-9 md:h-11 w-auto shrink-0" loading="eager" />
           ) : (
             <span class="font-black uppercase tracking-tight leading-[1.05] text-sm md:text-lg text-gray-900">{brand.displayName}</span>
           )}
@@ -156,7 +157,7 @@ const displayPhoneRaw = (brand as any).adsTrackingPhoneRaw ?? brand.phoneRaw;
       <section class="bg-gray-100 py-16 md:py-20">
         <div class="container-wide grid md:grid-cols-2 gap-10 items-center">
           <div class="aspect-[4/3] rounded-lg overflow-hidden bg-gray-200">
-            {featureImageUrl && <img src={featureImageUrl} alt={`${serviceLabel} at ${brand.displayName}`} class="w-full h-full object-cover" loading="lazy" />}
+            {featureImageUrl && <img src={featureImageUrl} alt={`${serviceLabel} at ${googleNameOr(brand.displayName)}`} class="w-full h-full object-cover" loading="lazy" />}
           </div>
           <div>
             <h2 class="text-gray-900 text-2xl md:text-3xl font-black mb-4 mt-0 leading-tight">{bodyContent.heading}</h2>
