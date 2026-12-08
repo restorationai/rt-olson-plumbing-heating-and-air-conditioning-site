@@ -1,8 +1,8 @@
 ---
 archetype: "service-landing"
-title: "All Plumbing Services in Corona | RT Olson Plumbing, Heating and Air Conditioning"
+title: "Plumber in Corona, CA: All Plumbing Services | RT Olson Plumbing, Heating and Air Conditioning"
 h1: "All Plumbing Services in Corona"
-meta_description: "Trusted all plumbing services in Corona and surrounding areas. Licensed and insured plumbing and HVAC pros, upfront pricing, free estimates. Call (951) 344-5596."
+meta_description: "Full-service plumber in Corona, CA: drains, leaks, repiping, water heaters, toilets and faucets, plus 24/7 emergency calls. Licensed and insured. Call (951) 344-5596."
 primary_keyword: "all plumbing services corona"
 secondary_keywords: []
 search_intent: "local_specialty"

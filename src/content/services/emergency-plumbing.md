@@ -1,8 +1,8 @@
 ---
 archetype: "service-landing"
-title: "24/7 Emergency Plumbing in Corona | RT Olson Plumbing, Heating and Air Conditioning"
+title: "24 Hour Emergency Plumber in Corona, CA | RT Olson Plumbing, Heating and Air Conditioning"
 h1: "24/7 Emergency Plumbing in Corona"
-meta_description: "Trusted emergency plumbing in Corona and surrounding areas. Licensed and insured plumbing and HVAC pros, upfront pricing, free estimates. Call (951) 344-5596."
+meta_description: "24 hour plumber in Corona, CA for burst pipes, sewer backups, major leaks and no hot water. We answer 24/7. Licensed and insured. Call (951) 344-5596."
 primary_keyword: "emergency plumbing corona"
 secondary_keywords: ["emergency plumber", "24 hour plumber", "after hours plumber", "plumber near me now", "same day plumbing repair"]
 search_intent: "local_emergency"

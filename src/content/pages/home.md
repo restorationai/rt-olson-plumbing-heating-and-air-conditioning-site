@@ -1,8 +1,8 @@
 ---
 archetype: "home"
-title: "Plumber in Corona, CA | RT Olson Plumbing, Heating and Air Conditioning"
+title: "24/7 Plumber in Corona, CA | RT Olson Plumbing, Heating and Air Conditioning"
 h1: "24/7 Plumber in Corona: Plumbing, Heating and Air"
-meta_description: "Your local Corona plumber for drain cleaning and hydro jetting, 24/7 emergency plumbing, leak detection and water heater repair, plus heating and air conditioning. Licensed and insured. Call (951) 344-5596."
+meta_description: "Your Corona plumber, 24/7: drain cleaning and hydro jetting, emergency plumbing, leak detection, water heaters, plus heating and AC. Licensed and insured. Call (951) 344-5596."
 primary_keyword: "plumber corona"
 secondary_keywords: ["plumber near me", "emergency plumber corona", "hvac company corona"]
 search_intent: "local_commercial"

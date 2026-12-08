@@ -1,16 +1,16 @@
 ---
 archetype: "service-landing"
-title: "Air Conditioning Repair in Corona | RT Olson Plumbing, Heating and Air Conditioning"
+title: "AC Repair & Capacitor Replacement in Corona, CA | RT Olson Plumbing, Heating and Air Conditioning"
 h1: "Air Conditioning Repair in Corona"
-meta_description: "Trusted air conditioning repair in Corona and surrounding areas. Licensed and insured plumbing and HVAC pros, upfront pricing, free estimates. Call (951) 344-5596."
+meta_description: "AC repair in Corona, CA, from AC capacitor and contactor replacement to refrigerant leaks and coil cleaning. Licensed and insured HVAC pros. Call (951) 344-5596."
 primary_keyword: "air conditioning repair corona"
-secondary_keywords: ["ac not cooling", "air conditioner repair", "central air repair", "ac refrigerant leak repair", "hvac repair near me"]
+secondary_keywords: ["ac capacitor replacement corona ca", "ac not cooling", "air conditioner repair", "central air repair", "ac refrigerant leak repair", "hvac repair near me"]
 search_intent: "local_commercial"
 priority: 9.0
 plan_hash: "2e2765075c150a86"
 generated_at: "2026-08-18T12:19:21.866433+00:00"
 manual_override: false
-internal_links: ["/services/", "/contact/", "/service-areas/anaheim-ca/ac-repair/", "/service-areas/chino-ca/ac-repair/", "/service-areas/fullerton-ca/ac-repair/", "/service-areas/norco-ca/ac-repair/", "/service-areas/ontario-ca/ac-repair/", "/service-areas/riverside-ca/ac-repair/", "/service-areas/santa-ana-ca/ac-repair/", "/service-areas/yorba-linda-ca/ac-repair/", "/blog/cooling/", "/blog/ac-repair-cost-in-corona-ca/", "/services/hvac-installation/"]
+internal_links: ["/services/", "/contact/", "/service-areas/anaheim-ca/ac-repair/", "/service-areas/chino-ca/ac-repair/", "/service-areas/fullerton-ca/ac-repair/", "/service-areas/norco-ca/ac-repair/", "/service-areas/ontario-ca/ac-repair/", "/service-areas/riverside-ca/ac-repair/", "/service-areas/santa-ana-ca/ac-repair/", "/service-areas/yorba-linda-ca/ac-repair/", "/blog/cooling/", "/blog/ac-repair-cost-in-corona-ca/", "/services/hvac-installation/", "/services/furnace-repair/"]
 breadcrumb: [{"name": "Home", "url": "/"}, {"name": "Services", "url": "/services/"}, {"name": "Air Conditioning Repair"}]
 faq: [{"question": "My AC is running but not cooling the house \u2014 what's most likely wrong?", "answer": "The most common causes are low refrigerant due to a leak, a dirty evaporator or condenser coil restricting heat transfer, or a failing capacitor preventing the compressor from running at full capacity. A technician will measure supply and return air temperatures and system pressures to narrow it down quickly \u2014 the symptom alone isn't enough to identify the cause without instruments."}, {"question": "Does homeowners insurance cover air conditioning repair?", "answer": "Standard homeowners insurance generally doesn't cover mechanical breakdown from normal wear, but it does typically cover AC damage caused by a covered peril such as a lightning strike, power surge, or storm. If your system was damaged by an external event, RT Olson Plumbing, Heating and Air Conditioning works with all insurance carriers and handles the documentation needed to support your claim \u2014 photos, equipment data, and a written scope of the damage."}, {"question": "How do I know if my AC needs refrigerant or just a cleaning?", "answer": "Both a dirty coil and low refrigerant can cause the same symptom \u2014 warm air and a system that runs continuously without cooling the space. The difference shows up on a gauge set: low refrigerant produces abnormally low suction pressure, while a dirty coil typically shows normal pressures with reduced airflow and a higher-than-expected supply air temperature. A technician can tell the difference in the first few minutes of a diagnostic."}, {"question": "My system is still running R-22. Is it worth repairing?", "answer": "R-22 was phased out of production in the U.S. in 2020, so the refrigerant itself is now expensive and available only from existing stockpiles. Whether a repair makes sense depends on the age of the equipment, the size of the leak, and the cost of the repair relative to a replacement. A technician should walk you through that math honestly \u2014 a $1,200 leak repair on a 15-year-old R-22 system may not be the best use of your money compared to a new R-410A system."}, {"question": "What should I do while waiting for an AC repair technician to arrive?", "answer": "Close blinds and curtains on south- and west-facing windows to reduce solar heat gain, and avoid running heat-generating appliances like ovens or dryers. If the system is short-cycling or making unusual noises, turn it off at the thermostat rather than letting it run \u2014 a compressor that's struggling can sustain additional damage if it keeps trying to start. Keep the area around the outdoor condenser clear so the technician has immediate access when they arrive."}]
 service_slug: "ac-repair"
@@ -45,6 +45,12 @@ A second common failure point is misdiagnosing an electrical problem as a refrig
 
 For systems still running R-22 (common in Corona homes built before 2010), parts availability and refrigerant cost are real factors. A technician should be honest about the [repair-versus-replace](/services/hvac-installation/) calculus on an aging R-22 system rather than performing a costly repair on equipment that's nearing the end of its serviceable life.
 
+## AC capacitor replacement in Corona
+
+A failing capacitor is one of the most common reasons an air conditioner in Corona quits on a hot afternoon. The capacitor gives the compressor and the condenser fan motor the jolt they need to start. When it weakens, you may hear the outdoor unit hum without the fan spinning, see the system short-cycle, or find the breaker tripped. Heat stress shortens a capacitor's life, which is why so many fail during Inland Empire heat waves.
+
+Replacing a capacitor is usually a same-visit repair, but it should follow a test under load, not a guess. We confirm the capacitor is the cause, match the replacement to the rating your system needs, safely discharge the old part, and check the contactor and compressor while we are there, because a weak capacitor can be a sign of a deeper electrical problem. For what a typical capacitor or contactor repair runs, see our guide to [AC repair cost in Corona](/blog/ac-repair-cost-in-corona-ca/).
+
 ## Seasonal and regional considerations
 
 Corona's climate means air conditioners run hard from May through October, and the Santa Ana wind events that push through the Inland Empire in fall and spring carry fine particulate that clogs condenser coils faster than in coastal climates. Systems that haven't had coils cleaned in two or more seasons often show their worst performance exactly when demand peaks, late June through August. Scheduling a diagnostic early in the cooling season, before the first heat wave, avoids the longest wait times and catches refrigerant or electrical issues before they become emergency calls on a 108°F afternoon.
@@ -53,4 +59,4 @@ Corona's climate means air conditioners run hard from May through October, and t
 
 RT Olson Plumbing, Heating and Air Conditioning is based in Corona and serves surrounding communities throughout the Inland Empire and western Riverside County, including Norco, Eastvale, Chino Hills, Riverside, Jurupa Valley, and Mira Loma. City-specific service pages are linked throughout the site for homeowners searching locally.
 
-If your AC is blowing warm air, short-cycling, or simply won't turn on, call (951) 344-5636 to schedule a diagnostic. We're available around the clock, license #997337.
+If your AC is blowing warm air, short-cycling, or simply won't turn on, call (951) 344-5596 to schedule a diagnostic. We're available around the clock, license #997337.

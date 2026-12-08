@@ -1,8 +1,8 @@
 ---
 archetype: "service-area-service"
-title: "24/7 Emergency Plumbing in Temecula, CA | RT Olson Plumbing, Heating and Air Conditioning"
+title: "24 Hour Emergency Plumber in Temecula, CA | RT Olson Plumbing, Heating and Air Conditioning"
 h1: "24/7 Emergency Plumbing in Temecula"
-meta_description: "Trusted emergency plumbing in Temecula, CA. Licensed and insured plumbing and HVAC pros, upfront pricing. Call (951) 344-5596."
+meta_description: "24 hour plumber in Temecula, CA for burst pipes, sewer backups, major leaks and no hot water. We answer 24/7. Licensed and insured. Call (951) 344-5596."
 primary_keyword: "emergency plumbing temecula"
 secondary_keywords: ["emergency plumber", "24 hour plumber", "after hours plumber", "plumber near me now", "same day plumbing repair"]
 search_intent: "local_emergency"
