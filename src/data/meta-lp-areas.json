@@ -55,7 +55,17 @@
     "Colton",
     "Meadowbrook",
     "Lakeland Village",
-    "San Antonio Heights"
+    "San Antonio Heights",
+    "Perris",
+    "Moreno Valley",
+    "Loma Linda",
+    "Romoland",
+    "Nuevo",
+    "Lakeview",
+    "Redlands",
+    "Homeland",
+    "Highland",
+    "Crestline"
   ],
   "zips": {
     "91701": [
@@ -131,8 +141,14 @@
       "Bloomington",
       "Rialto"
     ],
+    "92322": [
+      "Crestline"
+    ],
     "92324": [
       "Colton"
+    ],
+    "92325": [
+      "Crestline"
     ],
     "92335": [
       "Fontana",
@@ -146,10 +162,23 @@
       "Fontana"
     ],
     "92346": [
-      "San Bernardino"
+      "San Bernardino",
+      "Highland"
+    ],
+    "92350": [
+      "Loma Linda"
+    ],
+    "92354": [
+      "Loma Linda"
     ],
     "92369": [
       "San Bernardino"
+    ],
+    "92373": [
+      "Redlands"
+    ],
+    "92374": [
+      "Redlands"
     ],
     "92376": [
       "Rialto",
@@ -237,6 +266,21 @@
       "Winchester",
       "Hemet"
     ],
+    "92548": [
+      "Homeland"
+    ],
+    "92551": [
+      "Moreno Valley"
+    ],
+    "92553": [
+      "Moreno Valley"
+    ],
+    "92555": [
+      "Moreno Valley"
+    ],
+    "92557": [
+      "Moreno Valley"
+    ],
     "92562": [
       "Murrieta"
     ],
@@ -244,15 +288,21 @@
       "Murrieta",
       "French Valley"
     ],
+    "92567": [
+      "Nuevo",
+      "Lakeview"
+    ],
     "92570": [
       "Lake Elsinore",
       "Canyon Lake",
       "Lake Mathews",
       "Mead Valley",
-      "Meadowbrook"
+      "Meadowbrook",
+      "Perris"
     ],
     "92571": [
-      "March ARB"
+      "March ARB",
+      "Perris"
     ],
     "92582": [
       "San Jacinto"
@@ -266,7 +316,8 @@
       "Menifee"
     ],
     "92585": [
-      "Menifee"
+      "Menifee",
+      "Romoland"
     ],
     "92586": [
       "Menifee"
