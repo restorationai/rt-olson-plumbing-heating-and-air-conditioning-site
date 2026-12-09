@@ -331,6 +331,54 @@
   "modified": "2026-12-09",
   "published": "2026-08-18"
  },
+ "/service-areas/banning-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/banning-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/beaumont-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/beaumont-ca/ac-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/beaumont-ca/drain-cleaning/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/beaumont-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/beaumont-ca/water-heater-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/big-bear-lake-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/big-bear-lake-ca/attic-insulation/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/big-bear-lake-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/big-bear-lake-ca/furnace-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/big-bear-lake-ca/slab-leak-and-pipe-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
  "/service-areas/bloomington-ca/": {
   "modified": "2026-12-06",
   "published": "2026-09-03"
@@ -383,6 +431,22 @@
   "modified": "2026-12-09",
   "published": "2026-09-03"
  },
+ "/service-areas/cabazon-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/cabazon-ca/ac-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/cabazon-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/cabazon-ca/water-softeners-filtration/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
  "/service-areas/canyon-lake-ca/": {
   "modified": "2026-12-06",
   "published": "2026-09-03"
@@ -430,6 +494,14 @@
  "/service-areas/canyon-lake-ca/water-softeners-filtration/": {
   "modified": "2026-12-09",
   "published": "2026-09-03"
+ },
+ "/service-areas/cherry-valley-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/cherry-valley-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
  },
  "/service-areas/chino-ca/": {
   "modified": "2026-12-09",
@@ -707,6 +779,14 @@
   "modified": "2026-12-09",
   "published": "2026-09-03"
  },
+ "/service-areas/east-hemet-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/east-hemet-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
  "/service-areas/eastvale-ca/": {
   "modified": "2026-12-06",
   "published": "2026-09-03"
@@ -975,6 +1055,38 @@
   "modified": "2026-12-09",
   "published": "2026-09-03"
  },
+ "/service-areas/hesperia-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/hesperia-ca/ac-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/hesperia-ca/attic-insulation/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/hesperia-ca/drain-cleaning/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/hesperia-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/hesperia-ca/furnace-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/hesperia-ca/reverse-osmosis/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/hesperia-ca/water-softeners-filtration/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
  "/service-areas/highgrove-ca/": {
   "modified": "2026-12-09",
   "published": "2026-12-09"
@@ -1059,6 +1171,26 @@
   "modified": "2026-12-09",
   "published": "2026-12-09"
  },
+ "/service-areas/idyllwild-pine-cove-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/idyllwild-pine-cove-ca/attic-insulation/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/idyllwild-pine-cove-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/idyllwild-pine-cove-ca/furnace-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/idyllwild-pine-cove-ca/slab-leak-and-pipe-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
  "/service-areas/jurupa-valley-ca/": {
   "modified": "2026-12-06",
   "published": "2026-09-03"
@@ -1106,6 +1238,26 @@
  "/service-areas/jurupa-valley-ca/water-softeners-filtration/": {
   "modified": "2026-12-09",
   "published": "2026-09-03"
+ },
+ "/service-areas/lake-arrowhead-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/lake-arrowhead-ca/attic-insulation/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/lake-arrowhead-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/lake-arrowhead-ca/furnace-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/lake-arrowhead-ca/slab-leak-and-pipe-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
  },
  "/service-areas/lake-elsinore-ca/": {
   "modified": "2026-12-06",
@@ -2510,6 +2662,30 @@
  "/service-areas/yorba-linda-ca/water-softeners-filtration/": {
   "modified": "2026-12-09",
   "published": "2026-08-18"
+ },
+ "/service-areas/yucaipa-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/yucaipa-ca/ac-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/yucaipa-ca/drain-cleaning/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/yucaipa-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/yucaipa-ca/furnace-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/yucaipa-ca/water-heater-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
  },
  "/services/": {
   "modified": "2026-12-09",
