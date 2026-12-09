@@ -202,7 +202,7 @@
 # duplicate service merge 2026-09-30: /services/camera-inspections-of-drain-and-sewer-line/ folded into /services/sewer-camera-inspection/ (scripts/service_merge.py)
 /services/camera-inspections-of-drain-and-sewer-line /services/sewer-camera-inspection/ 301
 /services/camera-inspections-of-drain-and-sewer-line/ /services/sewer-camera-inspection/ 301
-/service-areas/anaheim-ca/camera-inspections-of-drain-and-sewer-line /service-areas/anaheim-ca/ 301
+/service-areas/anaheim-ca/camera-inspections-of-drain-and-sewer-line /service-areas/anaheim-ca/sewer-camera-inspection/ 301
 /service-areas/bloomington-ca/camera-inspections-of-drain-and-sewer-line /service-areas/bloomington-ca/ 301
 /service-areas/canyon-lake-ca/camera-inspections-of-drain-and-sewer-line /service-areas/canyon-lake-ca/ 301
 /service-areas/chino-ca/camera-inspections-of-drain-and-sewer-line /service-areas/chino-ca/ 301
@@ -225,12 +225,12 @@
 /service-areas/north-tustin-ca/camera-inspections-of-drain-and-sewer-line /service-areas/north-tustin-ca/ 301
 /service-areas/ontario-ca/camera-inspections-of-drain-and-sewer-line /service-areas/ontario-ca/ 301
 /service-areas/ontario-ranch-ca/camera-inspections-of-drain-and-sewer-line /service-areas/ontario-ranch-ca/ 301
-/service-areas/pomona-ca/camera-inspections-of-drain-and-sewer-line /service-areas/pomona-ca/ 301
+/service-areas/pomona-ca/camera-inspections-of-drain-and-sewer-line /service-areas/pomona-ca/sewer-camera-inspection/ 301
 /service-areas/rialto-ca/camera-inspections-of-drain-and-sewer-line /service-areas/rialto-ca/ 301
-/service-areas/riverside-ca/camera-inspections-of-drain-and-sewer-line /service-areas/riverside-ca/ 301
-/service-areas/san-bernardino-ca/camera-inspections-of-drain-and-sewer-line /service-areas/san-bernardino-ca/ 301
+/service-areas/riverside-ca/camera-inspections-of-drain-and-sewer-line /service-areas/riverside-ca/sewer-camera-inspection/ 301
+/service-areas/san-bernardino-ca/camera-inspections-of-drain-and-sewer-line /service-areas/san-bernardino-ca/sewer-camera-inspection/ 301
 /service-areas/san-jacinto-ca/camera-inspections-of-drain-and-sewer-line /service-areas/san-jacinto-ca/ 301
-/service-areas/santa-ana-ca/camera-inspections-of-drain-and-sewer-line /service-areas/santa-ana-ca/ 301
+/service-areas/santa-ana-ca/camera-inspections-of-drain-and-sewer-line /service-areas/santa-ana-ca/sewer-camera-inspection/ 301
 /service-areas/silverado-ca/camera-inspections-of-drain-and-sewer-line /service-areas/silverado-ca/ 301
 /service-areas/sun-city-ca/camera-inspections-of-drain-and-sewer-line /service-areas/sun-city-ca/ 301
 /service-areas/temecula-ca/camera-inspections-of-drain-and-sewer-line /service-areas/temecula-ca/ 301
@@ -242,7 +242,7 @@
 /service-areas/winchester-ca/camera-inspections-of-drain-and-sewer-line /service-areas/winchester-ca/ 301
 /service-areas/woodcrest-ca/camera-inspections-of-drain-and-sewer-line /service-areas/woodcrest-ca/ 301
 /service-areas/yorba-linda-ca/camera-inspections-of-drain-and-sewer-line /service-areas/yorba-linda-ca/ 301
-/service-areas/anaheim-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/anaheim-ca/ 301
+/service-areas/anaheim-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/anaheim-ca/sewer-camera-inspection/ 301
 /service-areas/bloomington-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/bloomington-ca/ 301
 /service-areas/canyon-lake-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/canyon-lake-ca/ 301
 /service-areas/chino-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/chino-ca/ 301
@@ -265,12 +265,12 @@
 /service-areas/north-tustin-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/north-tustin-ca/ 301
 /service-areas/ontario-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/ontario-ca/ 301
 /service-areas/ontario-ranch-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/ontario-ranch-ca/ 301
-/service-areas/pomona-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/pomona-ca/ 301
+/service-areas/pomona-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/pomona-ca/sewer-camera-inspection/ 301
 /service-areas/rialto-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/rialto-ca/ 301
-/service-areas/riverside-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/riverside-ca/ 301
-/service-areas/san-bernardino-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/san-bernardino-ca/ 301
+/service-areas/riverside-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/riverside-ca/sewer-camera-inspection/ 301
+/service-areas/san-bernardino-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/san-bernardino-ca/sewer-camera-inspection/ 301
 /service-areas/san-jacinto-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/san-jacinto-ca/ 301
-/service-areas/santa-ana-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/santa-ana-ca/ 301
+/service-areas/santa-ana-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/santa-ana-ca/sewer-camera-inspection/ 301
 /service-areas/silverado-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/silverado-ca/ 301
 /service-areas/sun-city-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/sun-city-ca/ 301
 /service-areas/temecula-ca/camera-inspections-of-drain-and-sewer-line/ /service-areas/temecula-ca/ 301

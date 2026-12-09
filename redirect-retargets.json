@@ -1,10 +1,4 @@
 {
- "/service-areas/anaheim-ca/camera-inspections-of-drain-and-sewer-line": {
-  "planned": "/service-areas/anaheim-ca/sewer-camera-inspection/",
-  "now": "/service-areas/anaheim-ca/",
-  "why": "dead-target heal (backfill)",
-  "at": "2026-10-03"
- },
  "/service-areas/bloomington-ca/camera-inspections-of-drain-and-sewer-line": {
   "planned": "/service-areas/bloomington-ca/sewer-camera-inspection/",
   "now": "/service-areas/bloomington-ca/",
@@ -137,39 +131,15 @@
   "why": "dead-target heal (backfill)",
   "at": "2026-10-03"
  },
- "/service-areas/pomona-ca/camera-inspections-of-drain-and-sewer-line": {
-  "planned": "/service-areas/pomona-ca/sewer-camera-inspection/",
-  "now": "/service-areas/pomona-ca/",
-  "why": "dead-target heal (backfill)",
-  "at": "2026-10-03"
- },
  "/service-areas/rialto-ca/camera-inspections-of-drain-and-sewer-line": {
   "planned": "/service-areas/rialto-ca/sewer-camera-inspection/",
   "now": "/service-areas/rialto-ca/",
   "why": "dead-target heal (backfill)",
   "at": "2026-10-03"
  },
- "/service-areas/riverside-ca/camera-inspections-of-drain-and-sewer-line": {
-  "planned": "/service-areas/riverside-ca/sewer-camera-inspection/",
-  "now": "/service-areas/riverside-ca/",
-  "why": "dead-target heal (backfill)",
-  "at": "2026-10-03"
- },
- "/service-areas/san-bernardino-ca/camera-inspections-of-drain-and-sewer-line": {
-  "planned": "/service-areas/san-bernardino-ca/sewer-camera-inspection/",
-  "now": "/service-areas/san-bernardino-ca/",
-  "why": "dead-target heal (backfill)",
-  "at": "2026-10-03"
- },
  "/service-areas/san-jacinto-ca/camera-inspections-of-drain-and-sewer-line": {
   "planned": "/service-areas/san-jacinto-ca/sewer-camera-inspection/",
   "now": "/service-areas/san-jacinto-ca/",
-  "why": "dead-target heal (backfill)",
-  "at": "2026-10-03"
- },
- "/service-areas/santa-ana-ca/camera-inspections-of-drain-and-sewer-line": {
-  "planned": "/service-areas/santa-ana-ca/sewer-camera-inspection/",
-  "now": "/service-areas/santa-ana-ca/",
   "why": "dead-target heal (backfill)",
   "at": "2026-10-03"
  },
