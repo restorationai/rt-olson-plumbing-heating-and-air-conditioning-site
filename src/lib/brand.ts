@@ -77,7 +77,7 @@ export const brand = {
   gbpReviews: [
     { author: "Christine", rating: 5, text: "Reasonable cost. Very helpful. Serviceman who came to my very respectful and has full knowledge of what he's doing. Will use them again.", when: "December 2026" },
     { author: "Sandra", rating: 5, text: "Very courteous and understanding crew", when: "December 2026" },
-    { author: "Said", rating: 5, text: "Fantastic service! Tim showed up right on time, diagnosed the issue with our central heating, and got everything running smoothly again. He completely saved our weekend! Thanks again, Tim—highly recommend!", when: "November 2026" },
+    { author: "Said", rating: 5, text: "Fantastic service! Tim showed up right on time, diagnosed the issue with our central heating, and got everything running smoothly again. He completely saved our weekend! Thanks again, Tim: highly recommend!", when: "November 2026" },
     { author: "Andy", rating: 4, text: "RT Olson’s crew did an excellent job of replacing our laundry room washer hook ups when we had to replace our washing machine… the plumbing problem was unexpected but, the RT guys made it an easy fix… I’d use them again if needed!", when: "November 2026" },
     { author: "Elizabeth", rating: 5, text: "Professional, honest, and excellent workmanship. Also, prices are affordable. My go to plumber.", when: "November 2026" },
     { author: "Frank", rating: 5, text: "Bob and his team have provided outstanding service throughout the years for me at 2 different homes and several service calls. Bob gets personally involved and responds immediately and most importantly resolves any issues that may arise during the service calls. Thank you Bob and team including his…", when: "November 2026" },
@@ -90,7 +90,7 @@ export const brand = {
   tradeNoun: "plumbing",
   specialistPhrase: "Plumbing, Heating & Air Specialists",
   announcementSuffix: "24/7 Emergency Service",
-  homeAboutBlurb: "RT Olson Plumbing, Heating and Air Conditioning serves Corona and the surrounding CA area with full-service plumbing, heating, and air conditioning. From emergency plumbing repairs, drain cleaning, and water heater service to complete AC and furnace installation, our technicians handle it all — and we answer the phone 24/7, so help is on the way the moment something goes wrong.",
+  homeAboutBlurb: "RT Olson Plumbing, Heating and Air Conditioning serves Corona and the surrounding CA area with full-service plumbing, heating, and air conditioning. From emergency plumbing repairs, drain cleaning, and water heater service to complete AC and furnace installation, our technicians handle it all, and we answer the phone 24/7, so help is on the way the moment something goes wrong.",
 } as const;
 
 export const entityId = `${brand.canonicalUrl}/#identity`;

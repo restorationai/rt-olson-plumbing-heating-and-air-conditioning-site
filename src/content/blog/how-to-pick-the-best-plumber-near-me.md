@@ -40,9 +40,9 @@ This post deliberately skips the deep dive on license verification because that 
 
 For jobs under $200 (a straightforward toilet flapper, a supply line swap), one reputable company is usually enough. For anything over $300, get at least two written quotes. For major work like a water heater installation, a slab leak repair, or a whole-house repipe, three quotes is a reasonable standard.
 
-The reason isn't just price comparison. Getting multiple quotes teaches you the vocabulary of the job. When two plumbers both mention a specific part or step and a third does not, that's a signal worth asking about. "The other quotes included a drip pan and expansion tank -- why isn't that in yours?" is a question that reveals a lot about how a contractor operates.
+The reason isn't just price comparison. Getting multiple quotes teaches you the vocabulary of the job. When two plumbers both mention a specific part or step and a third does not, that's a signal worth asking about. "The other quotes included a drip pan and expansion tank: why isn't that in yours?" is a question that reveals a lot about how a contractor operates.
 
-Do plumbers give free estimates? Some do, some charge a diagnostic or trip fee, especially for emergency calls or complex leak detection. A trip fee is not a red flag on its own -- it covers a technician's time and fuel. What matters is that the fee is disclosed upfront and credited toward the job if you proceed.
+Do plumbers give free estimates? Some do, some charge a diagnostic or trip fee, especially for emergency calls or complex leak detection. A trip fee is not a red flag on its own: it covers a technician's time and fuel. What matters is that the fee is disclosed upfront and credited toward the job if you proceed.
 
 ## What Should a Plumbing Estimate Actually Include?
 
@@ -54,14 +54,14 @@ Here is what a complete estimate covers:
 
 1. **Itemized parts list** with model numbers or specifications where relevant ("50-gallon Bradford White electric, model RE250T6-1NCWW" beats "water heater").
 2. **Labor hours or a flat-rate total** with a clear scope of work (what is included, what is not).
-3. **Permit line item** -- many jurisdictions require permits for water heater replacements, gas line work, and repiping. A contractor who skips permits to save you money is saving themselves paperwork at your expense.
+3. **Permit line item**: many jurisdictions require permits for water heater replacements, gas line work, and repiping. A contractor who skips permits to save you money is saving themselves paperwork at your expense.
 4. **Disposal fee** for old equipment haul-away.
-5. **Call-out or trip fee** -- confirm whether it is included in the total or added on top.
-6. **Warranty terms** -- both on parts (manufacturer warranty) and labor (contractor warranty). One year on labor is common for installation work.
+5. **Call-out or trip fee**: confirm whether it is included in the total or added on top.
+6. **Warranty terms**: both on parts (manufacturer warranty) and labor (contractor warranty). One year on labor is common for installation work.
 
 ## Flat Rate vs Hourly Plumbing Pricing: Which Is Better?
 
-Flat-rate pricing means you pay a fixed price for a defined job regardless of how long it takes. Hourly pricing means you pay for time and materials, with the final bill depending on how long the work runs. Neither model is inherently better -- what matters is transparency.
+Flat-rate pricing means you pay a fixed price for a defined job regardless of how long it takes. Hourly pricing means you pay for time and materials, with the final bill depending on how long the work runs. Neither model is inherently better: what matters is transparency.
 
 Flat rate works well for standard jobs with predictable scope: water heater replacements, toilet installations, drain cleaning with a drum auger. You know the number before work starts, and an efficient technician doesn't cost you extra.
 
@@ -80,10 +80,10 @@ Several warning signs consistently appear before a bad plumbing hire. Recognizin
 - The estimate is verbal only. If it isn't in writing, it doesn't exist.
 - They pressure you to decide immediately, especially by claiming the price is only good "right now."
 - They suggest skipping permits to save money. Unpermitted work can void your homeowner's insurance and create problems at resale.
-- They have no verifiable business history -- no reviews, no address, no license you can look up.
+- They have no verifiable business history: no reviews, no address, no license you can look up.
 - They quote dramatically lower than every other estimate without explaining why.
 
-That last point deserves its own paragraph. A bid that comes in 40% below the others is not a deal -- it's a question. Either the scope is incomplete, the materials are substandard, the labor is unlicensed, or the contractor plans to find reasons to charge more once work is underway. Ask what the low bidder is leaving out. The answer tells you everything.
+That last point deserves its own paragraph. A bid that comes in 40% below the others is not a deal: it's a question. Either the scope is incomplete, the materials are substandard, the labor is unlicensed, or the contractor plans to find reasons to charge more once work is underway. Ask what the low bidder is leaving out. The answer tells you everything.
 
 ## Should You Always Take the Lowest Plumbing Bid?
 
@@ -106,7 +106,7 @@ Keep this short list ready before any plumbing call:
 
 That last question is underused. On jobs that involve opening walls, accessing a slab, or diagnosing a leak, surprises happen. A good contractor has a clear process for stopping, calling you, and getting written authorization before the scope expands. A contractor who just keeps working and presents a larger bill at the end is a contractor to avoid.
 
-For jobs involving [leak detection](/services/leak-detection/) or drain issues, also ask whether they use a camera to document conditions before and after -- that footage protects both of you if there's ever a dispute about what was found.
+For jobs involving [leak detection](/services/leak-detection/) or drain issues, also ask whether they use a camera to document conditions before and after: that footage protects both of you if there's ever a dispute about what was found.
 
 If you need help now, RT Olson Plumbing, Heating and Air Conditioning is a licensed plumbing and HVAC contractor (CA License 997337) serving Corona and surrounding communities 24/7. You can review our [full list of services](/services/) or [contact us directly](/contact/) to request a written estimate.
 

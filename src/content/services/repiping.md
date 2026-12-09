@@ -53,12 +53,12 @@ Typical costs for a whole-house repipe vary with home size, pipe material, fixtu
 
 | Scenario | Typical range |
 |---|---|
-| Small home (2 bed/1 bath), PEX | $4,000 – $7,000 |
-| Mid-size home (3 bed/2 bath), PEX | $7,000 – $12,000 |
-| Mid-size home (3 bed/2 bath), copper | $9,000 – $15,000 |
-| Larger home (4+ bed, 3+ bath), PEX | $12,000 – $20,000 |
-| Polybutylene or galvanized full replacement, any size | Add $1,500 – $3,500 for additional access and disposal |
-| Drywall patching and paint (if separate scope) | $1,500 – $4,000 depending on access-point count |
+| Small home (2 bed/1 bath), PEX | $4,000 to $7,000 |
+| Mid-size home (3 bed/2 bath), PEX | $7,000 to $12,000 |
+| Mid-size home (3 bed/2 bath), copper | $9,000 to $15,000 |
+| Larger home (4+ bed, 3+ bath), PEX | $12,000 to $20,000 |
+| Polybutylene or galvanized full replacement, any size | Add $1,500 to $3,500 for additional access and disposal |
+| Drywall patching and paint (if separate scope) | $1,500 to $4,000 depending on access-point count |
 
 Every home is different, and RT Olson provides a written scope of work with line-item pricing before any work begins. As for insurance: standard homeowners policies generally do not cover elective repiping, but if deteriorated pipe has caused water damage, a slow leak behind a wall, for example, the resulting damage may be a covered loss even when the pipe replacement itself is not. We document pipe condition thoroughly so you have what you need for that conversation with your carrier.
 

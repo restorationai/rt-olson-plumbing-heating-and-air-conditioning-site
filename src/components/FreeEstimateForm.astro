@@ -41,7 +41,7 @@ const tight = compact || bare;
         </h2>
         {!tight && (
           <p class="text-white/75 text-lg mb-0">
-            Tell us what happened and we'll get back to you fast — usually within one business hour.
+            Tell us what happened and we'll get back to you fast, usually within one business hour.
           </p>
         )}
         <p class="mt-4 mb-0">
@@ -94,7 +94,7 @@ const tight = compact || bare;
           <textarea
             name="description" rows={tight ? 3 : 4} maxlength="2000"
             class="w-full min-w-0 rounded-md border border-slate-300 bg-white px-4 py-3 text-base font-normal normal-case tracking-normal text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:outline-none resize-y"
-            placeholder="Briefly describe the damage — e.g. burst pipe in the kitchen, standing water in the basement…"
+            placeholder="Briefly describe the damage, e.g. burst pipe in the kitchen, standing water in the basement…"
           ></textarea>
         </label>
 
@@ -264,11 +264,11 @@ const tight = compact || bare;
               form.replaceChildren(panel);
               try { panel.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (err) {}
             } else {
-              show("Something went wrong sending your request. Please call us instead — it's faster anyway.", false);
+              show("Something went wrong sending your request. Please call us instead: it's faster anyway.", false);
             }
           })
           .catch(function () {
-            show("Something went wrong sending your request. Please call us instead — it's faster anyway.", false);
+            show("Something went wrong sending your request. Please call us instead: it's faster anyway.", false);
           })
           .finally(function () {
             if (btn) { btn.disabled = false; btn.textContent = "Get My Free Estimate"; }
