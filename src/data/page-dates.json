@@ -639,6 +639,26 @@
   "modified": "2026-12-09",
   "published": "2026-10-03"
  },
+ "/service-areas/crestline-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/crestline-ca/attic-insulation/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/crestline-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/crestline-ca/furnace-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/crestline-ca/slab-leak-and-pipe-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
  "/service-areas/diamond-bar-ca/": {
   "modified": "2026-12-06",
   "published": "2026-09-03"
@@ -987,6 +1007,34 @@
   "modified": "2026-12-09",
   "published": "2026-12-09"
  },
+ "/service-areas/highland-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/highland-ca/ac-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/highland-ca/drain-cleaning/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/highland-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/highland-ca/furnace-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/highland-ca/repiping/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/highland-ca/water-heater-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
  "/service-areas/home-gardens-ca/": {
   "modified": "2026-12-06",
   "published": "2026-10-02"
@@ -994,6 +1042,22 @@
  "/service-areas/home-gardens-ca/emergency-plumbing/": {
   "modified": "2026-12-09",
   "published": "2026-10-02"
+ },
+ "/service-areas/homeland-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/homeland-ca/ac-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/homeland-ca/attic-insulation/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/homeland-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
  },
  "/service-areas/jurupa-valley-ca/": {
   "modified": "2026-12-06",
@@ -1104,6 +1168,38 @@
   "published": "2026-12-09"
  },
  "/service-areas/lakeland-village-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/lakeview-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/lakeview-ca/ac-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/lakeview-ca/attic-insulation/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/lakeview-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/loma-linda-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/loma-linda-ca/drain-cleaning/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/loma-linda-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/loma-linda-ca/repiping/": {
   "modified": "2026-12-09",
   "published": "2026-12-09"
  },
@@ -1295,6 +1391,38 @@
   "modified": "2026-12-09",
   "published": "2026-09-03"
  },
+ "/service-areas/moreno-valley-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/moreno-valley-ca/ac-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/moreno-valley-ca/attic-insulation/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/moreno-valley-ca/drain-cleaning/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/moreno-valley-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/moreno-valley-ca/furnace-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/moreno-valley-ca/leak-detection/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/moreno-valley-ca/water-heater-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
  "/service-areas/murrieta-ca/": {
   "modified": "2026-12-06",
   "published": "2026-09-03"
@@ -1407,6 +1535,22 @@
   "modified": "2026-12-09",
   "published": "2026-09-20"
  },
+ "/service-areas/nuevo-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/nuevo-ca/ac-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/nuevo-ca/attic-insulation/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/nuevo-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
  "/service-areas/ontario-ca/": {
   "modified": "2026-12-09",
   "published": "2026-08-18"
@@ -1515,6 +1659,26 @@
   "modified": "2026-12-09",
   "published": "2026-09-03"
  },
+ "/service-areas/perris-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/perris-ca/ac-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/perris-ca/attic-insulation/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/perris-ca/drain-cleaning/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/perris-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
  "/service-areas/pomona-ca/": {
   "modified": "2026-12-06",
   "published": "2026-09-03"
@@ -1612,6 +1776,38 @@
   "published": "2026-12-09"
  },
  "/service-areas/rancho-cucamonga-ca/water-heater-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/redlands-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/redlands-ca/ac-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/redlands-ca/drain-cleaning/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/redlands-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/redlands-ca/furnace-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/redlands-ca/leak-detection/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/redlands-ca/repiping/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/redlands-ca/water-heater-repair/": {
   "modified": "2026-12-09",
   "published": "2026-12-09"
  },
@@ -1726,6 +1922,22 @@
  "/service-areas/riverside-ca/water-softeners-filtration/": {
   "modified": "2026-12-09",
   "published": "2026-08-18"
+ },
+ "/service-areas/romoland-ca/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/romoland-ca/ac-repair/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/romoland-ca/attic-insulation/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
+ },
+ "/service-areas/romoland-ca/emergency-plumbing/": {
+  "modified": "2026-12-09",
+  "published": "2026-12-09"
  },
  "/service-areas/san-antonio-heights-ca/": {
   "modified": "2026-12-09",
