@@ -65,7 +65,17 @@
     "Redlands",
     "Homeland",
     "Highland",
-    "Crestline"
+    "Crestline",
+    "Yucaipa",
+    "Lake Arrowhead",
+    "Cherry Valley",
+    "Beaumont",
+    "East Hemet",
+    "Banning",
+    "Hesperia",
+    "Cabazon",
+    "Big Bear Lake",
+    "Idyllwild-Pine Cove"
   ],
   "zips": {
     "91701": [
@@ -133,13 +143,32 @@
       "Pomona",
       "Diamond Bar"
     ],
+    "92220": [
+      "Banning"
+    ],
+    "92223": [
+      "Cherry Valley",
+      "Beaumont"
+    ],
+    "92230": [
+      "Cabazon"
+    ],
     "92313": [
       "Grand Terrace"
+    ],
+    "92315": [
+      "Big Bear Lake"
     ],
     "92316": [
       "Fontana",
       "Bloomington",
       "Rialto"
+    ],
+    "92317": [
+      "Lake Arrowhead"
+    ],
+    "92321": [
+      "Lake Arrowhead"
     ],
     "92322": [
       "Crestline"
@@ -161,12 +190,18 @@
     "92337": [
       "Fontana"
     ],
+    "92345": [
+      "Hesperia"
+    ],
     "92346": [
       "San Bernardino",
       "Highland"
     ],
     "92350": [
       "Loma Linda"
+    ],
+    "92352": [
+      "Lake Arrowhead"
     ],
     "92354": [
       "Loma Linda"
@@ -186,6 +221,18 @@
     ],
     "92377": [
       "Rialto"
+    ],
+    "92378": [
+      "Lake Arrowhead"
+    ],
+    "92385": [
+      "Lake Arrowhead"
+    ],
+    "92391": [
+      "Lake Arrowhead"
+    ],
+    "92399": [
+      "Yucaipa"
     ],
     "92401": [
       "San Bernardino"
@@ -262,12 +309,18 @@
     "92543": [
       "Hemet"
     ],
+    "92544": [
+      "East Hemet"
+    ],
     "92545": [
       "Winchester",
       "Hemet"
     ],
     "92548": [
       "Homeland"
+    ],
+    "92549": [
+      "Idyllwild-Pine Cove"
     ],
     "92551": [
       "Moreno Valley"
