@@ -85,9 +85,13 @@
     "Irvine",
     "Orange",
     "Rancho Mission Viejo",
-    "Newport Beach"
+    "Newport Beach",
+    "Huntington Beach"
   ],
   "zips": {
+    "90742": [
+      "Huntington Beach"
+    ],
     "91701": [
       "Rancho Cucamonga"
     ],
@@ -462,6 +466,18 @@
     ],
     "92625": [
       "Newport Beach"
+    ],
+    "92646": [
+      "Huntington Beach"
+    ],
+    "92647": [
+      "Huntington Beach"
+    ],
+    "92648": [
+      "Huntington Beach"
+    ],
+    "92649": [
+      "Huntington Beach"
     ],
     "92657": [
       "Newport Beach"
