@@ -75,7 +75,17 @@
     "Hesperia",
     "Cabazon",
     "Big Bear Lake",
-    "Idyllwild-Pine Cove"
+    "Idyllwild-Pine Cove",
+    "Lake Riverside",
+    "Big Bear City",
+    "Cathedral City",
+    "Homestead Valley",
+    "Indio Hills",
+    "La Quinta",
+    "Irvine",
+    "Orange",
+    "Rancho Mission Viejo",
+    "Newport Beach"
   ],
   "zips": {
     "91701": [
@@ -153,8 +163,29 @@
     "92230": [
       "Cabazon"
     ],
+    "92234": [
+      "Cathedral City"
+    ],
+    "92241": [
+      "Indio Hills"
+    ],
+    "92253": [
+      "La Quinta"
+    ],
+    "92276": [
+      "Cathedral City"
+    ],
+    "92284": [
+      "Homestead Valley"
+    ],
+    "92285": [
+      "Homestead Valley"
+    ],
     "92313": [
       "Grand Terrace"
+    ],
+    "92314": [
+      "Big Bear City"
     ],
     "92315": [
       "Big Bear Lake"
@@ -227,6 +258,9 @@
     ],
     "92385": [
       "Lake Arrowhead"
+    ],
+    "92386": [
+      "Big Bear City"
     ],
     "92391": [
       "Lake Arrowhead"
@@ -305,6 +339,9 @@
     ],
     "92532": [
       "Lake Elsinore"
+    ],
+    "92536": [
+      "Lake Riverside"
     ],
     "92543": [
       "Hemet"
@@ -396,6 +433,51 @@
       "French Valley",
       "Winchester"
     ],
+    "92602": [
+      "Irvine"
+    ],
+    "92603": [
+      "Irvine"
+    ],
+    "92604": [
+      "Irvine"
+    ],
+    "92606": [
+      "Irvine"
+    ],
+    "92612": [
+      "Irvine"
+    ],
+    "92614": [
+      "Irvine"
+    ],
+    "92617": [
+      "Irvine"
+    ],
+    "92618": [
+      "Irvine"
+    ],
+    "92620": [
+      "Irvine"
+    ],
+    "92625": [
+      "Newport Beach"
+    ],
+    "92657": [
+      "Newport Beach"
+    ],
+    "92660": [
+      "Newport Beach"
+    ],
+    "92661": [
+      "Newport Beach"
+    ],
+    "92662": [
+      "Newport Beach"
+    ],
+    "92663": [
+      "Newport Beach"
+    ],
     "92676": [
       "Silverado",
       "Trabuco Canyon",
@@ -404,6 +486,12 @@
     ],
     "92678": [
       "Trabuco Canyon"
+    ],
+    "92694": [
+      "Rancho Mission Viejo"
+    ],
+    "92697": [
+      "Irvine"
     ],
     "92701": [
       "Santa Ana"
@@ -468,6 +556,21 @@
     ],
     "92861": [
       "Villa Park"
+    ],
+    "92865": [
+      "Orange"
+    ],
+    "92866": [
+      "Orange"
+    ],
+    "92867": [
+      "Orange"
+    ],
+    "92868": [
+      "Orange"
+    ],
+    "92869": [
+      "Orange"
     ],
     "92879": [
       "Corona",
