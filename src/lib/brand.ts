@@ -75,14 +75,14 @@ export const brand = {
   // GBP rating fields — synced from the live Google Business Profile by
   // scripts/sync_brand_reviews.py; never hand-edited (real ratings only).
   gbpRatingValue: "4.9",
-  gbpReviewCount: "630",
+  gbpReviewCount: "631",
   gbpReviews: [
+    { author: "Ming", rating: 5, text: "Fernando and Allen were very professional and had a great work attitude. They came twice and made sure the job was done right. In the end, we could see the pipe was much cleaner. I strongly recommend this company.👍😄", when: "December 2026" },
     { author: "Christine", rating: 5, text: "Reasonable cost. Very helpful. Serviceman who came to my very respectful and has full knowledge of what he's doing. Will use them again.", when: "December 2026" },
     { author: "Sandra", rating: 5, text: "Very courteous and understanding crew", when: "December 2026" },
     { author: "Said", rating: 5, text: "Fantastic service! Tim showed up right on time, diagnosed the issue with our central heating, and got everything running smoothly again. He completely saved our weekend! Thanks again, Tim: highly recommend!", when: "November 2026" },
     { author: "Andy", rating: 4, text: "RT Olson’s crew did an excellent job of replacing our laundry room washer hook ups when we had to replace our washing machine… the plumbing problem was unexpected but, the RT guys made it an easy fix… I’d use them again if needed!", when: "November 2026" },
     { author: "Elizabeth", rating: 5, text: "Professional, honest, and excellent workmanship. Also, prices are affordable. My go to plumber.", when: "November 2026" },
-    { author: "Frank", rating: 5, text: "Bob and his team have provided outstanding service throughout the years for me at 2 different homes and several service calls. Bob gets personally involved and responds immediately and most importantly resolves any issues that may arise during the service calls. Thank you Bob and team including his…", when: "November 2026" },
   ] as { author: string; rating: number; text: string; when: string }[],
   tagline: "Plumbing, heating & air services in Corona, CA.",
   ctaLabel: "24/7 Emergency Line",
