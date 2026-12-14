@@ -14,6 +14,9 @@
  *  - the REAL claims count (/api/lp-claims), fetched only when a page carries a
  *    [data-claimed-*] line or [data-spots*] counter. Spots show ONLY with Bob's
  *    confirmed capacity, on every host (no staging placeholder, Santino 12-04).
+ *    Scarcity is shown ONLY as what's LEFT ("{left} of {limit} left", Santino 12-14): the
+ *    [data-claimed-*] hooks stay for the count fetch, but no page may render a visible
+ *    "N customers claimed" line (tests/test_lp_scarcity_left.py).
  * Kept outside the .icx wrapper so the Ironclad element styles never touch it.
  */
 import { brand } from "~/lib/brand";
