@@ -108,7 +108,9 @@ const rosette = (() => {
 // path shows it only with confirmed capacity (real weekly count), the staging demo only on
 // the staging host (lpDemo). Nothing shows it by default.
 const SP = OFFER_FLAGS.spots;
-const [spotsPre, spotsPost] = SP.line.replace("{limit}", String(SP.capacity)).split("{left}");
+// {limit} is its own span so the offer's limit can fill it (MetaLpRuntime, offer scarcity, Santino 12-13)
+const [spotsPre, spotsPost] = SP.line.split("{left}");
+const [spotsMid, spotsEnd] = spotsPost.split("{limit}");
 const team = img("team-van");
 const customersServed = META_LP.customersServed;
 const goldStar = `<svg class="check" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.1 6.7.85-4.9 4.65 1.25 6.6L12 17.2l-6 3.2 1.25-6.6L2.35 9.15l6.7-.85L12 2.2Z" fill="#F5B301" stroke="#B7860B" stroke-width="1"/></svg>`;
@@ -137,7 +139,7 @@ const dykIcons: Record<string, string> = {
         {regular > 0 && <p class="reg-line" aria-label={`Regular price $${regular}`}>reg. <s>${regular}</s></p>}
         <a class="icbtn hero-cta" href="#claim" data-open-quiz>{CTA}<small>{ctaSmall}</small></a>
         <p class="hero-rating" aria-label={`Rated ${gr.avg} out of 5 from ${gr.total} Google reviews`}>{gr.avg}<span class="star">★</span> from {gr.total} Google reviews</p>
-        <p class="scarcity" data-spots style="display:none">{spotsPre}<span class="num" data-spots-left></span>{spotsPost}</p>
+        <p class="scarcity" data-spots style="display:none">{spotsPre}<span class="num" data-spots-left></span>{spotsMid}<span data-spots-limit>{SP.capacity}</span>{spotsEnd}</p>
         {!quizInline && <MetaBeforeAfter />}
       </div>
 

@@ -34,7 +34,7 @@ const icons = {
 };
 ---
 <div class={`lp-sticky lp-top-${stack}`}>
-  <div class="lp-cdbar" role="timer" aria-label="Last chance: this week's deal ends Sunday at 11:59 PM">
+  <div class="lp-cdbar" data-offer-timer role="timer" aria-label="Last chance: this week's deal ends Sunday at 11:59 PM">
     <span class="lp-cd-lead">LAST CHANCE! DEAL ENDS IN:</span>
     <span class="lp-cd-units" aria-hidden="true">
       <span class="lp-cd-unit" data-cd-days><small>Days</small><span><Fragment set:html={tiles("d")} /></span></span>

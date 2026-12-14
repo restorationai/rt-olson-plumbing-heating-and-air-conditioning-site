@@ -16,6 +16,7 @@ import "~/styles/ironclad.css";
 import MetaTopBar from "~/components/lp/MetaTopBar.astro";
 import MetaLpTracking from "~/components/lp/MetaLpTracking.astro";
 import MetaLpLeadScript from "~/components/lp/MetaLpLeadScript.astro";
+import MetaOfferConfig from "~/components/lp/MetaOfferConfig.astro";
 import { brand } from "~/lib/brand";
 import { META_LP } from "~/data/meta-lp";
 import { Phone } from "@lucide/astro";
@@ -95,5 +96,6 @@ const license = (brand.licenseNumbers || [])[0] || "";
     </div>}
 
     <MetaLpLeadScript />
+    <MetaOfferConfig offer={(META_LP as any).offer} />
   </body>
 </html>
