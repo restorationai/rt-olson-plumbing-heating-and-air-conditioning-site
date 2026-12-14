@@ -37,13 +37,38 @@ interface Props {
   heroImageUrl?: string;
   featureImageUrl?: string;
   closingImageUrl?: string;
+  // OFFER + GUARANTEE SLOT (Marketing 12-13, landing-page rule): filled ONLY with
+  // the client's own confirmed words (via CSM). Empty strings = nothing renders.
+  offer?: { headline?: string; detail?: string; terms?: string };
+  guarantee?: { text?: string; terms?: string };
+  // Lead form posting to the site's own /api/estimate (same handler, spam gates
+  // and x-rankai-test contract as the main site form). Absent = call-only page.
+  form?: { heading?: string; intro?: string; button?: string };
+  // Real Google reviews from brand.gbpReviews (synced by sync_brand_reviews.py).
+  // Used only when the entry has no reviews of its own.
+  brandReviews?: { heading?: string; max?: number };
 }
 
 const {
   h1, metaTitle, metaDescription, heroSubtitle, heroCta = "Call Now", serviceLabel, city, state,
-  heroTrust = [], bodyContent, rates, why, reviews, steps, closing,
-  heroImageUrl, featureImageUrl, closingImageUrl,
+  heroTrust = [], bodyContent, rates, why, steps, closing,
+  heroImageUrl, featureImageUrl, closingImageUrl, offer, guarantee, form, brandReviews,
 } = Astro.props;
+const offerOn = !!(offer && String(offer.headline || "").trim());
+const guaranteeOn = !!(guarantee && String(guarantee.text || "").trim());
+const gbpReviews = ((brand as any).gbpReviews ?? []) as { author: string; rating: number; text: string }[];
+const reviews = Astro.props.reviews ?? (brandReviews && gbpReviews.length > 0
+  ? {
+      heading: brandReviews.heading ?? "What Customers Say",
+      items: gbpReviews
+        .filter((r) => r.rating >= 5 && r.text && r.text.length >= 60)
+        .slice(0, brandReviews.max ?? 3)
+        .map((r) => ({ name: r.author, text: r.text })),
+    }
+  : undefined);
+const ratingLine = brandReviews && (brand as any).gbpRatingValue && (brand as any).gbpReviewCount
+  ? `${(brand as any).gbpRatingValue} stars from ${(brand as any).gbpReviewCount} Google reviews`
+  : "";
 
 const locationLabel = city && state ? `${city}, ${state}` : (city ?? "");
 const PINK = "#f01e5a";
@@ -118,9 +143,15 @@ const displayPhoneRaw = (brand as any).adsTrackingPhoneRaw ?? brand.phoneRaw;
              style={`background:${PINK}`}>
             <Phone size={20} stroke-width={2.5} /> {heroCta}: {displayPhone}
           </a>
+          {form && (
+            <a href="#lp-form" class="text-white font-semibold underline underline-offset-4 mb-6">Or request a call back</a>
+          )}
           {reviews && reviews.items.length > 0 && (
-            <div class="flex items-center gap-1.5 mb-10 text-yellow-400" aria-label="5 star reviews">
-              {[1,2,3,4,5].map(() => <Star size={22} fill="currentColor" stroke-width={0} />)}
+            <div class="flex flex-col items-center gap-1 mb-10">
+              <div class="flex items-center gap-1.5 text-yellow-400" aria-label="5 star reviews">
+                {[1,2,3,4,5].map(() => <Star size={22} fill="currentColor" stroke-width={0} />)}
+              </div>
+              {ratingLine && <span class="text-sm font-semibold text-white/90">{ratingLine}</span>}
             </div>
           )}
           {heroTrust.length > 0 && (
@@ -135,6 +166,26 @@ const displayPhoneRaw = (brand as any).adsTrackingPhoneRaw ?? brand.phoneRaw;
           )}
         </div>
       </section>
+
+      {(offerOn || guaranteeOn) && (
+        <section id="lp-offer" class="bg-white py-10 border-b border-gray-200">
+          <div class="container-wide grid gap-5 max-w-4xl mx-auto" style={offerOn && guaranteeOn ? "grid-template-columns:repeat(auto-fit,minmax(280px,1fr))" : ""}>
+            {offerOn && (
+              <div class="rounded-lg p-6 text-center border-2" style={`border-color:${PINK}`}>
+                <div class="text-2xl md:text-3xl font-black text-gray-900 mb-2">{offer!.headline}</div>
+                {offer!.detail && <p class="text-gray-700 m-0">{offer!.detail}</p>}
+                {offer!.terms && <p class="text-xs text-gray-500 mt-3 mb-0">{offer!.terms}</p>}
+              </div>
+            )}
+            {guaranteeOn && (
+              <div class="rounded-lg p-6 text-center bg-gray-50 border border-gray-200">
+                <div class="text-xl md:text-2xl font-black text-gray-900 mb-2">{guarantee!.text}</div>
+                {guarantee!.terms && <p class="text-xs text-gray-500 m-0">{guarantee!.terms}</p>}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {rates && rates.items.length > 0 && (
         <section class="bg-gray-50 py-14 border-b border-gray-200">
@@ -225,6 +276,50 @@ const displayPhoneRaw = (brand as any).adsTrackingPhoneRaw ?? brand.phoneRaw;
         </section>
       )}
 
+      {form && (
+        <section id="lp-form" class="bg-gray-100 py-16 md:py-20 scroll-mt-6">
+          <div class="container-wide max-w-xl mx-auto">
+            <h2 class="text-gray-900 text-2xl md:text-3xl font-black mb-2 mt-0 text-center">{form.heading ?? "Request a Call Back"}</h2>
+            <p class="text-gray-600 text-center mb-2">{form.intro ?? "Leave your details and we will call you back."}</p>
+            <p class="text-center mb-6">
+              <a href={`tel:${displayPhoneRaw}`} class="inline-flex items-center gap-2 font-bold no-underline" style={`color:${PINK}`}>
+                <Phone size={16} stroke-width={2.5} /> Fastest: call {displayPhone}
+              </a>
+            </p>
+            <form method="post" action="/api/estimate" data-lp-form novalidate class="grid gap-4 bg-white rounded-lg p-6 shadow-sm border border-gray-200">
+              <label class="grid gap-1 text-sm font-bold text-gray-700">Name *
+                <input type="text" name="name" required autocomplete="name" maxlength="120" class="rounded-md border border-gray-300 px-4 py-3 text-base font-normal text-gray-900" />
+              </label>
+              <label class="grid gap-1 text-sm font-bold text-gray-700">Phone *
+                <input type="tel" name="phone" required autocomplete="tel" maxlength="30" class="rounded-md border border-gray-300 px-4 py-3 text-base font-normal text-gray-900" />
+              </label>
+              <label class="grid gap-1 text-sm font-bold text-gray-700">City or ZIP *
+                <input type="text" name="city" required autocomplete="postal-code" maxlength="80" class="rounded-md border border-gray-300 px-4 py-3 text-base font-normal text-gray-900" />
+              </label>
+              <label class="grid gap-1 text-sm font-bold text-gray-700">Email (optional)
+                <input type="email" name="email" autocomplete="email" maxlength="160" class="rounded-md border border-gray-300 px-4 py-3 text-base font-normal text-gray-900" />
+              </label>
+              <label class="grid gap-1 text-sm font-bold text-gray-700">How can we help?
+                <textarea name="description" rows="3" maxlength="2000" class="rounded-md border border-gray-300 px-4 py-3 text-base font-normal text-gray-900"></textarea>
+              </label>
+              <div class="absolute -left-[9999px] top-auto w-px h-px overflow-hidden" aria-hidden="true">
+                <label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+              </div>
+              <input type="hidden" name="fets" value="" />
+              <input type="hidden" name="service" value={serviceLabel} />
+              {(brand as any).smsConsentEntity && (
+                <label class="flex items-start gap-2.5 text-xs leading-snug text-gray-600 cursor-pointer">
+                  <input type="checkbox" name="sms_consent" value="yes" class="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>By checking this box, I consent to receive SMS messages from {(brand as any).smsConsentEntity} related to customer care (appointment reminders and updates about my request) at the phone number provided above. The SMS frequency may vary. Data rates may apply. For assistance reply HELP. Reply STOP to opt out of receiving text messages. Please review our <a href="/privacy/" class="underline">Privacy Policy</a> and <a href="/terms/" class="underline">Terms &amp; Conditions</a>.</span>
+                </label>
+              )}
+              <button type="submit" class="inline-flex items-center justify-center text-white font-bold text-lg px-8 py-4 rounded-md disabled:opacity-60" style={`background:${PINK}`}>{form.button ?? "Request a Call Back"}</button>
+              <p data-lp-status class="hidden m-0 rounded-md px-4 py-3 text-base font-medium" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+      )}
+
       <section class="relative overflow-hidden">
         {closingImageUrl
           ? (
@@ -279,6 +374,64 @@ const displayPhoneRaw = (brand as any).adsTrackingPhoneRaw ?? brand.phoneRaw;
         }
       })();
     </script>
+
+    {form && (
+      <script is:inline define:vars={{ btnText: form.button ?? "Request a Call Back" }}>
+        (function () {
+          var form = document.querySelector("[data-lp-form]");
+          if (!form) return;
+          var ts = form.querySelector('input[name="fets"]');
+          if (ts) ts.value = String(Date.now());
+          var status = form.querySelector("[data-lp-status]");
+          var btn = form.querySelector('button[type="submit"]');
+          function show(msg, ok) {
+            status.textContent = msg;
+            status.className = "m-0 rounded-md px-4 py-3 text-base font-medium " +
+              (ok ? "bg-emerald-50 text-emerald-800 border border-emerald-200" : "bg-red-50 text-red-800 border border-red-200");
+          }
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var data = {};
+            new FormData(form).forEach(function (v, k) { data[k] = v; });
+            if (!data.name || !data.phone || !data.city) {
+              show("Please fill in your name, phone, and city or ZIP so we can reach you.", false);
+              return;
+            }
+            if (data.service) {
+              data.description = ("[" + data.service + " ad page] " + (data.description || "")).trim();
+              delete data.service;
+            }
+            // attribution: the same source + click ids the DNI swap stores at landing
+            var q = new URLSearchParams(location.search), saved = null;
+            try { saved = JSON.parse(localStorage.getItem("rankai_src") || "null"); } catch (err) {}
+            data.lead_source = (window.rankaiSource && window.rankaiSource !== "default") ? window.rankaiSource : "lp";
+            ["utm_source", "utm_medium", "utm_campaign", "gclid", "msclkid", "fbclid"].forEach(function (k) {
+              var v = q.get(k) || (saved && saved.ids && saved.ids[k]);
+              if (v) data[k] = v;
+            });
+            data.landing_page = location.pathname;
+            if (document.referrer) data.referrer = document.referrer;
+            if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+            fetch(form.getAttribute("action") || "/api/estimate", {
+              method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
+            })
+              .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.ok !== false; }); })
+              .then(function (ok) {
+                if (ok) {
+                  show("Thanks, your request is in. We will call you back shortly.", true);
+                  form.reset();
+                  if (ts) ts.value = String(Date.now());
+                  try { if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { form: "lp" }); } catch (err) {}
+                } else {
+                  show("Something went wrong sending your request. Please call us instead.", false);
+                }
+              })
+              .catch(function () { show("Something went wrong sending your request. Please call us instead.", false); })
+              .finally(function () { if (btn) { btn.disabled = false; btn.textContent = btnText; } });
+          });
+        })();
+      </script>
+    )}
 
     {gadsCallConversionLabel && (
       <script is:inline define:vars={{ label: gadsCallConversionLabel }}>

@@ -61,7 +61,17 @@
    "body": "RT Olson Plumbing, Heating and Air Conditioning is licensed, insured and open 24/7. Get upfront pricing and a free estimate. Call (951) 344-5596."
   },
   "heroImageUrl": "/images/hero-bg.webp",
-  "featureImageUrl": "/images/services/drain-cleaning.webp"
+  "featureImageUrl": "/images/services/drain-cleaning.webp",
+  "offer": {
+   "headline": "$49 Drain Cleaning",
+   "detail": "Regular price $129.",
+   "terms": "One drain, new customers."
+  },
+  "guarantee": {
+   "text": "If we don't fix it, you don't pay a dollar",
+   "terms": "30-day clog-free guarantee. If it clogs again within 30 days, we come back free."
+  },
+  "offerSlot": "FILLED 12-13 with Bob's confirmed words (Bob 12-01 call, relayed by Santino; same wording as src/data/meta-lp.ts META_LP.bobLine, OFFER_FLAGS.guarantee, regularPrice 129). Change only on Bob's word."
  },
  {
   "slug": "water-heater-repair-corona-ca",
@@ -189,7 +199,17 @@
    "body": "Call RT Olson Plumbing, Heating and Air Conditioning at (951) 344-5596 for leak detection in Corona. Free estimates, upfront pricing, open 24/7."
   },
   "heroImageUrl": "/images/hero-bg.webp",
-  "featureImageUrl": "/images/services/leak-detection.webp"
+  "featureImageUrl": "/images/services/leak-detection.webp",
+  "offer": {
+   "headline": "",
+   "detail": "",
+   "terms": ""
+  },
+  "guarantee": {
+   "text": "",
+   "terms": ""
+  },
+  "offerSlot": "EMPTY until Bob confirms the offer + guarantee for this page (asked via CSM 12-13). Fill offer.headline/detail/terms and guarantee.text/terms with his own words only; empty = nothing renders."
  },
  {
   "slug": "emergency-plumbing-corona-ca",
@@ -253,7 +273,17 @@
    "body": "RT Olson Plumbing, Heating and Air Conditioning answers emergency plumbing calls in Corona 24/7. Call now and we will help you stop the water while a licensed plumber heads your way."
   },
   "heroImageUrl": "/images/hero-bg.webp",
-  "featureImageUrl": "/images/services/emergency-plumbing.webp"
+  "featureImageUrl": "/images/services/emergency-plumbing.webp",
+  "offer": {
+   "headline": "",
+   "detail": "",
+   "terms": ""
+  },
+  "guarantee": {
+   "text": "",
+   "terms": ""
+  },
+  "offerSlot": "EMPTY until Bob confirms the offer + guarantee for this page (asked via CSM 12-13). Fill offer.headline/detail/terms and guarantee.text/terms with his own words only; empty = nothing renders."
  },
  {
   "slug": "ac-repair-corona-ca",
@@ -318,5 +348,169 @@
   },
   "heroImageUrl": "/images/hero-bg.webp",
   "featureImageUrl": "/images/services/ac-repair.webp"
+ },
+ {
+  "slug": "plumber-corona-ca",
+  "variant": "local",
+  "city": "Corona",
+  "state": "CA",
+  "intent": "city",
+  "h1": "Plumber in Corona, CA",
+  "metaTitle": "Plumber in Corona, CA | RT Olson Plumbing",
+  "metaDescription": "Licensed plumber in Corona, CA for drains, leaks, repiping, water heaters, toilets and faucets. Open 24/7. Call (951) 344-5596.",
+  "heroSubtitle": "Drains, leaks, water heaters, toilets and repiping. Licensed plumbers available 24/7 in Corona.",
+  "heroCta": "Call Now",
+  "serviceLabel": "Plumbing",
+  "heroTrust": [
+   "Open 24/7",
+   "Licensed & Insured",
+   "CA Lic. #997337",
+   "Serving Since 2014"
+  ],
+  "bodyContent": {
+   "heading": "Full-Service Plumbing in Corona",
+   "intro": "From a dripping faucet to a whole-house repipe, one visit covers diagnosis and repair across drains, fixtures, water heaters, gas lines and leak detection. We find what is actually failing and fix it correctly, not just patch it.",
+   "bullets": [
+    "Drain cleaning and camera inspections",
+    "Water heater repair and replacement",
+    "Leak detection, including slab leaks",
+    "Toilet, faucet and fixture repair"
+   ],
+   "callout": null
+  },
+  "why": {
+   "heading": "Why Corona Calls RT Olson",
+   "items": [
+    "Licensed and insured, CA Lic. #997337",
+    "Available 24/7, day or night",
+    "Written scope and price before work starts",
+    "Permits pulled on gas, water heater and repipe work",
+    "Every repair pressure and function tested",
+    "Works with all insurance carriers"
+   ]
+  },
+  "steps": {
+   "heading": "How It Works",
+   "items": [
+    {
+     "title": "Call and Describe the Problem",
+     "body": "Tell us what is happening and when it started so we know what to look for."
+    },
+    {
+     "title": "On-Site Diagnosis",
+     "body": "We test pressure, run a camera or check your water heater, then explain repair versus replace in plain terms."
+    },
+    {
+     "title": "Repair and Test",
+     "body": "We do the work, pull any required permits and test the fix before we leave."
+    }
+   ]
+  },
+  "closing": {
+   "heading": "Need a Plumber in Corona Now?",
+   "body": "Call (951) 344-5596 to get a licensed plumber scheduled and a straight answer on what it will take to fix it. We are available 24/7."
+  },
+  "heroImageUrl": "/images/hero-bg.webp",
+  "featureImageUrl": "/images/services/all-plumbing-services.webp",
+  "offer": {
+   "headline": "",
+   "detail": "",
+   "terms": ""
+  },
+  "guarantee": {
+   "text": "",
+   "terms": ""
+  },
+  "offerSlot": "EMPTY until Bob confirms the offer + guarantee for this page (asked via CSM 12-13). Fill offer.headline/detail/terms and guarantee.text/terms with his own words only; empty = nothing renders.",
+  "form": {
+   "heading": "Request a Call Back",
+   "button": "Request a Call Back"
+  },
+  "brandReviews": {
+   "heading": "What Customers Say",
+   "max": 3
+  }
+ },
+ {
+  "slug": "plumber-riverside-ca",
+  "variant": "local",
+  "city": "Riverside",
+  "state": "CA",
+  "intent": "city",
+  "h1": "Plumber in Riverside, CA",
+  "metaTitle": "Plumber in Riverside, CA | RT Olson Plumbing",
+  "metaDescription": "Licensed and insured plumber serving Riverside, CA 24/7. Drains, leaks, water heaters, toilets, faucets and repiping. Call (951) 344-5596.",
+  "heroSubtitle": "Licensed plumbers dispatched to Riverside around the clock for drains, leaks, water heaters, toilets and faucets.",
+  "heroCta": "Call Now",
+  "serviceLabel": "Plumbing",
+  "heroTrust": [
+   "Available 24/7",
+   "Licensed and Insured",
+   "CA License 997337",
+   "Serving Since 2014"
+  ],
+  "bodyContent": {
+   "heading": "Plumbing Repair for Riverside Homes",
+   "intro": "From a dripping faucet to a burst pipe, RT Olson Plumbing, Heating and Air Conditioning handles diagnosis and repair across drains, fixtures, water heaters, gas lines, repiping and leak detection. Based in Corona, our crew runs the 91 Freeway east into Riverside day or night. The first visit is about finding what is actually failing and fixing it correctly, not just patching it.",
+   "bullets": [
+    "Drain cleaning, hydro-jetting and camera inspection",
+    "Slab leak and electronic leak detection",
+    "Water heater repair and replacement",
+    "Toilet, faucet and fixture repair"
+   ],
+   "callout": null
+  },
+  "why": {
+   "heading": "Why Riverside Calls RT Olson",
+   "items": [
+    "Licensed plumbers available 24/7, including weekends",
+    "Licensed and insured, CA License 997337",
+    "Written scope and price before work starts",
+    "Permits pulled on water heater, gas and repiping work",
+    "Every repair pressure and function tested before we leave",
+    "Documentation and write-ups for insurance claims"
+   ]
+  },
+  "steps": {
+   "heading": "How It Works",
+   "items": [
+    {
+     "title": "Call and Describe the Problem",
+     "body": "Tell us what is happening, when it started and whether it has gotten worse so we arrive ready."
+    },
+    {
+     "title": "On-Site Diagnostic",
+     "body": "We check pressure, run a camera, test the water heater or pressure-test a suspected leak, then explain repair or replace options in plain terms."
+    },
+    {
+     "title": "Repair and Test",
+     "body": "We complete the work, pull any required permit, and run the system to confirm the fix holds."
+    }
+   ]
+  },
+  "closing": {
+   "heading": "Need a Plumber in Riverside Now?",
+   "body": "Whether it is a fixture that won't stop dripping or water where it shouldn't be, call (951) 344-5596 to get a licensed plumber scheduled and a straight answer on what it will take to fix it."
+  },
+  "heroImageUrl": "/images/hero-bg.webp",
+  "featureImageUrl": "/images/services/all-plumbing-services.webp",
+  "offer": {
+   "headline": "",
+   "detail": "",
+   "terms": ""
+  },
+  "guarantee": {
+   "text": "",
+   "terms": ""
+  },
+  "offerSlot": "EMPTY until Bob confirms the offer + guarantee for this page (asked via CSM 12-13). Fill offer.headline/detail/terms and guarantee.text/terms with his own words only; empty = nothing renders.",
+  "form": {
+   "heading": "Request a Call Back",
+   "button": "Request a Call Back"
+  },
+  "brandReviews": {
+   "heading": "What Customers Say",
+   "max": 3
+  }
  }
 ]
