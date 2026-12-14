@@ -25,7 +25,7 @@ export type EndState =
 export type ScarcityState =
   | { mode: "default" }
   | { mode: "off" }
-  | { mode: "on"; limit: number; claimed: number; per: string; claimed_as_of: string };
+  | { mode: "on"; limit: number; claimed: number; per: string; claimed_as_of: string; rate_per_ms?: number };
 
 const DAY = 86400000;
 
@@ -69,7 +69,31 @@ export function scarcityState(s: any): ScarcityState {
   if (!s.on || s.client_ok !== true || !Number.isFinite(limit) || limit <= 0) return { mode: "off" };
   const claimed = Math.max(0, Math.floor(Number(s.claimed) || 0));
   const per = ["offer", "total", "cycle", "week", "month"].includes(String(s.per)) ? String(s.per) : "offer";
-  return { mode: "on", limit, claimed, per, claimed_as_of: /^\d{4}-\d{2}-\d{2}$/.test(String(s.claimed_as_of || "")) ? String(s.claimed_as_of) : "" };
+  // ESTIMATED claims (Santino 12-13/14): when we can't see every claim (other channels, no ServiceTitan) the
+  // count follows the client's stated rate, scarcity.count_mode 'estimated' + rate {count, per day|week|month}
+  const r = s.rate || {};
+  const perMs = ({ day: DAY, week: 7 * DAY, month: 30.4 * DAY } as Record<string, number>)[String(r.per)];
+  const rate_per_ms = s.count_mode === "estimated" && Number(r.count) > 0 && perMs ? Number(r.count) / perMs : undefined;
+  return { mode: "on", limit, claimed, per, claimed_as_of: /^\d{4}-\d{2}-\d{2}$/.test(String(s.claimed_as_of || "")) ? String(s.claimed_as_of) : "",
+           ...(rate_per_ms ? { rate_per_ms } : {}) };
+}
+
+/** The floor an estimate stops at (Santino 12-14): about 7% of the total, never below 5 (100 -> 7). */
+export function estimateFloor(limit: number): number {
+  return Math.max(5, Math.round(0.07 * limit));
+}
+
+/** Pure. "Left" for an estimated offer: the client's rate (est = claims expected since the window began) or our
+ *  real claims, whichever is more; it slows to a quarter speed in the last 5 above the floor and holds at the floor
+ *  until the offer restarts. Real claims alone may still take it below the floor (that's really running out). */
+export function estimatedLeft(limit: number, claimed: number, real: number, est: number): number {
+  const F = estimateFloor(limit);
+  const realLeft = limit - claimed - real;
+  if (realLeft < F) return Math.max(0, Math.floor(realLeft));
+  const raw = limit - claimed - Math.max(real, est);
+  const Z = F + 5;
+  const slowed = raw >= Z ? raw : Z - (Z - raw) / 4;
+  return Math.max(F, Math.min(limit - claimed, Math.floor(slowed)));
 }
 
 // ------------------------------------------------------------------ time zone helpers
@@ -136,12 +160,16 @@ export function publicConfig(offer: any, now: number, tz: string, opts: { count?
   out.scarcity = { mode: sc.mode };
   if (sc.mode === "on") {
     const count = typeof opts.count === "number" && opts.count >= 0 ? opts.count : null;
-    const accepted = sc.claimed + (count ?? 0);
+    const since = windowStart(sc, end, now, tz, opts.offerCreated ?? null);
+    const left = sc.rate_per_ms
+      ? estimatedLeft(sc.limit, sc.claimed, count ?? 0, Math.max(0, now - since) * sc.rate_per_ms)
+      : Math.max(0, sc.limit - sc.claimed - (count ?? 0));
+    const accepted = sc.limit - left;
     Object.assign(out.scarcity, {
       limit: sc.limit, per: sc.per, claimed: sc.claimed, count, accepted: Math.min(sc.limit, accepted),
-      left: Math.max(0, sc.limit - accepted),
+      left, ...(sc.rate_per_ms ? { estimated: true } : {}),
       claimed_as_of_label: sc.claimed_as_of ? dayWords(new Date(`${sc.claimed_as_of}T12:00:00Z`).getTime(), "UTC") : "",
-      since: new Date(windowStart(sc, end, now, tz, opts.offerCreated ?? null)).toISOString(),
+      since: new Date(since).toISOString(),
     });
   }
   return out;
