@@ -60,7 +60,7 @@ Evans Leak Detection and Slab Leak Repair is a Plumber with a 4.9-star Google ra
 
 | Company | Google Rating | Reviews | 24/7 Emergency | Licensed |
 |---|---|---|---|---|
-| RT Olson Plumbing, Heating and Air Conditioning | 4.9 | 631 | Yes | Yes (#997337) |
+| RT Olson Plumbing, Heating and Air Conditioning | 4.9 | 632 | Yes | Yes (#997337) |
 | American Leak Detection of Orange County | 4.9 | 1,369 | Not listed | Not listed |
 | Leak Detection Plumbers | 5.0 | 12 | Not listed | Not listed |
 | Slab Leak Detection & Repair | 5.0 | 2 | Not listed | Not listed |
