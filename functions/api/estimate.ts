@@ -31,7 +31,7 @@ import { brand } from "../../src/lib/brand";
 import { META_LP } from "../../src/data/meta-lp";
 import { buildAttribution, clean } from "../../src/lib/leadAttribution";
 // the starter's submit-time lead screen (Santino 12-05), ported into this fork
-import { isMetaLpLead, screenSubmission, stampNotifyStatus, storeSubmission } from "../_shared/form-screen";
+import { isMetaLpLead, isPaidLpLead, screenSubmission, stampNotifyStatus, storeSubmission } from "../_shared/form-screen";
 
 type Env = {
   SENDGRID_API_KEY?: string;
@@ -517,7 +517,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
           name: lead.name, phone: lead.phone, city: lead.city,
           email: lead.email || null, description: lead.description || null,
           lead_source: lead.lead_source, attribution: lead.attribution || null,
-          notify_status: { test: true, email: { status: "skipped:test" },
+          notify_status: { test: true, meta_lp: isMetaLpLead(lead.attribution),
+                           paid_lp: isPaidLpLead(lead.attribution, new URL(request.url).hostname),
+                           email: { status: "skipped:test" },
                            sms: { status: "skipped:test" },
                            prospect_sms: { status: "skipped:test", consent: lead.sms_consent === "yes" },
                            auto_reply: { status: "skipped:test" },
@@ -579,6 +581,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
       webhook: { status: webhook },
     };
     if (isMetaLpLead(lead.attribution)) ns.meta_lp = true;
+    if (isPaidLpLead(lead.attribution, new URL(request.url).hostname)) ns.paid_lp = true;
     if (rowId) {
       await stampNotifyStatus(env, rowId, ns);
     } else if (env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) {
