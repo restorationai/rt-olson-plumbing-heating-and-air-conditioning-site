@@ -142,7 +142,7 @@ async function sendEmail(env: Env, lead: Record<string, string>, toEmail: string
   const payload: Record<string, unknown> = {
     personalizations: [{ to: toEmail.split(",").map((e) => ({ email: e.trim() })) }],
     from: { email: FROM_EMAIL, name: `${brand.displayName} Website` },
-    subject: `New Free Estimate request — ${lead.name}, ${lead.city}`,
+    subject: `New Free Estimate request from ${lead.name}, ${lead.city}`,
     content: [{ type: "text/plain", value: lines }],
   };
   if (lead.email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email)) {
@@ -213,7 +213,7 @@ async function sendLeadAutoReply(env: Env, lead: Record<string, string>): Promis
       personalizations: [{ to: [{ email: to }] }],
       from: { email: FROM_EMAIL, name: brand.displayName },
       reply_to: { email: (brand.email || FROM_EMAIL), name: brand.displayName },
-      subject: `We got your request — ${brand.displayName}`,
+      subject: `We got your request, ${brand.displayName}`,
       content: [{ type: "text/plain", value: lines }],
     }),
   });
@@ -287,6 +287,32 @@ async function twilioSend(
   return { ok: r.ok, err: r.ok ? "" : `${r.status}:${(await r.text()).slice(0, 120)}` };
 }
 
+// REPLY NOTE (Santino 12-15, Zerorez: Podium shows our sending number as the "customer", so a CSR
+// who answers the alert text writes to us, not the lead; 12-08 "Hello Meredith..."). Per client:
+// integration_settings.lead_alert_reply_note = true adds one line with the lead's own number.
+// Only an explicit true turns it on; a failed lookup leaves the alert as it was. No colons, no em dashes.
+async function replyNoteOn(env: Env): Promise<boolean> {
+  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY || !env.COMPANY_ID) return false;
+  try {
+    const rows = (await sbGet(env, `companies?id=eq.${env.COMPANY_ID}&select=integration_settings&limit=1`)) as
+      { integration_settings?: { lead_alert_reply_note?: unknown } }[] | null;
+    return rows?.[0]?.integration_settings?.lead_alert_reply_note === true;
+  } catch {
+    return false;
+  }
+}
+
+/** "(703) 555-0142" from any US number the form took; anything else as typed. */
+function displayPhone(raw: string): string {
+  const d = String(raw || "").replace(/\D/g, "");
+  const ten = d.length === 11 && d.startsWith("1") ? d.slice(1) : d;
+  return ten.length === 10 ? `(${ten.slice(0, 3)}) ${ten.slice(3, 6)}-${ten.slice(6)}` : String(raw || "").trim();
+}
+
+function replyNote(phone: string): string {
+  return `Replies here don't reach the customer. Call or text them at ${displayPhone(phone)}.`;
+}
+
 async function sendSms(env: Env, lead: Record<string, string>): Promise<string> {
   // RECIPIENTS (Bob/RT Olson 2026-09-15): the client-managed SMS list
   // (integration_settings.lead_notify_sms, edited on the Lead Notifications
@@ -311,7 +337,8 @@ async function sendSms(env: Env, lead: Record<string, string>): Promise<string> 
 
   const body =
     `New estimate request: ${lead.name} ${lead.phone} ${lead.city}` +
-    (lead.description ? ` — ${lead.description.slice(0, 80)}` : "");
+    (lead.description ? `. ${lead.description.slice(0, 80)}` : "") +
+    (await replyNoteOn(env) ? `\n${replyNote(lead.phone)}` : "");
 
   let sent = 0;
   let lastErr = "";
@@ -377,7 +404,7 @@ async function insertContact(env: Env, lead: Record<string, string>): Promise<st
     pipeline_stage: "Inbound",
     role: "Other",
     tags: ["website", "free-estimate"],
-    notes: `${lead.description || "(no description)"} — via ${brand.domain} free estimate form` +
+    notes: `${lead.description || "(no description)"}. Via ${brand.domain} free estimate form` +
       ` [source: ${lead.lead_source}${lead.attribution ? `; ${lead.attribution}` : ""}]`,
   };
   if (lead.email) row.email = lead.email;

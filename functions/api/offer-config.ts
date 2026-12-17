@@ -7,7 +7,8 @@
 // Read-only. Returns dates and numbers only (no names, phones, prices or ad data). Only THIS site's
 // company (env COMPANY_ID) and only an offer row of that company. The real claims count = distinct
 // phone numbers among the company's form leads from the page's landing path since the bar's window
-// start, test-mode rows excluded. Cached ~1 minute at the edge. Any failure answers {ok: false}:
+// start, test-mode rows excluded. split_winner = offer.page_split.winner (the edge split's winner, or "").
+// Cached ~1 minute at the edge. Any failure answers {ok: false}:
 // the page then keeps its hand-set values.
 import { publicConfig, claimsSince, OFFER_ID_RE, LANDING_RE } from "../../src/lib/offerConfig";
 
@@ -40,9 +41,9 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, waitUntil
   const h = { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` };
   try {
     const r = await fetch(`${env.SUPABASE_URL}/rest/v1/ads_job_economics?id=eq.${offer}&company_id=eq.${encodeURIComponent(company)}` +
-      `&select=created_at,on_end:offer->on_end,scarcity:offer->outline->scarcity`, { headers: h });
+      `&select=created_at,on_end:offer->on_end,scarcity:offer->outline->scarcity,page_split:offer->page_split`, { headers: h });
     if (!r.ok) return reply({ ok: false }, 30);
-    const rows = (await r.json()) as { created_at?: string; on_end?: unknown; scarcity?: unknown }[];
+    const rows = (await r.json()) as { created_at?: string; on_end?: unknown; scarcity?: unknown; page_split?: { winner?: unknown } | null }[];
     if (!rows.length) return reply({ ok: false }, 60);
     const row = rows[0];
     const o = { on_end: row.on_end, outline: { scarcity: row.scarcity } };
@@ -63,7 +64,10 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, waitUntil
         }
       } catch { /* count stays null: the bar shows the client's own count */ }
     }
-    const res = reply(publicConfig(o, now, tz, { count, offerCreated: created }), 60);
+    // split_winner: the app's "Make winner" on an edge split (offer.page_split.winner, one capital letter or "").
+    // The deal host's middleware reads it here (src/lib/lpSplit.ts winnerFrom) and serves only that version.
+    const w = String(row.page_split?.winner ?? "").trim().toUpperCase();
+    const res = reply({ ...publicConfig(o, now, tz, { count, offerCreated: created }), split_winner: /^[A-Z]$/.test(w) ? w : "" }, 60);
     waitUntil(cache.put(key, res.clone()));
     return res;
   } catch {
