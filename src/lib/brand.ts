@@ -75,14 +75,14 @@ export const brand = {
   // GBP rating fields — synced from the live Google Business Profile by
   // scripts/sync_brand_reviews.py; never hand-edited (real ratings only).
   gbpRatingValue: "4.9",
-  gbpReviewCount: "632",
+  gbpReviewCount: "634",
   gbpReviews: [
+    { author: "Kevin", rating: 5, text: "Very prompt and friendly! Went the extra mile for me with a leak!", when: "December 2026" },
+    { author: "Dawn", rating: 5, text: "I have called out to RT a couple times for a leak and water heater. They were fast, efficient, honest and kind. They he price was quite reasonable as well. Highly recommend.", when: "December 2026" },
     { author: "Sandra", rating: 5, text: "I was referred to RT Olson by my neighbor for installation of mini split units in my condo. Miles was very responsive and was able to come see my unit and give me a quote very promptly, and they were able to start that same week. The techs were incredible and super neat! Despite being a tougher job…", when: "December 2026" },
     { author: "Ming", rating: 5, text: "Fernando and Allen were very professional and had a great work attitude. They came twice and made sure the job was done right. In the end, we could see the pipe was much cleaner. I strongly recommend this company.👍😄", when: "December 2026" },
     { author: "Christine", rating: 5, text: "Reasonable cost. Very helpful. Serviceman who came to my very respectful and has full knowledge of what he's doing. Will use them again.", when: "December 2026" },
     { author: "Sandra", rating: 5, text: "Very courteous and understanding crew", when: "December 2026" },
-    { author: "Said", rating: 5, text: "Fantastic service! Tim showed up right on time, diagnosed the issue with our central heating, and got everything running smoothly again. He completely saved our weekend! Thanks again, Tim: highly recommend!", when: "November 2026" },
-    { author: "Andy", rating: 4, text: "RT Olson’s crew did an excellent job of replacing our laundry room washer hook ups when we had to replace our washing machine… the plumbing problem was unexpected but, the RT guys made it an easy fix… I’d use them again if needed!", when: "November 2026" },
   ] as { author: string; rating: number; text: string; when: string }[],
   tagline: "Plumbing, heating & air services in Corona, CA.",
   ctaLabel: "24/7 Emergency Line",
