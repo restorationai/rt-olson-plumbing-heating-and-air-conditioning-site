@@ -49,6 +49,16 @@ export const META_LP = {
   // Bob's REAL number of customers served: 11,000+, CONFIRMED by Bob via Santino 12-05.
   // Shown on every host (the top trust strip and About us). EMPTY = never shown.
   customersServed: "11,000",
+  // THE OFFER the pages read at request time (Santino 12-13, app "Landing page settings" card):
+  // ads_job_economics row abe08198 (countdown = offer.on_end, "X of N left" = offer.outline.scarcity).
+  // No on_end on the offer = the weekly roll to Sunday above (DEAL_WEEK) stays; the spots line shows
+  // only when the offer's scarcity is on AND client-confirmed (client_ok true), else hidden as today.
+  offer: {
+    companyId: "CO-1786206263495",
+    id: "abe08198-e49c-445c-b200-7dfaffd9a440",
+    landing: "/lp/49-drain-cleaning",
+    tz: "America/Los_Angeles",
+  },
 };
 
 export const OFFER_FLAGS = {

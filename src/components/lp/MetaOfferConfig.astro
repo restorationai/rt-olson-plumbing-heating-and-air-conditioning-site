@@ -1,0 +1,40 @@
+---
+/*
+ * MetaOfferConfig: a Meta page reads its countdown + "X of N left" bar from its offer at request time
+ * (Santino 12-13; the app's "Landing page settings" card writes ads_job_economics.offer).
+ * Shared: the same file in every site with Meta pages and in templates/meta-lp-kit.
+ * Usage (in the page shell): <MetaOfferConfig offer={META_LP.offer} />
+ *   offer = { companyId, id (ads_job_economics id), landing ("/lp/<path>", the leads' landing), tz }
+ * GET /api/offer-config (functions/api/offer-config.ts, logic src/lib/offerConfig.ts), then:
+ *   "lp:offer-end"       {mode: date|none|ended|default|fail, end (ms), every_days, label}
+ *   "lp:offer-scarcity"  {mode: on|off|default|fail, limit, accepted, left, claimed, claimed_as_of_label}
+ * also kept on window.__lpOffer for late listeners. The page's own scripts apply them; until then,
+ * and on "default"/"fail", each page keeps its hand-set values. No visible HTML.
+ */
+interface Props { offer?: { companyId?: string; id?: string; landing?: string; tz?: string } }
+const { offer = {} } = Astro.props;
+const O = { company: offer.companyId || "", offer: offer.id || "", landing: offer.landing || "", tz: offer.tz || "America/New_York" };
+---
+<script is:inline define:vars={{ O }}>
+(function () {
+  function send(name, detail) {
+    window.__lpOffer = Object.assign({}, window.__lpOffer || {});
+    window.__lpOffer[name] = detail;
+    document.dispatchEvent(new CustomEvent(name, { detail: detail }));
+  }
+  function fail() { send("lp:offer-end", { mode: "fail" }); send("lp:offer-scarcity", { mode: "fail" }); }
+  // after every page script has registered its listeners (they run in document order)
+  function go() {
+    if (!O.company || !O.offer) { fail(); return; }
+    var q = "company=" + encodeURIComponent(O.company) + "&offer=" + encodeURIComponent(O.offer) +
+      "&landing=" + encodeURIComponent(O.landing) + "&tz=" + encodeURIComponent(O.tz);
+    fetch("/api/offer-config?" + q).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || j.ok !== true) { fail(); return; }
+      var e = j.end || {};
+      send("lp:offer-end", { mode: e.mode || "default", end: e.end ? Date.parse(e.end) : null, every_days: Number(e.every_days) || 0, label: e.label || "" });
+      send("lp:offer-scarcity", j.scarcity && j.scarcity.mode ? j.scarcity : { mode: "default" });
+    }).catch(fail);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>

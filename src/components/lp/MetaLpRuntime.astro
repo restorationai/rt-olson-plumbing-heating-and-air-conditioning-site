@@ -14,6 +14,9 @@
  *  - the REAL claims count (/api/lp-claims), fetched only when a page carries a
  *    [data-claimed-*] line or [data-spots*] counter. Spots show ONLY with Bob's
  *    confirmed capacity, on every host (no staging placeholder, Santino 12-04).
+ *    Scarcity is shown ONLY as what's LEFT ("{left} of {limit} left", Santino 12-14): the
+ *    [data-claimed-*] hooks stay for the count fetch, but no page may render a visible
+ *    "N customers claimed" line (tests/test_lp_scarcity_left.py).
  * Kept outside the .icx wrapper so the Ironclad element styles never touch it.
  */
 import { brand } from "~/lib/brand";
@@ -128,15 +131,32 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
 
       function each(sel, fn) { document.querySelectorAll(sel).forEach(fn); }
 
-      // ---- the weekly countdown (round 12): to this Sunday 11:59:59 PM Pacific, then the next
+      // ---- the countdown. FROM THE OFFER when it sets an end (MetaOfferConfig "lp:offer-end",
+      // Santino 12-13): 'date' = to offer.on_end's end, rolled to the next boundary on a restarting
+      // offer; 'none' or 'ended' = the timer hides (this page has no ended state). No end on the
+      // offer (or it can't be read) = the weekly roll: to this Sunday 11:59:59 PM Pacific, then the next.
       function two(n) { return (n < 10 ? "0" : "") + n; }
-      function cd() {
+      var OEND = 0, OEVERY = 0, OHIDE = false;
+      document.addEventListener("lp:offer-end", function (e) {
+        var x = e.detail || {};
+        if (x.mode === "date" && x.end) { OEND = x.end; OEVERY = x.every_days || 0; OHIDE = false; }
+        else if (x.mode === "none" || x.mode === "ended") { OHIDE = true; each("[data-offer-timer]", function (el) { el.style.display = "none"; }); }
+        try { cd(); } catch (err) {}
+      });
+      function weekLeft() {
         var o = {};
         new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" })
           .formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
         var dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday);
         var sod = (+o.hour) * 3600 + (+o.minute) * 60 + (+o.second);
-        var left = (dow === 0 ? 0 : (7 - dow) * 86400) + (86399 - sod);
+        return (dow === 0 ? 0 : (7 - dow) * 86400) + (86399 - sod);
+      }
+      function cd() {
+        if (OHIDE) return;
+        if (OEND && OEVERY && Date.now() >= OEND) {
+          var st = OEVERY * 86400000; OEND = OEND + (Math.floor((Date.now() - OEND) / st) + 1) * st;
+        }
+        var left = OEND ? Math.max(0, Math.floor((OEND - Date.now()) / 1000)) : weekLeft();
         var d = Math.floor(left / 86400), t = two(Math.floor(left % 86400 / 3600)) + ":" + two(Math.floor(left % 3600 / 60)) + ":" + two(left % 60);
         var v = { d: two(Math.min(d, 99)), h: two(Math.floor(left % 86400 / 3600)), m: two(Math.floor(left % 3600 / 60)), s: two(left % 60) };
         each("[data-cdt]", function (el) { var k = el.getAttribute("data-cdt"); el.textContent = v[k.charAt(0)].charAt(+k.charAt(1)); });
@@ -153,6 +173,7 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
           each("[data-claimed-noun]", function (el) { el.textContent = n === 1 ? "customer" : "customers"; });
           each("[data-claimed-line]", show);
         }
+        if (OFFER_SC) return;                  // the offer's scarcity owns the spots line (below)
         if (!CAPACITY_CONFIRMED) return;       // no confirmed capacity = no spots counter, on any host
         if (document.documentElement.hasAttribute("data-demo-spots")) return;   // staging demo owns it
         var left = CAPACITY - n;
@@ -162,6 +183,26 @@ const inputCls = "w-full min-w-0 rounded-md border-2 border-gray-300 bg-white px
         each("[data-spots]", show);
         each("[data-spots-alt]", function (el) { el.style.display = "none"; });
       }
+      // ---- spots FROM THE OFFER (offer.outline.scarcity, Santino 12-13): 'on' (client-confirmed) =
+      // "{left} of {limit}" with left = limit - client's count - REAL claims in the window (server side);
+      // 'off' = hidden. No scarcity on the offer, or unreadable = the page's own rule above.
+      var OFFER_SC = null;
+      document.addEventListener("lp:offer-scarcity", function (e) {
+        var x = e.detail || {};
+        if (x.mode !== "on" && x.mode !== "off") return;
+        OFFER_SC = x;
+        if (document.documentElement.hasAttribute("data-demo-spots")) return;   // staging demo owns it
+        if (x.mode === "on" && x.left >= 1) {
+          each("[data-spots-left]", function (el) { el.textContent = String(x.left); });
+          each("[data-spots-limit]", function (el) { el.textContent = String(x.limit); });
+          each("[data-spots-bar]", function (el) { el.style.width = Math.max(4, x.left / x.limit * 100) + "%"; });
+          each("[data-spots]", show);
+          each("[data-spots-alt]", function (el) { el.style.display = "none"; });
+        } else {
+          each("[data-spots]", function (el) { el.style.display = "none"; });
+          each("[data-spots-alt]", function (el) { el.style.removeProperty("display"); });
+        }
+      });
       var preview = STAGING ? Number(new URLSearchParams(location.search).get("preview_claims") || "") : 0;
       // demo spots (staging only) own the counter when on; the live count never mixes in
       var wantsClaims = !document.documentElement.hasAttribute("data-demo-spots") && document.querySelector("[data-claimed-line],[data-spots]");
