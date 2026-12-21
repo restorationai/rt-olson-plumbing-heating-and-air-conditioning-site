@@ -9,16 +9,35 @@
  * Each tap, with the page version served (lp-variant meta tag, or window.lpVariant):
  *   GA4 click_to_call {phone_number, lp_variant}   Clarity event call_tap + tag (recording kept)
  *   Meta pixel Contact {lp_variant}               (Meta learns which ads bring callers)
+ *   OUR SERVER: POST /api/call-tap (kit functions/api/call-tap.ts) with the version + the ad ids from the ad URL;
+ *   scripts/call_tap_match.py ties the tap to the call on that number (Santino 12-20, one number per page)
  * Test mode (window.lpTest, a tester's device or a preview host): nothing is sent.
  */
 ---
 <script is:inline>
+  // the ad this visit came from (our ad URLs carry utm_campaign/utm_term/utm_content = campaign/ad set/ad ids),
+  // kept for the visit so a tap after scrolling still knows it
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('utm_content') || q.get('utm_campaign')) sessionStorage.setItem('lp_ad', JSON.stringify({
+        campaign_id: q.get('utm_campaign') || '', adset_id: q.get('utm_term') || '', ad_id: q.get('utm_content') || '' }));
+    } catch (err) {}
+  })();
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a[href^="tel:"]');
     if (!a || window.lpTest) return;
     var m = document.querySelector('meta[name="lp-variant"]');
     var v = window.lpVariant || (m && m.getAttribute('content')) || '';
     var num = (a.getAttribute('href') || '').replace('tel:', '');
+    // OUR SERVER (Santino 12-20): /api/call-tap stores the tap; scripts/call_tap_match.py ties it to the call
+    // that arrives on this number a moment later, so one number tells us the page version AND the ad
+    try {
+      var ad = {}; try { ad = JSON.parse(sessionStorage.getItem('lp_ad') || '{}'); } catch (err) {}
+      var body = JSON.stringify({ number: num, variant: v, path: location.pathname, campaign_id: ad.campaign_id || '', adset_id: ad.adset_id || '', ad_id: ad.ad_id || '' });
+      if (!(navigator.sendBeacon && navigator.sendBeacon('/api/call-tap', new Blob([body], { type: 'text/plain' }))))
+        fetch('/api/call-tap', { method: 'POST', body: body, keepalive: true });
+    } catch (err) {}
     try { if (window.gtag) window.gtag('event', 'click_to_call', { transport_type: 'beacon', phone_number: num, lp_variant: v }); } catch (err) {}
     try { if (window.clarity) { window.clarity('event', 'call_tap'); window.clarity('set', 'call_tap', v || 'yes'); window.clarity('upgrade', 'call_tap'); } } catch (err) {}
     try { if (window.fbq) window.fbq('track', 'Contact', v ? { lp_variant: v } : {}); } catch (err) {}
