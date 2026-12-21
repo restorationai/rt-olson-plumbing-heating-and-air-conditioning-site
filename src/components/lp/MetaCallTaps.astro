@@ -1,0 +1,26 @@
+---
+/*
+ * MetaCallTaps: a tap on any Call button or phone link on a Meta landing page is recorded, for EVERY client with
+ * Meta pages (Santino 12-20: "make sure that this is not only something that will happen for Zerorez but for all
+ * clients moving forward"). Kit file: every sync-deploy copies it into each Meta site, and
+ * tests/test_meta_lp_offer_config.py fails if a site's MetaLpTracking doesn't render it (or keeps its own tel:
+ * listener, which would count a tap twice). Put <MetaCallTaps /> in MetaLpTracking, after GA4 / Clarity / pixel.
+ *
+ * Each tap, with the page version served (lp-variant meta tag, or window.lpVariant):
+ *   GA4 click_to_call {phone_number, lp_variant}   Clarity event call_tap + tag (recording kept)
+ *   Meta pixel Contact {lp_variant}               (Meta learns which ads bring callers)
+ * Test mode (window.lpTest, a tester's device or a preview host): nothing is sent.
+ */
+---
+<script is:inline>
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (!a || window.lpTest) return;
+    var m = document.querySelector('meta[name="lp-variant"]');
+    var v = window.lpVariant || (m && m.getAttribute('content')) || '';
+    var num = (a.getAttribute('href') || '').replace('tel:', '');
+    try { if (window.gtag) window.gtag('event', 'click_to_call', { transport_type: 'beacon', phone_number: num, lp_variant: v }); } catch (err) {}
+    try { if (window.clarity) { window.clarity('event', 'call_tap'); window.clarity('set', 'call_tap', v || 'yes'); window.clarity('upgrade', 'call_tap'); } } catch (err) {}
+    try { if (window.fbq) window.fbq('track', 'Contact', v ? { lp_variant: v } : {}); } catch (err) {}
+  }, true);
+</script>
