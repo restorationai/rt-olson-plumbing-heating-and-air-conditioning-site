@@ -75,7 +75,7 @@ export const brand = {
   // GBP rating fields — synced from the live Google Business Profile by
   // scripts/sync_brand_reviews.py; never hand-edited (real ratings only).
   gbpRatingValue: "4.9",
-  gbpReviewCount: "634",
+  gbpReviewCount: "635",
   gbpReviews: [
     { author: "Kevin", rating: 5, text: "Very prompt and friendly! Went the extra mile for me with a leak!", when: "December 2026" },
     { author: "Dawn", rating: 5, text: "I have called out to RT a couple times for a leak and water heater. They were fast, efficient, honest and kind. They he price was quite reasonable as well. Highly recommend.", when: "December 2026" },
