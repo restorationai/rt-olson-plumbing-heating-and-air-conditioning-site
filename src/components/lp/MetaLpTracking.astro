@@ -5,6 +5,7 @@
  */
 import { brand } from "~/lib/brand";
 import { META_LP } from "~/data/meta-lp";
+import MetaCallTaps from "./MetaCallTaps.astro";
 const { pixelId } = META_LP;
 const ga4 = (brand as any).ga4MeasurementId || "";
 const clarity = (brand as any).clarityProjectId || "";
@@ -29,10 +30,6 @@ const clarity = (brand as any).clarityProjectId || "";
       window.gtag = gtag;
       gtag('js', new Date());
       gtag('config', ga4);
-      document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest && e.target.closest('a[href^="tel:"]');
-        if (a) gtag('event', 'click_to_call', { transport_type: 'beacon', phone_number: (a.getAttribute('href') || '').replace('tel:', '') });
-      }, true);
     </script>
   </Fragment>
 )}
@@ -45,3 +42,4 @@ const clarity = (brand as any).clarityProjectId || "";
     })(window, document, "clarity", "script", clarity);
   </script>
 )}
+<MetaCallTaps />
