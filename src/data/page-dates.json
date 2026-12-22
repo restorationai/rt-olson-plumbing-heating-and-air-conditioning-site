@@ -343,6 +343,10 @@
   "modified": "2026-12-10",
   "published": "2026-09-29"
  },
+ "/service-areas/anaheim-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
+ },
  "/service-areas/anaheim-ca/toilet-faucet-repair/": {
   "modified": "2026-12-10",
   "published": "2026-08-18"
@@ -403,6 +407,10 @@
   "modified": "2026-12-10",
   "published": "2026-12-09"
  },
+ "/service-areas/big-bear-city-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
+ },
  "/service-areas/big-bear-lake-ca/": {
   "modified": "2026-12-10",
   "published": "2026-12-09"
@@ -422,6 +430,10 @@
  "/service-areas/big-bear-lake-ca/slab-leak-and-pipe-repair/": {
   "modified": "2026-12-10",
   "published": "2026-12-09"
+ },
+ "/service-areas/big-bear-lake-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
  },
  "/service-areas/bloomington-ca/": {
   "modified": "2026-12-10",
@@ -522,6 +534,10 @@
  "/service-areas/canyon-lake-ca/leak-detection/": {
   "modified": "2026-12-10",
   "published": "2026-09-03"
+ },
+ "/service-areas/canyon-lake-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
  },
  "/service-areas/canyon-lake-ca/toilet-faucet-repair/": {
   "modified": "2026-12-10",
@@ -811,6 +827,10 @@
   "modified": "2026-12-10",
   "published": "2026-12-09"
  },
+ "/service-areas/crestline-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
+ },
  "/service-areas/diamond-bar-ca/": {
   "modified": "2026-12-10",
   "published": "2026-09-03"
@@ -1063,6 +1083,10 @@
   "modified": "2026-12-10",
   "published": "2026-09-20"
  },
+ "/service-areas/fullerton-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
+ },
  "/service-areas/fullerton-ca/toilet-faucet-repair/": {
   "modified": "2026-12-10",
   "published": "2026-08-18"
@@ -1118,6 +1142,10 @@
  "/service-areas/hemet-ca/leak-detection/": {
   "modified": "2026-12-10",
   "published": "2026-09-03"
+ },
+ "/service-areas/hemet-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
  },
  "/service-areas/hemet-ca/toilet-faucet-repair/": {
   "modified": "2026-12-10",
@@ -1311,6 +1339,10 @@
   "modified": "2026-12-11",
   "published": "2026-12-09"
  },
+ "/service-areas/huntington-beach-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
+ },
  "/service-areas/huntington-beach-ca/water-heater-repair/": {
   "modified": "2026-12-10",
   "published": "2026-12-09"
@@ -1334,6 +1366,10 @@
  "/service-areas/idyllwild-pine-cove-ca/slab-leak-and-pipe-repair/": {
   "modified": "2026-12-10",
   "published": "2026-12-09"
+ },
+ "/service-areas/idyllwild-pine-cove-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
  },
  "/service-areas/indio-hills-ca/": {
   "modified": "2026-12-10",
@@ -1394,6 +1430,10 @@
  "/service-areas/irvine-ca/leak-detection/": {
   "modified": "2026-12-10",
   "published": "2026-12-09"
+ },
+ "/service-areas/irvine-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
  },
  "/service-areas/irvine-ca/water-heater-repair/": {
   "modified": "2026-12-10",
@@ -1507,6 +1547,10 @@
   "modified": "2026-12-10",
   "published": "2026-12-09"
  },
+ "/service-areas/lake-arrowhead-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
+ },
  "/service-areas/lake-elsinore-ca/": {
   "modified": "2026-12-10",
   "published": "2026-09-03"
@@ -1539,6 +1583,10 @@
   "modified": "2026-12-10",
   "published": "2026-09-03"
  },
+ "/service-areas/lake-elsinore-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
+ },
  "/service-areas/lake-elsinore-ca/toilet-faucet-repair/": {
   "modified": "2026-12-10",
   "published": "2026-09-03"
@@ -1563,6 +1611,10 @@
   "modified": "2026-12-10",
   "published": "2026-09-20"
  },
+ "/service-areas/lake-mathews-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
+ },
  "/service-areas/lake-riverside-ca/": {
   "modified": "2026-12-10",
   "published": "2026-12-09"
@@ -1571,6 +1623,10 @@
   "modified": "2026-12-10",
   "published": "2026-12-09"
  },
+ "/service-areas/lake-riverside-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
+ },
  "/service-areas/lakeland-village-ca/": {
   "modified": "2026-12-10",
   "published": "2026-12-09"
@@ -1578,6 +1634,10 @@
  "/service-areas/lakeland-village-ca/emergency-plumbing/": {
   "modified": "2026-12-10",
   "published": "2026-12-09"
+ },
+ "/service-areas/lakeland-village-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
  },
  "/service-areas/lakeview-ca/": {
   "modified": "2026-12-10",
@@ -1911,6 +1971,10 @@
   "modified": "2026-12-10",
   "published": "2026-12-09"
  },
+ "/service-areas/newport-beach-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
+ },
  "/service-areas/newport-beach-ca/water-heater-repair/": {
   "modified": "2026-12-10",
   "published": "2026-12-09"
@@ -2039,6 +2103,10 @@
   "modified": "2026-12-10",
   "published": "2026-09-29"
  },
+ "/service-areas/ontario-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
+ },
  "/service-areas/ontario-ca/toilet-faucet-repair/": {
   "modified": "2026-12-10",
   "published": "2026-08-18"
@@ -2146,6 +2214,10 @@
  "/service-areas/orange-ca/sewer-camera-inspection/": {
   "modified": "2026-12-11",
   "published": "2026-12-09"
+ },
+ "/service-areas/orange-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
  },
  "/service-areas/orange-ca/water-heater-repair/": {
   "modified": "2026-12-10",
@@ -2611,6 +2683,10 @@
   "modified": "2026-12-10",
   "published": "2026-09-29"
  },
+ "/service-areas/santa-ana-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
+ },
  "/service-areas/santa-ana-ca/toilet-faucet-repair/": {
   "modified": "2026-12-10",
   "published": "2026-08-18"
@@ -2718,6 +2794,10 @@
  "/service-areas/temecula-ca/leak-detection/": {
   "modified": "2026-12-10",
   "published": "2026-09-03"
+ },
+ "/service-areas/temecula-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
  },
  "/service-areas/temecula-ca/toilet-faucet-repair/": {
   "modified": "2026-12-10",
@@ -2927,6 +3007,10 @@
   "modified": "2026-12-10",
   "published": "2026-09-29"
  },
+ "/service-areas/winchester-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
+ },
  "/service-areas/winchester-ca/toilet-faucet-repair/": {
   "modified": "2026-12-10",
   "published": "2026-09-03"
@@ -2994,6 +3078,10 @@
  "/service-areas/yorba-linda-ca/leak-detection/": {
   "modified": "2026-12-10",
   "published": "2026-08-18"
+ },
+ "/service-areas/yorba-linda-ca/sump-pumps/": {
+  "modified": "2026-12-22",
+  "published": "2026-12-22"
  },
  "/service-areas/yorba-linda-ca/toilet-faucet-repair/": {
   "modified": "2026-12-10",
