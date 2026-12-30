@@ -75,7 +75,7 @@ export const brand = {
   // GBP rating fields — synced from the live Google Business Profile by
   // scripts/sync_brand_reviews.py; never hand-edited (real ratings only).
   gbpRatingValue: "4.9",
-  gbpReviewCount: "638",
+  gbpReviewCount: "639",
   gbpReviews: [
     { author: "Mickey", rating: 5, text: "I can’t say enough GREAT things about Marcelino and Fernando! These guys demonstrate exceptional customer service and plumbing knowledge! Thank you so much for the great work", when: "December 2026" },
     { author: "Jay", rating: 5, text: "We were very impressed with the customer service we received from RT Olson. We continue to go back to them over and over again to fix our plumbing needs. We had an issue with a water softener that we purchased from them about five or six years ago, and they came out, multiple times, fixed the parts…", when: "December 2026" },
