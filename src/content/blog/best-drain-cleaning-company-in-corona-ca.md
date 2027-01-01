@@ -32,7 +32,7 @@ If a kitchen sink keeps backing up, a shower drains slower every week, or a toil
 
 RT Olson has worked drains, sewer lines, and whole-home plumbing across Corona and the Inland Empire since 2014, holding California contractor license #997337 (verify any contractor's license through the [CSLB license lookup tool](https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx) before hiring). The company answers calls 24/7 and currently carries a 4.9 Google rating across 618 reviews.
 
-What sets the drain cleaning work apart locally: a sewer camera goes down the line on most calls, not as an upsell but as the diagnostic step. That matters in a city like Corona, where older homes near the Historic Civic Center are more likely to still run original clay sewer laterals, while newer tracts out toward Eagle Glen and Dos Lagos tend to deal with grease buildup or root intrusion at a cleanout rather than a structural break. RT Olson runs [drain cleaning](/services/drain-cleaning/) and [sewer camera inspection](/services/sewer-camera-inspection/) as connected services, with hydro jetting available when a snake alone won't clear a line packed with grease or roots. Technicians dispatch from offices in both Corona and Anaheim, which keeps coverage close across most of the service area.
+What sets the drain cleaning work apart locally: a sewer camera goes down the line on most calls, not as an upsell but as the diagnostic step. That matters in a city like Corona, where older homes near the Historic Civic Center are more likely to still run original clay sewer laterals, while newer tracts out toward Eagle Glen and Dos Lagos tend to deal with grease buildup or root intrusion at a cleanout rather than a structural break. RT Olson runs [drain cleaning in Corona](/services/drain-cleaning/) and [sewer camera inspection](/services/sewer-camera-inspection/) as connected services, with hydro jetting available when a snake alone won't clear a line packed with grease or roots. Technicians dispatch from offices in both Corona and Anaheim, which keeps coverage close across most of the service area.
 
 ### 2. Tony's Plumbing & Rooter Inc.
 
@@ -50,7 +50,7 @@ OneStop Plumbers carries a 4.8 Google rating across 1,018 reviews and lists plum
 
 | Company | Google Rating | Reviews | 24/7 Emergency | Licensed |
 |---|---|---|---|---|
-| RT Olson Plumbing, Heating and Air Conditioning | 4.9 | 635 | Yes | Yes (CSLB #997337) |
+| RT Olson Plumbing, Heating and Air Conditioning | 4.9 | 639 | Yes | Yes (CSLB #997337) |
 | Tony's Plumbing & Rooter Inc. | 5.0 | 417 | Not listed | Not listed |
 | Circle City Plumbing and Rooter | 4.9 | 100 | Not listed | Not listed |
 | OneStop Plumbers - Plumbing and Leak Detection | 4.8 | 1,018 | Not listed | Not listed |

@@ -34,7 +34,7 @@ A diagnostic or service call fee usually applies first, commonly $75 to $200 nat
 
 ## What does it cost to replace a capacitor or contactor?
 
-A capacitor replacement typically costs $150 to $400, and a contactor swap runs about $150 to $350, including the service call. The part itself is inexpensive, often under $30, but the rest of the bill covers diagnosis time, safely discharging a component that holds a live electrical charge, and labor to access the condenser's electrical compartment.
+An [AC capacitor replacement in Corona](/services/ac-repair/) typically costs $150 to $400, and a contactor swap runs about $150 to $350, including the service call. The part itself is inexpensive, often under $30, but the rest of the bill covers diagnosis time, safely discharging a component that holds a live electrical charge, and labor to access the condenser's electrical compartment.
 
 These two parts are some of the most common AC failures in the Inland Empire because they take the brunt of heat cycling. A capacitor stores the jolt of energy needed to start the compressor and fan motor, and repeated heat stress shortens its lifespan. A contactor is the switch that energizes the whole outdoor unit, and constant on-off cycling through a long Corona cooling season pits the contact points until they stop closing reliably. Both are usually same-visit fixes when the part is in stock on the truck.
 

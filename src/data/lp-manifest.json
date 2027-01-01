@@ -71,7 +71,9 @@
    "text": "If we don't fix it, you don't pay a dollar",
    "terms": "30-day clog-free guarantee. If it clogs again within 30 days, we come back free."
   },
-  "offerSlot": "FILLED 12-13 with Bob's confirmed words (Bob 12-01 call, relayed by Santino; same wording as src/data/meta-lp.ts META_LP.bobLine, OFFER_FLAGS.guarantee, regularPrice 129). Change only on Bob's word."
+  "offerSlot": "FILLED 12-13 with Bob's confirmed words (Bob 12-01 call, relayed by Santino; same wording as src/data/meta-lp.ts META_LP.bobLine, OFFER_FLAGS.guarantee, regularPrice 129). Change only on Bob's word.",
+  "supportImageUrl": "/images/team.webp",
+  "closingImageUrl": "/images/services.webp"
  },
  {
   "slug": "water-heater-repair-corona-ca",
@@ -135,7 +137,9 @@
    "body": "Leaking, noisy, or not heating at all, our licensed Corona techs are available 24/7. Call for same-day water heater service."
   },
   "heroImageUrl": "/images/hero-bg.webp",
-  "featureImageUrl": "/images/services/water-heater-repair.webp"
+  "featureImageUrl": "/images/services/water-heater-repair.webp",
+  "supportImageUrl": "/images/team.webp",
+  "closingImageUrl": "/images/services.webp"
  },
  {
   "slug": "leak-detection-corona-ca",
@@ -209,7 +213,9 @@
    "text": "",
    "terms": ""
   },
-  "offerSlot": "EMPTY until Bob confirms the offer + guarantee for this page (asked via CSM 12-13). Fill offer.headline/detail/terms and guarantee.text/terms with his own words only; empty = nothing renders."
+  "offerSlot": "EMPTY until Bob confirms the offer + guarantee for this page (asked via CSM 12-13). Fill offer.headline/detail/terms and guarantee.text/terms with his own words only; empty = nothing renders.",
+  "supportImageUrl": "/images/team.webp",
+  "closingImageUrl": "/images/services.webp"
  },
  {
   "slug": "emergency-plumbing-corona-ca",
@@ -283,7 +289,9 @@
    "text": "",
    "terms": ""
   },
-  "offerSlot": "EMPTY until Bob confirms the offer + guarantee for this page (asked via CSM 12-13). Fill offer.headline/detail/terms and guarantee.text/terms with his own words only; empty = nothing renders."
+  "offerSlot": "EMPTY until Bob confirms the offer + guarantee for this page (asked via CSM 12-13). Fill offer.headline/detail/terms and guarantee.text/terms with his own words only; empty = nothing renders.",
+  "supportImageUrl": "/images/team.webp",
+  "closingImageUrl": "/images/services.webp"
  },
  {
   "slug": "ac-repair-corona-ca",
@@ -347,7 +355,9 @@
    "body": "Warm air, short-cycling or a system that won't turn on? Call RT Olson anytime, day or night. We serve Corona, Norco, Eastvale, Chino Hills, Riverside, Jurupa Valley and Mira Loma."
   },
   "heroImageUrl": "/images/hero-bg.webp",
-  "featureImageUrl": "/images/services/ac-repair.webp"
+  "featureImageUrl": "/images/services/ac-repair.webp",
+  "supportImageUrl": "/images/team.webp",
+  "closingImageUrl": "/images/services.webp"
  },
  {
   "slug": "plumber-corona-ca",
@@ -429,7 +439,9 @@
   "brandReviews": {
    "heading": "What Customers Say",
    "max": 3
-  }
+  },
+  "supportImageUrl": "/images/team.webp",
+  "closingImageUrl": "/images/services.webp"
  },
  {
   "slug": "plumber-riverside-ca",
@@ -511,7 +523,9 @@
   "brandReviews": {
    "heading": "What Customers Say",
    "max": 3
-  }
+  },
+  "supportImageUrl": "/images/team.webp",
+  "closingImageUrl": "/images/services.webp"
  },
  {
   "slug": "toilet-faucet-repair-corona-ca",
@@ -593,6 +607,8 @@
   "brandReviews": {
    "heading": "What Customers Say",
    "max": 3
-  }
+  },
+  "supportImageUrl": "/images/team.webp",
+  "closingImageUrl": "/images/services.webp"
  }
 ]
