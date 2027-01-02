@@ -64,7 +64,7 @@ A single pinhole in an otherwise sound copper system usually calls for a spot re
 
 If the leak has already damaged flooring or drywall, photograph it before repair work starts. Sudden, accidental water damage is often covered under a standard homeowners policy, while damage from a slow leak that went unaddressed for months typically isn't; the [Insurance Information Institute's guide to what standard homeowners insurance covers](https://www.iii.org/article/what-is-covered-by-standard-homeowners-insurance) breaks down that distinction in more detail.
 
-If you're standing in your Anaheim kitchen right now looking at a warm floor spot or a meter that won't stop spinning, the next step is getting someone out with the right equipment before more flooring or drywall gets damaged. [Call RT Olson Plumbing, Heating and Air Conditioning at (951) 344-5596](tel:+19513445596) to schedule a leak detection visit, or request one through our [Anaheim leak detection page](/service-areas/anaheim-ca/leak-detection/).
+If you're standing in your Anaheim kitchen right now looking at a warm floor spot or a meter that won't stop spinning, the next step is getting someone out with the right equipment before more flooring or drywall gets damaged. [Call RT Olson Plumbing, Heating and Air Conditioning at (951) 344-5596](tel:+19513445596) to schedule a leak detection visit, or request one through our page on [leak detection in Anaheim](/service-areas/anaheim-ca/leak-detection/).
 
 ---
 

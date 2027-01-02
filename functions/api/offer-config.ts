@@ -43,7 +43,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, waitUntil
     const r = await fetch(`${env.SUPABASE_URL}/rest/v1/ads_job_economics?id=eq.${offer}&company_id=eq.${encodeURIComponent(company)}` +
       `&select=created_at,on_end:offer->on_end,scarcity:offer->outline->scarcity,page_split:offer->page_split`, { headers: h });
     if (!r.ok) return reply({ ok: false }, 30);
-    const rows = (await r.json()) as { created_at?: string; on_end?: unknown; scarcity?: unknown; page_split?: { winner?: unknown } | null }[];
+    const rows = (await r.json()) as { created_at?: string; on_end?: unknown; scarcity?: unknown; page_split?: { winner?: unknown; weights?: unknown } | null }[];
     if (!rows.length) return reply({ ok: false }, 60);
     const row = rows[0];
     const o = { on_end: row.on_end, outline: { scarcity: row.scarcity } };
@@ -67,7 +67,18 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, waitUntil
     // split_winner: the app's "Make winner" on an edge split (offer.page_split.winner, one capital letter or "").
     // The deal host's middleware reads it here (src/lib/lpSplit.ts winnerFrom) and serves only that version.
     const w = String(row.page_split?.winner ?? "").trim().toUpperCase();
-    const res = reply({ ...publicConfig(o, now, tz, { count, offerCreated: created }), split_winner: /^[A-Z]$/.test(w) ? w : "" }, 60);
+    // split_weights: the app's "New split test" (offer.page_split.weights, {LETTER: share}): which versions are live
+    // and how much each gets. The middleware (lpSplit.ts liveWeightsFrom) uses them over the baked weights.
+    const sw: Record<string, number> = {};
+    const raw = row.page_split?.weights;
+    if (raw && typeof raw === "object") {
+      for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+        const n = Number(v);
+        if (/^[A-Z]$/.test(k) && Number.isFinite(n) && n >= 0 && n <= 100) sw[k] = n;
+      }
+    }
+    const res = reply({ ...publicConfig(o, now, tz, { count, offerCreated: created }), split_winner: /^[A-Z]$/.test(w) ? w : "",
+                        split_weights: sw }, 60);
     waitUntil(cache.put(key, res.clone()));
     return res;
   } catch {

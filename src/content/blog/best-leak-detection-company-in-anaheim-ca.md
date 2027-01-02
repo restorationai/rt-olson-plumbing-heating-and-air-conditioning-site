@@ -30,7 +30,7 @@ If you're searching "best leak detection companies Anaheim" or "who is the best 
 
 RT Olson holds a 4.9-star Google rating across 631 reviews and runs 24/7 emergency dispatch, which matters when a slab leak shows up as a warm spot on the floor at 10 p.m. in a 1970s Anaheim Hills ranch home. The company is licensed under California contractor license #997337 and is locally owned and operated, not a franchise territory managed from out of state.
 
-Technicians use acoustic listening equipment and thermal imaging to pinpoint a leak's location before anyone cuts into drywall or a slab, a method that works on the aging copper and galvanized supply lines common in homes near downtown Anaheim as well as the PEX systems in newer builds around the Platinum Triangle. For a request a leak detection visit, see the [leak detection service page](/services/leak-detection/), which covers how the diagnostic appointment is scoped.
+Technicians use acoustic listening equipment and thermal imaging to pinpoint a leak's location before anyone cuts into drywall or a slab, a method that works on the aging copper and galvanized supply lines common in homes near downtown Anaheim as well as the PEX systems in newer builds around the Platinum Triangle. To request a visit, see our page on [leak detection in Anaheim](/service-areas/anaheim-ca/leak-detection/), which covers how the diagnostic appointment is scoped.
 
 Because RT Olson runs crews out of an [Anaheim service area](/service-areas/anaheim-ca/) office in addition to Corona, dispatch to an Anaheim address doesn't depend on a technician driving in from across the county. For more on what that first visit involves, see [Who to Call for Leak Detection in Anaheim, CA](/blog/who-to-call-leak-detection-anaheim-ca/).
 

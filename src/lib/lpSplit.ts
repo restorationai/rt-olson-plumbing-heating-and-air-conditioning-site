@@ -154,9 +154,20 @@ export function rand01(): number {
 
 export function chooseVariant(
   cfg: SplitConfig,
-  req: { cookieHeader?: string | null; qa?: string | null; ua?: string | null; tester?: boolean; winner?: string | null },
+  req: { cookieHeader?: string | null; qa?: string | null; ua?: string | null; tester?: boolean; winner?: string | null;
+         live?: Record<string, number> | null },
   r: number = rand01(),
 ): SplitPick {
+  // LIVE WEIGHTS (the app's "New split test", Santino 01-02: offer.page_split.weights via /api/offer-config): they
+  // replace the baked weights, so a version built ahead of its test (baked weight 0) starts and stops from the app.
+  // A visitor pinned to a version whose live weight is 0 is re-pinned to a live one.
+  if (req.live && !versionKey(cfg, req.winner)) {
+    cfg = { ...cfg, weights: req.live };
+    const p = versionKey(cfg, readCookie(req.cookieHeader, cfg.cookie || DEFAULT_COOKIE));
+    if (p && !(Number(req.live[p]) > 0) && !req.tester && !versionKey(cfg, req.qa) && !isBot(req.ua)) {
+      return { variant: weightedPick(cfg, r), how: "repin" };
+    }
+  }
   const qa = versionKey(cfg, req.qa);
   // WINNER (the app's "Make winner" -> offer.page_split.winner): every visitor gets it; ?v= QA still wins
   const win = versionKey(cfg, req.winner);
@@ -178,6 +189,20 @@ export function setsPin(pick: SplitPick): boolean {
 export function winnerFrom(cfg: SplitConfig, body: unknown): string {
   const b = body as { ok?: boolean; split_winner?: unknown } | null;
   return b && b.ok ? versionKey(cfg, typeof b.split_winner === "string" ? b.split_winner : "") : "";
+}
+
+/** Pure. The live weights from /api/offer-config's answer ({ok, split_weights}): only versions this host has, only
+ *  numbers >= 0, and at least one above 0; else null (the baked weights stay). */
+export function liveWeightsFrom(cfg: SplitConfig, body: unknown): Record<string, number> | null {
+  const b = body as { ok?: boolean; split_weights?: unknown } | null;
+  const w = b && b.ok && b.split_weights && typeof b.split_weights === "object" ? (b.split_weights as Record<string, unknown>) : null;
+  if (!w) return null;
+  const out: Record<string, number> = {};
+  for (const k of Object.keys(cfg.variants)) {
+    const x = Number(w[k]);
+    out[k] = Number.isFinite(x) && x > 0 ? x : 0;
+  }
+  return Object.values(out).some((x) => x > 0) ? out : null;
 }
 
 /** Set-Cookie for a NEW visitor only (first-party, this host, 30 days). */
